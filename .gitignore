@@ -1,0 +1,23 @@
+# 数据集和模型权重：在服务器上下载，不进仓库
+data/specubench/
+models/
+*.safetensors
+*.bin
+*.gguf
+
+# 密钥
+.env
+.env.*
+
+# 下载中途的临时文件
+*.part
+*.part.*
+
+# 可以由 scripts/audit_*.py 重新生成的大文件
+results/audit/time_flags_*.jsonl
+results/audit/alias_flags_*.jsonl
+
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

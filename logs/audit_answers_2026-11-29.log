@@ -1,0 +1,75 @@
+== aliases nq: 2837 questions, 6008 aliases, df over 20000 passages from triviaqa
+   questions with a generic alias   346   12.2%
+   questions with a numeric alias   417   14.7%
+   questions with a short   alias    68    2.4%
+   questions with a long    alias   310   10.9%
+   questions with a in_question alias    47    1.7%
+   questions whose answers are all numeric   216    7.6%
+   questions with no alias 0
+   most generic: ) (58%), s (39%), one (14%), two (10%), states (7%), north (7%), 1 (7%), british (6%), three (6%), united states (6%), film (5%), english (5%), second (5%), life (5%), four (5%), 3 (4%), london (4%), england (4%), no (4%), 4 (4%), 5 (4%), the united states (4%), red (4%), new york (3%), book (3%)
+== aliases triviaqa: 5359 questions, 162669 aliases, df over 20000 passages from nq
+   questions with a generic alias   424    7.9%
+   questions with a numeric alias   298    5.6%
+   questions with a short   alias   430    8.0%
+   questions with a long    alias   207    3.9%
+   questions with a in_question alias   384    7.2%
+   questions whose answers are all numeric   140    2.6%
+   questions with no alias 0
+   most generic: of (83%), in (78%), is (47%), first (19%), one (13%), two (12%), 1 (9%), 2 (8%), united states (8%), may (7%), three (7%), 4 (7%), 3 (6%), more (6%), second (6%), the united states (6%), i (6%), john (5%), 5 (5%), british (5%), four (5%), no (5%), football (5%), north (5%), game (4%)
+== outputs nq Qwen3-14B: 2837
+   tokens median 2  p90 13
+   EM raw 55.7%  EM cleaned 55.7%  has_answer 76.9%
+   has=1 & EM=0: 612 (21.6%); of these, matched only generic/numeric/short aliases: 72 (11.8%)
+   has=1 & EM=0 matched only aliases that occur in the question: 12 (2.0%)
+   has_answer after stripping Markdown: 76.9% (+0 outputs)
+   len    1-5:  2235 outputs  has  79.5%  EM  69.9%  has&!EM  10.0%
+   len   6-15:   382 outputs  has  67.0%  EM   4.2%  has&!EM  62.8%
+   len  16-32:   150 outputs  has  66.7%  EM   0.7%  has&!EM  66.0%
+   len 33-100:    64 outputs  has  71.9%  EM   0.0%  has&!EM  71.9%
+   len   >100:     6 outputs  has  50.0%  EM   0.0%  has&!EM  50.0%
+== outputs nq Qwen3-32B: 2837
+   tokens median 4  p90 25
+   EM raw 45.3%  EM cleaned 45.6%  has_answer 78.3%
+   has=1 & EM=0: 935 (33.0%); of these, matched only generic/numeric/short aliases: 120 (12.8%)
+   has=1 & EM=0 matched only aliases that occur in the question: 24 (2.6%)
+   has_answer after stripping Markdown: 78.6% (+10 outputs)
+   len    1-5:  1696 outputs  has  83.2%  EM  75.6%  has&!EM   8.0%
+   len   6-15:   525 outputs  has  74.9%  EM   2.1%  has&!EM  72.8%
+   len  16-32:   443 outputs  has  67.9%  EM   0.0%  has&!EM  67.9%
+   len 33-100:   163 outputs  has  67.5%  EM   0.0%  has&!EM  67.5%
+   len   >100:    10 outputs  has  70.0%  EM   0.0%  has&!EM  70.0%
+== outputs nq Llama-3.1-8B: 2837
+   tokens median 3  p90 24
+   EM raw 38.6%  EM cleaned 38.7%  has_answer 63.4%
+   has=1 & EM=0: 709 (25.0%); of these, matched only generic/numeric/short aliases: 105 (14.8%)
+   has=1 & EM=0 matched only aliases that occur in the question: 20 (2.8%)
+   has_answer after stripping Markdown: 63.8% (+11 outputs)
+   len    1-5:  1723 outputs  has  69.6%  EM  63.3%  has&!EM   6.8%
+   len   6-15:   527 outputs  has  60.7%  EM   1.5%  has&!EM  59.2%
+   len  16-32:   432 outputs  has  45.8%  EM   0.0%  has&!EM  45.8%
+   len 33-100:   148 outputs  has  51.4%  EM   0.0%  has&!EM  51.4%
+   len   >100:     7 outputs  has  71.4%  EM   0.0%  has&!EM  71.4%
+== outputs triviaqa Qwen3-32B: 5359
+   tokens median 2  p90 9
+   EM raw 77.6%  EM cleaned 80.0%  has_answer 94.8%
+   has=1 & EM=0: 794 (14.8%); of these, matched only generic/numeric/short aliases: 82 (10.3%)
+   has=1 & EM=0 matched only aliases that occur in the question: 40 (5.0%)
+   has_answer after stripping Markdown: 94.8% (+0 outputs)
+   len    1-5:  4653 outputs  has  95.9%  EM  90.9%  has&!EM   5.0%
+   len   6-15:   414 outputs  has  89.1%  EM  14.0%  has&!EM  75.4%
+   len  16-32:   245 outputs  has  86.9%  EM   0.0%  has&!EM  86.9%
+   len 33-100:    41 outputs  has  80.5%  EM   0.0%  has&!EM  80.5%
+   len   >100:     6 outputs  has  33.3%  EM   0.0%  has&!EM  33.3%
+== outputs nq Qwen3-32B-cot: 2837
+   tokens median 2  p90 26
+   EM raw 0.0%  EM cleaned 48.0%  has_answer 68.5%
+   has=1 & EM=0: 602 (21.2%); of these, matched only generic/numeric/short aliases: 93 (15.4%)
+   has=1 & EM=0 matched only aliases that occur in the question: 12 (2.0%)
+   has_answer after stripping Markdown: 68.8% (+10 outputs)
+   with reasoning: has_answer on whole text 80.6% vs final answer only 68.5%; no </think> (cut off) 60 (2.1%)
+   len    1-5:  2063 outputs  has  72.5%  EM  65.6%  has&!EM   7.8%
+   len   6-15:   285 outputs  has  63.5%  EM   2.5%  has&!EM  61.1%
+   len  16-32:   270 outputs  has  54.8%  EM   0.0%  has&!EM  54.8%
+   len 33-100:   154 outputs  has  55.2%  EM   0.0%  has&!EM  55.2%
+   len   >100:    65 outputs  has  53.8%  EM   0.0%  has&!EM  53.8%
+sample: results/audit/answer_sample_for_review.tsv exists, not rewritten

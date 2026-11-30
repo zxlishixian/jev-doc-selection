@@ -1,0 +1,37 @@
+== nq: 2837 questions
+   temporal_word      40    1.4%
+   future             96    3.4%
+   how_many_times      7    0.2%
+   who_is_role        39    1.4%
+   record_holder      41    1.4%
+   last_next         102    3.6%
+   most_record        90    3.2%
+   recent_year        55    1.9%
+   level strong      217    7.6%
+   level weak        186    6.6%
+   level none       2434   85.8%
+== triviaqa: 5359 questions
+   temporal_word      98    1.8%
+   future              2    0.0%
+   how_many_times      8    0.1%
+   who_is_role        17    0.3%
+   record_holder      10    0.2%
+   last_next          74    1.4%
+   most_record       105    2.0%
+   recent_year        27    0.5%
+   level strong      128    2.4%
+   level weak        189    3.5%
+   level none       5042   94.1%
+== msmarco: 3199 questions
+   temporal_word      27    0.8%
+   future             20    0.6%
+   how_many_times     10    0.3%
+   who_is_role        17    0.5%
+   record_holder       3    0.1%
+   last_next          27    0.8%
+   most_record        63    2.0%
+   recent_year         2    0.1%
+   level strong       73    2.3%
+   level weak         85    2.7%
+   level none       3041   95.1%
+sample: results/audit/time_sample_for_review.tsv exists, not rewritten

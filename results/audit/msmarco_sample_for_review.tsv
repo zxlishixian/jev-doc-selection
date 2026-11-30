@@ -1,0 +1,103 @@
+id	query_id	query	original_answer	extracted	extractive_all	in_question	list_like	mojibake	claude_prelabel	claude_note	human_ok
+1	1056850	who was the stig?	Perry McCarthy was the stig.	Perry McCarthy	1	0	0	0	1		
+2	925951	what year did beat of the music come out	2013	2013	1	0	0	0	1		
+3	999469	where is bell buckle tn	Bell Buckle is a town in Bedford County, Tennessee, United States.	Bell Buckle, Bedford County, Tennessee, United States	0	0	1	0	?	单个长别名，含题目里的地名	
+4	272605	how long to wait to swim after tattoo	2 weeks	2 weeks	1	0	0	0	1		
+5	305361	how much do denture implants cost	$34,000	$34,000	1	0	0	0	1		
+6	1063478	columbus texas is in what county	Columbus is a city in Colorado County in southeastern Texas.	Colorado County	1	0	0	0	1		
+7	116517	deepest voice ever	Singer Tim Storms holds the record for the deepest voice of any human being.	Tim Storms	1	0	0	0	1		
+8	28442	at what age does the average person retire	Age of 67.	67	1	0	0	0	1		
+9	1030623	what is the usual pay for stock associates at michaels	Usual pay for stock associates at michaels is $9.	$9	1	0	0	0	1		
+10	1045135	what is the acceptance rate at wellesley	The acceptance rate at Wellesley is 29 percent.	29 percent	1	0	0	0	1		
+11	1092013	omega number	The customer support phone number of Omega is +41-32-343-92-11.	+41-32-343-92-11	1	0	0	0	1		
+12	1095747	how much lactose in whey	Whey is made up of 6.5 percent solids of which 4.8 percent is lactose.	4.8 percent	1	0	0	0	1		
+13	1001981	where was anthony hopkins born?	In Port Talbot, Wales.	Port Talbot, Wales	1	0	0	0	1		
+14	1057488	who were the kings of denmark	Frederick IX and Gorm den gamle.	Frederick IX | Gorm den gamle	1	0	0	0	?	开放题，答案集合不唯一	
+15	813899	what is the current sales tax in contra costa county	8.50%	8.50%	1	0	0	0	1	时效题	
+16	436844	largest magnitude earthquake ever recorded	The largest earthquake had a 9.5 magnitude.	9.5	1	0	0	0	1		
+17	1090388	stevie wonder worth	Stevie Wonder’s net worth is an estimated $125 million.	$125 million	1	0	0	0	1	时效题	
+18	279229	how many chemicals has the fda banned in cosmetics in the us?	11	11	1	0	0	0	1		
+19	1098284	how long does it take for an apple to decompose r	It can take up to two months for an apple core to decompose in a landfill.	two months	1	0	0	0	1		
+20	890532	what record label is shawn mendes signed to	Island Records	Island Records	1	0	0	0	1		
+21	983438	where is glenfinnan	In Lochaber area of the Highlands of Scotland.	Lochaber area of the Highlands of Scotland	1	0	0	0	1		
+22	977770	where is battle creek michigan	Battle Creek is a city in the U.S. state of Michigan, in northwest Calhoun County, at the confluence of the Kalamazoo and Battle Creek Rivers.	Calhoun County, Michigan | Michigan | northwest Calhoun County	0	1	1	0	0	别名“Michigan”出现在题目里，复述题目就算对	
+23	555458	what are bed bugs caused from	Cimex lectularius and Cimex hemipterus. Caused by primarily of two species Cimex lectularius and Cimex hemipterus.	Cimex lectularius | Cimex hemipterus | Cimex lectularius | Cimex hemipterus	1	0	1	0	1		
+24	1004493	where would one find drakensberg?	It form the north-eastern and eastern borders of Lesotho, as well as the Eastern Cape Drakensberg are composed of a thick layer of basalt (lava).	Lesotho | Eastern Cape	1	0	0	0	1		
+25	926019	what year did california girls-beach boys come out	1965	1965	1	0	0	0	1		
+26	999416	where is brookline florida	615 Brookline Ave Eustis, FL 32726 is located in the Lake and the nearest school is Eustis Middle School.	615 Brookline Ave Eustis, FL 32726 | Eustis, FL	1	0	0	0	?	原答案是某个门牌地址，答非所问	
+27	263670	how long is flight from hyd to dubai	3h 25m	3h 25m	1	0	0	0	1		
+28	999555	where is viera, fl	In the central coastal region of Brevard County, Florida.	Brevard County, Florida	1	0	0	0	1		
+29	466162	npi number cintia roguin	The NPI number of Cintia Alejandra Paz is 1194909465.	1194909465	1	0	0	0	?	原答案说的是另一个人	
+30	1000232	where does a cusk eel take shelter?	Cusk-eel take shelter in the Western Atlantic from North Carolina, United States, and northern Gulf of Mexico to southeastern Brazil.	Western Atlantic | North Carolina, United States | northern Gulf of Mexico | southeastern Brazil	1	0	1	0	?	列表式地点描述	
+31	1095059	average temperatures santa monica ca march	The high seasonal norm is 21°C. In the morning the temperature drops to 13°C. Thus, the mean temperature average on this month of march in Santa Monica is 17°C.	17°C	1	0	0	0	1		
+32	1098510	how long do international wires take to process?	International wire transfers, it may take 3 to 5 business days to receive.	3 to 5 business days	1	0	0	0	1		
+33	998680	where is last name hollis derived from	The last name Hollis is derived from the Old English name Holly which is originated in England and Ireland.	Old English name Holly | England | Ireland	1	0	1	0	?	列表式描述	
+34	935973	when are you admissible to be board certified	At the end of training you take a test if you pass, you are board certified.	At the end of training	1	0	0	0	?	非事实题	
+35	1050253	who sang the song i had the time of my life	It was recorded by Bill Medley and Jennifer Warnes.	Bill Medley and Jennifer Warnes	1	0	0	0	1		
+36	1098222	how long does it take for the moon to do a full circle around earth	The moon orbits the earth in a little under 28 earth days.	28 earth days	1	0	0	0	1		
+37	441409	little caesars italian cheese bread calories	130 calories.	130 calories	1	0	0	0	1		
+38	1025714	who created spiritual gangster	Vanessa Lee and Ian Lopatin.	Vanessa Lee | Ian Lopatin	1	0	0	0	1		
+39	900076	what symptoms and causes of fatty liver	1 Abetalipoproteinaemia. 2 Acute fatty liver of pregnancy. 3 Berardinelli lipodystrophy syndrome. 4 Citrullinemia type 2. 5 Cystic fibrosis. 6 Diabetes mellitus type 2. 7 Ethanol. 8 Fructose-1, 6-diphosphatase deficiency. 9 Kwashiorkor 10. Consumption of excess calories in the diet .	Abetalipoproteinaemia | Acute fatty liver of pregnancy | Berardinelli lipodystrophy syndrome | Citrullinemia type 2 | Cystic fibrosis | Diabetes mellitus type 2 | Ethanol | Fructose-1,6-diphosphatase deficiency | Kwashiorkor | Consumption of excess calories in the diet	1	0	1	0	?	长列表	
+40	323592	how much is unemployment benefits massachusetts	Half of your average weekly wage during the two highest paid quarters of the base period.	Half of your average weekly wage during the two highest paid quarters of the base period	1	0	0	0	?	长描述做别名	
+41	270140	how long to cook sauerkraut and fresh kielbasa in slow cooker	8 to 10 hours	8 to 10 hours	1	0	0	0	1		
+42	990526	who is haiti's leader	Jovenel Moïse is Haiti's leader.	Jovenel Moïse	1	0	0	0	1	时效题（2021 年后已变）	
+43	671579	what internal temperature should chicken	165° Fahrenheit (75° Celsius).	165° Fahrenheit | 75° Celsius	1	0	0	0	1		
+44	970824	where do heterotrophs contain their energy from	Heterotrophs obtain their energy directly or indirectly from other organisms.	other organisms	1	0	0	0	1		
+45	786674	what is prime rate in canada	It is a guideline interest rate used by banks on loans for their most creditworthy, best, or prime clients.	prime rate	0	1	0	0	0	抽出的是题目里的词“prime rate”，没回答问题	
+46	965578	where are john deere compact tractors made	There are Japan,US and India.	Japan | US | India	1	0	1	0	1		
+47	998174	where is old orchard beach me	Old Orchard Beach is in Southern, Maine.	Southern, Maine	1	0	0	0	1		
+48	988169	where is montana usa	Montana is a state in the northwestern region of the United States.	United States	1	0	0	0	?	答案太笼统（United States）	
+49	585378	what causes anemia symptoms	Iron deficiency, vitamin B-12 deficiency	Iron deficiency | vitamin B-12 deficiency	1	0	0	0	1		
+50	991324	who is ann rand?	Ayn Rand was an American novelist and philosopher and the creator of Objectivism.	Ayn Rand | American novelist and philosopher | creator of Objectivism	1	0	1	0	1		
+51	266920	how long should i slow cook ribs	6 to 7 hours	6 to 7 hours	1	0	0	0	1		
+52	473394	percentage of new cars that are leased	90 to 95 percent.	90 to 95 percent	1	0	0	0	1		
+53	1096870	how many ounces in dunkin donuts iced coffee medium	There are 20 ounces in Dunkin Donut's iced coffee medium.	20 ounces	1	0	0	0	1		
+54	994087	where is tavares florida	In the central portion of the U.S. state of Florida.	central portion of Florida	0	0	0	0	?	改写过，不是原文片段	
+55	275997	how many calories are in a slice of ham	3-ounce thick slice ham have 230 calories.	230 calories	1	0	0	0	1		
+56	1034409	what is the population of coos bay	The population of Coos Bay is 16,182.	16,182	1	0	0	0	1		
+57	669800	what hours are considered brunch	Brunch can be served between 10 am and 12 pm.	10 am and 12 pm	1	0	0	0	1		
+58	957607	when was explorer of the seas refurbished	2015	2015	1	0	0	0	1		
+59	669046	what herbs go with salmon	Basil, Oregano, Thyme and Parsley Basil, oregano, thyme and parsley, paired with freshly squeezed lemon juice.	Basil | Oregano | Thyme | Parsley | Basil | oregano | thyme | parsley | lemon juice	1	0	1	0	1		
+60	1096958	how many members in the iaca	There are currently 33 airline members and 21 associate members in the International Air Carrier Association.	33 | 21 | 33 airline members | 21 associate members	1	0	1	0	?	裸数字别名（33、21）	
+61	997086	where is the street webster	The Street Club is in Webster, Texas.	Webster, Texas	1	0	0	0	1		
+62	997044	where is the town of corsicana	Corsicana, county seat and largest city of Navarro County, is in the central portion of the county fifty-eight miles southeast of Dallas at the junction of Interstate 45, U.S. highways 75 and 287, and State highways 22 and 31.	Navarro County | central portion of Navarro County | fifty-eight miles southeast of Dallas | junction of Interstate 45, U.S. highways 75 and 287, and State highways 22 and 31	0	0	1	0	?	长描述做别名	
+63	1004258	when he was born ben franklin	Benjamin Franklin was born on January 17, 1706.	January 17, 1706	1	0	0	0	1		
+64	270422	how long to do rotisserie chicken	15–20 minutes per pound	15–20 minutes per pound	1	0	0	0	1		
+65	185299	fastest cell phone processor	The Snapdragon 820 and 821.	Snapdragon 820 | Snapdragon 821	0	0	0	0	1	时效题	
+66	1092010	on average how long does it take for a federal tax refund	It typically takes the IRS 6 to 8 weeks to release a federal tax refund.	6 to 8 weeks	1	0	0	0	1		
+67	1040507	who is the guy who appears in all the marvel movies	Stan Lee, the man who appears in all the marvel movies.	Stan Lee	1	0	0	0	1		
+68	111377	cost university of pittsburgh	State students without financial aid is $17,772 and for out of state students without financial aid is $28,168.	$17,772 | $28,168	1	0	0	0	1		
+69	869348	what kind of memory card does galaxy tab S 10.5 take	Any microSD (including HC and XC) should work just fine. The Tab S 10.5 (currently) supports up to 128GB.	microSD | microSD (including HC and XC)	1	0	0	0	1		
+70	991364	who is admiral rickover	Hyman George Rickover was a four-star admiral of the United States Navy who directed the original development of naval nuclear propulsion and controlled its operations for three decades as director of Naval Reactors.	Hyman George Rickover	1	0	0	0	?	问“是谁”，答案只是全名	
+71	1010537	which herbs are best for drying	Parsley, rosemary, sage, summer savory, thyme, basil, lemon balm, mints, oregano, tarragon, marjoram, rosemary, dill and chives.	Parsley | rosemary | sage | summer savory | thyme | basil | lemon balm | mints | oregano | tarragon | marjoram | dill | chives	1	0	1	0	1		
+72	1044809	who offers contactless cards	Bank like ICICI and SBI are some of the popular banks in India offering contactless card.	ICICI | SBI	1	0	0	0	1		
+73	1080948	what foods contain histamines?	Fermented and dried foods contain histamines.	Fermented and dried foods	1	0	0	0	1		
+74	511417	telephone number to elderplan health insurance	Phone Number of Elderplan health insurance is 18003533765.	18003533765	1	0	0	0	1		
+75	1024312	who are the months named after	November's name comes from novem,  August was named after Augustus Caesar, Roman month Februarius was named after the Latin term februum,	novem | Augustus Caesar | februum	1	0	1	0	?	答案零散	
+76	776392	what is neuropathy a symptom of	"1.Pains in your feet,legs,hands and other parts of the body
+2.weakness 
+3.numbness"	diabetes | nerve damage | neurological disorders | vitamin deficiencies | autoimmune diseases	0	0	1	0	0	原答案里没有，Qwen3-32B 用自己的知识作答	
+77	1101845	wnli phone number	WhyNotLeaseIt Customer Service phone number is: 1-855-965-4669.	1-855-965-4669	1	0	0	0	1		
+78	604229	what county is chillicothe ohio in	Ross County	Ross County	1	0	0	0	1		
+79	53109	biggest german shepherds	Duke	Duke	1	0	0	0	?	原答案可疑	
+80	1099746	ariana grande weight height	Ariana Grande is 5’0″ tall and weighs 104 pounds.	5’0″ | 104 pounds	1	0	0	0	1		
+81	527568	types of ethnic foods list	Mexican, Italian, Chinese, Japanese, Korean, Vietnamese, Thai, Greek, Indian and French.	Mexican | Italian | Chinese | Japanese | Korean | Vietnamese | Thai | Greek | Indian | French	1	0	1	0	1		
+82	1016254	what type of beef is used for beef & broccoli	We normally use flank steak for beef and broccoli stir fry because of its’ strong beefy flavors.	flank steak	1	0	0	0	1		
+83	277701	how many calories in publix chicken tender subway	620 calories in a 1 sandwich serving of Publix 12 Chicken Tender Sub.	620 calories	1	0	0	0	1		
+84	1101365	anderson county sc population	The population of Anderson County, South Carolina is 196,569.	196,569	1	0	0	0	1		
+85	1031679	what is the survival rate of total gastrectomy	The survival rate of total gastrectomy is 87.6 percent.	87.6 percent	1	0	0	0	1		
+86	867490	what kind of doctor is dr. nassar	Dr. Nassar is a doctor of osteopathic medicine.	doctor of osteopathic medicine	1	0	0	0	1		
+87	471007	oxygen deprived blood causes what symptoms	Rapid breathing, fast heart rate, confusion, shortness of breath and changes in the skin color, which can range from blue to cherry red.	Rapid breathing | fast heart rate | confusion | shortness of breath | changes in the skin color | blue | cherry red	1	0	1	0	?	含 blue、confusion 这类笼统别名	
+88	1089071	va death benefits contact number	Veterans Affairs eBenefits Technical Support contact number is: 1-800-983-0937.	1-800-983-0937	1	0	0	0	1		
+89	1096788	how many people were injured in the las vegas shooting	527 people were injured in Las Vegas shootings.	527	1	0	0	0	1		
+90	267644	how long should you wait in a walk in	Walking is acceptable on newly formed concrete only after 24 hours have passed since it was poured.	24 hours	1	0	0	0	?	原答案说的是混凝土，答非所问	
+91	988787	who is the judge michael day district court of south dakota	Michael W. Day is the presiding judge of the Fourth Judicial Circuit in South Dakota.	Michael W. Day	1	0	0	0	?	问“是谁”，答案只是全名	
+92	680373	what is a danish sport	Handball, football and soccer.	Handball | football | soccer	1	0	1	0	1		
+93	231109	how far is grand hyatt denver to the convention center?	29.8 km / 18.5 mi.	29.8 km | 18.5 mi	1	0	0	0	1		
+94	1013229	what wages does a police officer and a sheriff need	The average total compensation of $38,000 based on 148 salaries provided by anonymous users.	$38,000	1	0	0	0	1		
+95	597870	what color is dog bile on an empty stomach	Yellow	Yellow	1	0	0	0	1		
+96	996301	where is the kingdom of kush?	The kingdom of kush is situated on the confluences of the Blue Nile, White Nile and River Atbara in what is now the Republic of Sudan.	Republic of Sudan	1	0	0	0	1		
+97	1094991	how tall is the ice wall in game of thrones	The Game of Thrones Wall is a 700-foot tall.	700-foot tall	1	0	0	0	1		
+98	663771	what geological features are shared by all terrestrial planets	Each are composed primarily of silicate rock and metal.	silicate rock | metal	1	0	0	0	1		
+99	1096498	how many years do we vote for us senators	Senator serves a 6 year term of office, there are senatorial elections every 2 years, because Senators are not all elected at the same time.	6 years | every 2 years	0	0	0	0	?	两个答案，其中一个答非所问	
+100	951820	when is ski season over	Late November to early April.	Late November to early April	1	0	0	0	1		

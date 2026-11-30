@@ -1,0 +1,4 @@
+data/specubench/Golden_utility_passage/nq/.ipynb_checkpoints/Qwen3-32B_utility_passages_answer_results-checkpoint.jsonl
+  rows 2837  has_answer agrees 2837/2837  EM agrees 2837/2837
+data/specubench/Golden_utility_passage/nq/.ipynb_checkpoints/llama31-8b-instruct_utility_passages_answer_results-checkpoint.jsonl
+  rows 2837  has_answer agrees 2837/2837  EM agrees 2837/2837

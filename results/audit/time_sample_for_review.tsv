@@ -1,0 +1,201 @@
+dataset	query_id	rule_level	rules	query	claude_prelabel	claude_note	human_time_sensitive
+nq	3475968917821630324	weak	most_record	what was the most important new religious figure of the new kingdom of ancient egypt	0		
+nq	-8958554260105256647	strong	record_holder,most_record	who has the most number one single hits	1		
+nq	8825253748371750799	weak	recent_year	has been honoured with the wisden leading cricketer in the world award for 2016	0		
+nq	-5962986518182066490	strong	record_holder,most_record	who has the most green jackets from the masters	1		
+nq	6948592513354589991	strong	record_holder,most_record	who has played in the most masters tournaments	1		
+nq	-5519267321423308172	weak	recent_year	who won the men's single title of australia open on 1 february 2015	0		
+nq	-9203958203595622889	strong	who_is_role	who is president of india in present time	1		
+nq	6792980250224411482	strong	who_is_role	who is the minister of local government in zimbabwe	1		
+nq	1197187060494900515	strong	future	when does season 8 of vampire diaries come out	0	具体季的上映日期，答案固定	
+nq	-8210906804004340673	weak	last_next	when's the last time michigan won a national championship in basketball	1		
+nq	4829683075369336935	weak	last_next	last team to win fa cup outside top flight	1		
+nq	2545607965679456162	weak	last_next	whens the last time the patriots played the eagles	1		
+nq	-8590084884830548313	strong	future	when does season 13 of america's got talent premiere	0	具体季，答案固定	
+nq	-2240707199092999031	weak	most_record	who is the most played artist on spotify	1		
+nq	-8233386764121986360	strong	temporal_word	where is dancing on ice filmed this year	1		
+nq	-8055004517352753847	strong	future	when is the new season of wentworth coming out	1		
+nq	7527598871943656886	weak	most_record	what languages are spoken in india the most	0		
+nq	-6154199957062906148	strong	record_holder,most_record	who has played in the most premier league derbies	1		
+nq	551385218565928061	strong	future	when does the new death of superman come out	0	“new”指 2018 年那部片，边界	
+nq	-2912534651218543566	weak	recent_year	when is the opening ceremonies of the olympics 2018	0		
+nq	-5662976269536958974	strong	future	when does agents of shield season five start	0	具体季，答案固定	
+nq	8956198408513730227	weak	last_next	when was the last time the womens hockey team won gold	1		
+nq	-845091588828084337	weak	last_next	when was the last time the crows were in the grand final	1		
+nq	5139066537796894038	strong	future	when is season 4 of flash coming out	0	具体季，答案固定	
+nq	6435985640151261178	strong	future	when does the new gotham season come out	1		
+nq	7688558440017400928	weak	recent_year	who is playing halftime show super bowl 2018	0		
+nq	4892429640540595424	strong	record_holder,most_record	who has made the most premier league appearances	1		
+nq	-1407747451197583708	strong	temporal_word	who sings the song i feel it still	0		
+nq	-4118182629889709022	weak	recent_year	when are the opening ceremonies for the 2018 olympic games	0		
+nq	4561467556411038901	weak	most_record	where is nuclear energy used most in the world	1	统计数据	
+nq	-7784622653428827347	strong	future	when does the regular season start in mlb	1		
+nq	-6659216097452429531	strong	future	when did movies start coming out in color	0		
+nq	2378366897349791390	strong	record_holder,most_record	who holds the most home runs in mlb history	1		
+nq	3844547203530823529	strong	record_holder,most_record	who won the most stanley cups in history	1		
+nq	7901746249864619718	strong	future	when does the 14th season of grey's anatomy come out	0	具体季，答案固定	
+nq	-1738218384036165752	strong	temporal_word	who sings will you still love me when i'm not young and beautiful	0		
+nq	-1043054449143427368	strong	future	when does thomas rhett's new album come out	1		
+nq	5556610157787872819	strong	temporal_word	1. what was the precursor to the present day internet	0		
+nq	7368254478874801356	weak	recent_year	who is the head of the department of homeland security 2017	0		
+nq	-6655692357261534837	strong	future,last_next	when does season 6 of the next step start	0	具体季，答案固定	
+nq	6102709804231023771	strong	who_is_role	who is the prime minister of india full name	1		
+nq	-2870089333524299909	weak	recent_year	who has won the 2018 formula one australia grand prix tournament	0		
+nq	-252884797611335797	weak	most_record	who was the greatest pool player of all time	0		
+nq	-5004457603684974952	weak	recent_year	who is playing the halftime show at super bowl 2016	0		
+nq	3710753700937219307	weak	last_next	who was the last nba player to get drafted out of high school	1	规则改了才会变，边界	
+nq	-8006002028754190814	weak	most_record	who had the most governmental power under the articles of confederation	0		
+nq	-1899514742808499173	strong	who_is_role,recent_year	who are nominated for president of india 2017	0		
+nq	580335125502728298	weak	most_record	who scored the most goals in premier league season	1		
+nq	2680196226239522881	weak	recent_year	who won the champions league final in 2016	0		
+nq	5388089509332576579	strong	record_holder,most_record	who holds the record for most everest summits	1		
+nq	-119638173687275454	strong	temporal_word,future	when does the nba season end this year	1		
+nq	-2126374007719970792	strong	record_holder,most_record	what olympic athlete has won the most medals	1		
+nq	-7080588382173537347	weak	last_next	when's the last time philly won the superbowl	1		
+nq	-6747120392723244868	strong	record_holder,most_record	who has the most super bowls in nfl history	1		
+nq	5608421991404219229	weak	last_next	where does the last name hansen come from	0		
+nq	-4833508989682322610	strong	future,last_next	when does the next apollo book come out	1		
+nq	-474186399952989830	strong	temporal_word	where are they playing the superbowl at this year	1		
+nq	-9199561147097898525	weak	last_next	what is billy last name in where the red fern grows	0		
+nq	915505794914759228	strong	future,recent_year	when does the 2017 college football season end	0		
+nq	-9097447514182117784	weak	last_next	who won season 8 of america's next top model	0		
+nq	-3908725222525421557	none		what role does the president play in foreign affairs	0		
+nq	4477102041223186075	none		when was the $1 000 bill discontinued	0		
+nq	-9089320636043040300	none		when did the term sustainability start to be used	0		
+nq	2215804087347955132	none		is the united states a country or nation	0		
+nq	8520286983945685639	none		where did hope on bold and beautiful go	0		
+nq	-7160652486125806329	none		who was the captain of the mayflower which brought the pilgrims to plymouth	0		
+nq	685453702780612057	none		who voices hiccup in how to train your dragon 2	0		
+nq	-4224988278104010320	none		who does claire from mcleods daughters end up with	0		
+nq	-7686691121046294763	none		what is the emblematic rhythm of dominican republic	0		
+nq	-5805368237608313439	none		published a treatise on perspective della pitture (or on painting) in 1435	0		
+nq	8327771608227586862	none		what is the minimum dollar amount for federal court	1	法定门槛，会随立法变	
+nq	-8498615954207222098	none		does archie end up with betty or veronica in riverdale	1	2018 年仍在播的剧情	
+nq	-7370925457649269027	none		who played the king in the ten commandments	0		
+nq	-7147339950013793632	none		georgia out of angus thongs and perfect snogging	0		
+nq	-5156262494346608389	none		how many episodes in game if thrones season 7	0		
+nq	886131320590126673	none		who wrote the song fly me to the moon	0		
+nq	3593786118993246315	none		when did red dead redemption 1 come out	0		
+nq	-1833051064924762940	none		who plays alec ramsay in the black stallion	0		
+nq	6421988180326309644	none		who plays artemisia in 300 rise of an empire	0		
+nq	3114053463642113959	none		who plays drew's boyfriend on the night shift	0		
+nq	-8667457702492888266	none		when did hootie and the blowfish come out	0		
+nq	-2795284316569893699	none		who was the famous scientist that ran the research lab moseley went to in manchester	0		
+nq	-8318566750800003943	none		what college does everyone in gossip girl go to	0		
+nq	4103271350467608333	none		who wrote shes always a woman to me	0		
+nq	-8742089114148260796	none		where are the winter olympic games being played	1	现在进行时	
+nq	-7243720341959076675	none		who is the first indian woman to be canonized as a saint	0		
+nq	3372882864771587940	none		who plays the voice of sulley in monsters inc	0		
+nq	-1975115150327235272	none		when was kudzu introduced to the united states	0		
+nq	-727723498305027307	none		how many steps does the cn tower have	0		
+nq	-2513471321816151630	none		when did the anti smacking law come in nz	0		
+nq	-1832461906521344120	none		what is the meaning of the name sinead	0		
+nq	-7094533216301278566	none		who has access to the presidential daily briefing	0	边界	
+nq	8838750614698973059	none		who did johnny manziel play college football for	0		
+nq	4046851836203380467	none		legislation regarding data protection and security in uk	1	2018 年 GDPR 前后不同	
+nq	-3466298422174960041	none		who plays charles on have and have nots	0		
+nq	7750414429766802805	none		what does g stand for in ncis los angeles	0		
+nq	-6848893167800415235	none		what channel is celebrity big brother on in the usa	1	播出频道会变	
+nq	-8363239742768997492	none		who led an attack that allowed for american victory at yorktown	0		
+nq	7815138213728640354	none		who sings the original windmills of your mind	0		
+nq	-9206476979262793581	none		who sings gimme some lovin in days of thunder	0		
+nq	-1917333139201003378	none		who were the first non native settlers in the us	0		
+nq	-8851755189992279988	none		who is eliminated in big boss kannada 5	0		
+nq	6390417107479371828	none		leader of carthage in the first punic war	0		
+nq	-5172636572480122331	none		when did the subway open in new york	0		
+nq	-4422319611961341335	none		who win road march in trinidad and tobago	1	每年一届，没写年份	
+nq	-736666438111464162	none		the lowest temperature at which a lubricant will flow is called the	0		
+nq	-2743701347497238377	none		how oxygenated blood returns to the heart from the lungs	0		
+nq	-1342189058950802702	none		who made the poppies at tower of london	0		
+nq	-3933162766009466595	none		where does the term pop music come from	0		
+nq	-2812597164906272385	none		who laid the foundation of school of possibilism	0		
+nq	5282900600065989761	none		how long do nhl players stay on waivers	0		
+nq	-1555915271710194694	none		what is the population of st petersburg fl	1	人口统计	
+nq	741276805202122163	none		who won the academy award for best original musical score	1	每年一届，没写年份	
+nq	-9210099757513379343	none		joined mexico and the united states to form nafta	0		
+nq	813008019706037994	none		where is the tennessee titans football stadium located	0		
+nq	-7052052953885262396	none		who are the permanent member of un security council	0		
+nq	7974359068346844171	none		who is the authority or governing body of mca	0		
+nq	-2595383962592690378	none		what's the dwarf's name in game of thrones	0		
+nq	4750785936593695900	none		when did the movie peter pan come out	0		
+nq	-3533480353388646236	none		a bond that the issuer has the right to pay off before its maturity date	0		
+triviaqa	Which_town_in_East_Sussex_now_stands_on_the_site_of_the_battle_of_Hastings?	strong	temporal_word	Which town in East Sussex now stands on the site of the battle of Hastings?	0		
+triviaqa	Since_the_Association_of_Tennis_Professionals_(ATP)_World_Tour_Masters_1000_was_introduced_in_1990_until_2015,_which_former_world_number_1_holds_the_record_for_the_most_titles,_with_27?	strong	record_holder,most_record,recent_year	Since the Association of Tennis Professionals (ATP) World Tour Masters 1000 was introduced in 1990 until 2015, which former world number 1 holds the record for the most titles, with 27?	0		
+triviaqa	A_footpad_was_a_criminal_from_the_16th_to_19th_century_but_what_term_is_used_to_describe_them_today?	strong	temporal_word	A footpad was a criminal from the 16th to 19th century but what term is used to describe them today?	0		
+triviaqa	Which_team_beat_American_Samoa_31-0_in_a_qualifying_match_for_the_2002_World_Cup,_but_still_failed_to_qualify?	strong	temporal_word	Which team beat American Samoa 31-0 in a qualifying match for the 2002 World Cup, but still failed to qualify?	0		
+triviaqa	Famous_as_a_presenter_on_TV-am_with_Anne_Diamond,_who_is_the_chairman_of_Luton_Town_FC?	strong	who_is_role	Famous as a presenter on TV-am with Anne Diamond, who is the chairman of Luton Town FC?	1		
+triviaqa	Who_holds_the_record_for_the_fastest_100m_dash_time_ever?	strong	record_holder,most_record	Who holds the record for the fastest 100m dash time ever?	1		
+triviaqa	Whose_last_words_were_Et_Tu_Brute_according_to_Shakespeare?	weak	last_next	Whose last words were Et Tu Brute according to Shakespeare?	0		
+triviaqa	Claude_Littner_is_the_new_face_in_the_latest_series_of_which_programme?	strong	temporal_word	Claude Littner is the new face in the latest series of which programme?	0	“latest”但指定的节目固定	
+triviaqa	Ushuaia,_which_is_now_generally_accepted_as_the_southernmost_city_in_the_world,_is_in_which_country?	strong	temporal_word	Ushuaia, which is now generally accepted as the southernmost city in the world, is in which country?	0		
+triviaqa	In_what_year_was_the_most_recent_census_in_the_UK_?	strong	temporal_word,most_record	In what year was the most recent census in the UK ?	1		
+triviaqa	What_was_Truman_Capote's_last_name_before_he_was_adopted_by_his_stepfather?	weak	last_next	What was Truman Capote's last name before he was adopted by his stepfather?	0		
+triviaqa	Whose_last_opera_was_Falstaff?	weak	last_next	Whose last opera was Falstaff?	0		
+triviaqa	What_is_the_ocean_current_that_flows_from_Florida_to_Europe?	strong	temporal_word	What is the ocean current that flows from Florida to Europe?	0		
+triviaqa	In_which_city_will_the_2020_Summer_Olympics_be_held?	weak	recent_year	In which city will the 2020 Summer Olympics be held?	0		
+triviaqa	What_is_the_name_of_the_charity_for_single_parents_founded_in_the_1970s_which_currently_has_J_K_Rowling_as_its_President?	strong	temporal_word	What is the name of the charity for single parents founded in the 1970s which currently has J K Rowling as its President?	0	“currently”但问的是机构名	
+triviaqa	What_is_Volkswagen's_all-time_best-selling_car_model?	weak	most_record	What is Volkswagen's all-time best-selling car model?	1		
+triviaqa	What_is_the_next_in_the_series:_Carboniferous,_Permian,_Triassic,_Jurassic_?	weak	last_next	What is the next in the series: Carboniferous, Permian, Triassic, Jurassic ?	0		
+triviaqa	What_is_the_most_populated_city_in_America?	weak	most_record	What is the most populated city in America?	1	统计数据	
+triviaqa	How_many_times_did_Steffi_Graf_win_the_Ladies_Singles_at_Wimbledon?	strong	how_many_times	How many times did Steffi Graf win the Ladies Singles at Wimbledon?	0		
+triviaqa	What_is_the_name_of_11_Roman_Emperors,_the_first_of_which_transferred_the_capital_to_Byzantium_in_330_AD,_and_the_last_of_which_died_when_it_was_captured_by_the_Turks_in_1453?	weak	last_next	What is the name of 11 Roman Emperors, the first of which transferred the capital to Byzantium in 330 AD, and the last of which died when it was captured by the Turks in 1453?	0		
+triviaqa	What_is_the_next_highest_prime_number_above_53?	weak	last_next	What is the next highest prime number above 53?	0		
+triviaqa	Who_has_been_under_house_arrest_for_15_of_the_past_21_years,_and_was_released_from_the_latest_sentence_on_13_November_2010?	strong	temporal_word	Who has been under house arrest for 15 of the past 21 years, and was released from the latest sentence on 13 November 2010?	0		
+triviaqa	Which_of_the_founders_of_United_Artists_had_the_last_name_nearest_the_beginning_of_the_alphabet?	weak	last_next	Which of the founders of United Artists had the last name nearest the beginning of the alphabet?	0		
+triviaqa	Which_St_Helens_born_ex_Rugby_League_player_died_recently_after_a_seven_year_battle_with_cancer_during_which_he_raised_thousands_of_pounds_for_charity?	strong	temporal_word	Which St Helens born ex Rugby League player died recently after a seven year battle with cancer during which he raised thousands of pounds for charity?	0	“recently”但人物固定	
+triviaqa	Which_cricketer_captained_England_to_a_record_54_test_matches_in_2001?	weak	most_record	Which cricketer captained England to a record 54 test matches in 2001?	0		
+triviaqa	What_was_the_most_common_type_of_gun_used_in_the_Revolutionary_War?	weak	most_record	What was the most common type of gun used in the Revolutionary War?	0		
+triviaqa	Who_is_the_most_famous_cartoon_creation_of_Al_Capp?	weak	most_record	Who is the most famous cartoon creation of Al Capp?	0		
+triviaqa	Where_is_the_venue_for_the_next_Winter_Olympics_in_2010?	weak	last_next	Where is the venue for the next Winter Olympics in 2010?	0		
+triviaqa	After_an_episode_of_The_Simpsons_in_which_Bart_is_eaten_by_a_boa_aired_in_2002,_which_city's_tourism_department_threatened_to_sue_Fox_for_defamation?_(hint:_the_city_was_the_center_of_world's_attention_in_2014_and_will_be_in_2016_as_well)	weak	recent_year	After an episode of The Simpsons in which Bart is eaten by a boa aired in 2002, which city's tourism department threatened to sue Fox for defamation? (hint: the city was the center of world's attention in 2014 and will be in 2016 as well)	0		
+triviaqa	What_is_the_most_popular_ice_cream_flavor_in_America?	weak	most_record	What is the most popular ice cream flavor in America?	1	统计数据	
+triviaqa	Who_was_the_last_man_to_wim_the_Men's_Singles_Championship_at_Wimbledon_prior_to_Roger_Federer?	weak	last_next	Who was the last man to wim the Men's Singles Championship at Wimbledon prior to Roger Federer?	0		
+triviaqa	Which_actress_wrote_the_novel_The_Last_of_the_Really_Great_Whangdoodles?	weak	last_next	Which actress wrote the novel The Last of the Really Great Whangdoodles?	0		
+triviaqa	What_is_the_next_in_this_series:_St._Devote,_Massenet,_Casino_Square_,_Mirabeau,_Loews_..._?	weak	last_next	What is the next in this series: St. Devote, Massenet, Casino Square , Mirabeau, Loews ... ?	0		
+triviaqa	"""The_1902_guitar_composition_""""Gran_Vals""""_by_the_Spanish_composer_Francisco_Tárrega_would_have_remained_obscure_but_for_corporate_executive_Anssi_Vanjoki_selecting_it_for_something_in_1993._How_do_millions_of_people_recognize_it_now?"""	strong	temporal_word	"""The 1902 guitar composition """"Gran Vals"""" by the Spanish composer Francisco Tárrega would have remained obscure but for corporate executive Anssi Vanjoki selecting it for something in 1993. How do millions of people recognize it now?"""	0		
+triviaqa	The_most_northerly_part_of_mainland_Australia_is_in_which_state?	weak	most_record	The most northerly part of mainland Australia is in which state?	0		
+triviaqa	Who_was_the_last_English_king_from_the_House_of_Normandy,_succeeded_by_Henry_II_in_1154,_the_first_of_the_Plantagenets?	weak	last_next	Who was the last English king from the House of Normandy, succeeded by Henry II in 1154, the first of the Plantagenets?	0		
+triviaqa	Who_was_the_last_British_Prime_Minister_to_represent_a_Welsh_constituency?	weak	last_next	Who was the last British Prime Minister to represent a Welsh constituency?	1		
+triviaqa	Throughout_the_80s_and_90s_Phil_Collins_recorded_on_which_record_label?	weak	most_record	Throughout the 80s and 90s Phil Collins recorded on which record label?	0		
+triviaqa	How_many_times_did_Actress_Zsa_Zsa_Gabor_marry?	strong	how_many_times	How many times did Actress Zsa Zsa Gabor marry?	0		
+triviaqa	Michael_Phelps_who_during_the_Summer_Olympics_2012_brought_his_swimming_medal_total_to_a_record_18_golds_represents_which_country?	weak	most_record	Michael Phelps who during the Summer Olympics 2012 brought his swimming medal total to a record 18 golds represents which country?	0		
+triviaqa	What_was_the_name_of_the_Oscar-winning_song_'performed'_by_Audrey_Hepburn_in_`Breakfast_at_Tiffany's'?	none		What was the name of the Oscar-winning song 'performed' by Audrey Hepburn in `Breakfast at Tiffany's'?	0		
+triviaqa	Who_won_the_gold_medal_for_the_100m_at_the_1992_Olympics_at_32_years_of_age_and_became_the_oldest_Olympic_100_m_champion_by_four_years?	none		Who won the gold medal for the 100m at the 1992 Olympics at 32 years of age and became the oldest Olympic 100 m champion by four years?	0		
+triviaqa	"""The_fictional_setting_Grover's_Corner,_New_Hampshire,_for_the_1938_Broadway_play_""""Our_Town""""_was_created_by_which_Pulitzer_Prize_winning_playwright?"""	none		"""The fictional setting Grover's Corner, New Hampshire, for the 1938 Broadway play """"Our Town"""" was created by which Pulitzer Prize winning playwright?"""	0		
+triviaqa	Which_British_politician_became_Member_of_Parliament_for_Epping_in_October_1924?	none		Which British politician became Member of Parliament for Epping in October 1924?	0		
+triviaqa	In_December_2006,_the_second_longest_motorway_tunnel_in_Europe_was_opened_connecting_the_port_to_the_airport_in_which_capital_city?	none		In December 2006, the second longest motorway tunnel in Europe was opened connecting the port to the airport in which capital city?	0		
+triviaqa	"""What_play_is_about_""""star-crossed_lovers""""?"""	none		"""What play is about """"star-crossed lovers""""?"""	0		
+triviaqa	Haematite_is_an_ore_of_which_metal?	none		Haematite is an ore of which metal?	0		
+triviaqa	"""""""Alba""""_is_the_Gaelic_name_for_what?"""	none		"""""""Alba"""" is the Gaelic name for what?"""	0		
+triviaqa	In_the_books_by_A_A_Milne,_what_was_Eeyore?	none		In the books by A A Milne, what was Eeyore?	0		
+triviaqa	"""Which_writer_is_considered_to_have_been_the_first_to_use_the_term_""""cold_war""""_in_articles_in_1945_and_1946?"""	none		"""Which writer is considered to have been the first to use the term """"cold war"""" in articles in 1945 and 1946?"""	0		
+triviaqa	Calvados_apple_brandy_is_traditionally_produced_in_which_country?	none		Calvados apple brandy is traditionally produced in which country?	0		
+triviaqa	What_is_the_name_of_cartoon_character_Dora_the_Explorer's_monkey?	none		What is the name of cartoon character Dora the Explorer's monkey?	0		
+triviaqa	Who_wrote_the_Bourne_trilogy_of_books,_made_into_movies_starring_Matt_Damon?	none		Who wrote the Bourne trilogy of books, made into movies starring Matt Damon?	0		
+triviaqa	"""What_has_been_described_as_the_""""fifth""""_taste,_after_sweet,_sour,_bitter,_and_salty?"""	none		"""What has been described as the """"fifth"""" taste, after sweet, sour, bitter, and salty?"""	0		
+triviaqa	Who_was_the_first_female_American_astronaut?	none		Who was the first female American astronaut?	0		
+triviaqa	Which_entertainer_was_known_as_'_The_Brazilian_Bombshell_'_?	none		Which entertainer was known as ' The Brazilian Bombshell ' ?	0		
+triviaqa	1986_film_starring_Goldie_Hawn_as_a_High_School_football_coach.	none		1986 film starring Goldie Hawn as a High School football coach.	0		
+triviaqa	Who_did_Friedrich_Engels_famously_work_with?	none		Who did Friedrich Engels famously work with?	0		
+triviaqa	Raclette,_Tilsit_and_Sbrinz_are_all_types_of_which_foodstuff?	none		Raclette, Tilsit and Sbrinz are all types of which foodstuff?	0		
+triviaqa	Who_played_the_female_lead_in_the_1957_film_'An_Affair_To_Remember'?	none		Who played the female lead in the 1957 film 'An Affair To Remember'?	0		
+triviaqa	Odontology_is_the_scientific_study_of_what?	none		Odontology is the scientific study of what?	0		
+triviaqa	Which_title,_referring_to_an_episode_in_the_legendary_history_of_early_Rome,_is_shared_by_paintings_by_Poussin,_Rubens_and_Picasso?	none		Which title, referring to an episode in the legendary history of early Rome, is shared by paintings by Poussin, Rubens and Picasso?	0		
+triviaqa	What_is_the_'Pritzker_Prize'_awarded_for?	none		What is the 'Pritzker Prize' awarded for?	0		
+triviaqa	Tirana_is_the_capital_of_which_European_country?	none		Tirana is the capital of which European country?	0		
+triviaqa	Who_was_the_second_wife_of_Henry_VIII?	none		Who was the second wife of Henry VIII?	0		
+triviaqa	The_region_of_Catalonia_is_part_of_which_country?	none		The region of Catalonia is part of which country?	0		
+triviaqa	Which_battle_of_1897_brought_Anglo-Egyptian_control_of_Sudan?	none		Which battle of 1897 brought Anglo-Egyptian control of Sudan?	0		
+triviaqa	In_John_Bunyan's_Pilgrim's_Progress,_where_did_the_Giant_Despair_live?	none		In John Bunyan's Pilgrim's Progress, where did the Giant Despair live?	0		
+triviaqa	Blaze,_Bubble_and_Shootout_are_all_terms_used_in_which_card_game?	none		Blaze, Bubble and Shootout are all terms used in which card game?	0		
+triviaqa	Of_which_country_is_Manama_the_capital?	none		Of which country is Manama the capital?	0		
+triviaqa	Neil_Oliver_provides_archaeological_and_social_history_knowledge_for,_and_fronts,_programmes_for_UK_TV_in_Britain,_continental_Europe_and_Australia,_called_what?	none		Neil Oliver provides archaeological and social history knowledge for, and fronts, programmes for UK TV in Britain, continental Europe and Australia, called what?	0		
+triviaqa	In_which_city_in_the_UK_is_the_National_Railways_Museum?	none		In which city in the UK is the National Railways Museum?	0		
+triviaqa	Whose_second_'breadfruit_voyage'_as_captain_was_on_the_ship_HMS_Providence,_1791-94?	none		Whose second 'breadfruit voyage' as captain was on the ship HMS Providence, 1791-94?	0		
+triviaqa	In_which_of_Shakespeare’s_plays_does_the_fool_Feste_appear?	none		In which of Shakespeare’s plays does the fool Feste appear?	0		
+triviaqa	"""What_event_was_the_song_""""Waka_Waka""""_written_for?"""	none		"""What event was the song """"Waka Waka"""" written for?"""	0		
+triviaqa	Which_US_state_is_known_as_the_Palmetto_State?	none		Which US state is known as the Palmetto State?	0		
+triviaqa	If_someone_has_a_BA,_they_are_a_Bachelor_of_what?	none		If someone has a BA, they are a Bachelor of what?	0		
+triviaqa	In_which_book_did_Edgar_Linton_marry_Catherine_Eamshaw?	none		In which book did Edgar Linton marry Catherine Eamshaw?	0		
+triviaqa	Lutra_lutra_is_the_Latin_name_of_which_British_mammal?	none		Lutra lutra is the Latin name of which British mammal?	0		
+triviaqa	Which_was_the_first_commercial_jet_airliner_to_go_into_service_in_the_UK?	none		Which was the first commercial jet airliner to go into service in the UK?	0		

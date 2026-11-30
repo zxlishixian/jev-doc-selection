@@ -1,0 +1,101 @@
+# 接手说明（给接手这个项目的人或 AI）
+
+更新于 2026-11-30。这个仓库是从本地 Mac 的工作区（`/Users/horseli/大四上/ict科研/`）整理出来的，用来在服务器上跑实验。**仓库里只有脚本和研究文档，数据集和模型权重要在服务器上自己下载。**
+
+## 项目一句话
+
+研究 **Jev**（TypeSafe 的快思考判断模型，一次前向就给出各选项的概率）**给小模型挑 RAG 文档能带来多少通用增益**。数据集用 SpecUBench（arXiv 2510.11358）里存好的 BGE-M3 检索结果和“有用文档”标签。
+
+- 方向是学长定的：先**不针对具体某个模型**，Jev 只看“问题 + 文档”做通用筛选。
+- 和用户一起做这个项目的同学是楚瑶。
+
+## 先读什么
+
+1. 本文件。
+2. [`docs/SpecUBench数据集评估与研究计划_2026-11-26.md`](docs/SpecUBench数据集评估与研究计划_2026-11-26.md)：已经和学长、用户定下来的计划。第六节是实验设计，第七节是步骤。
+3. [`results/audit/数据审计报告_2026-11-29.md`](results/audit/数据审计报告_2026-11-29.md)：数据审计结论，会影响答案怎么判、哪些题要排除。
+4. [`docs/handoff.md`](docs/handoff.md)：完整交接记录，**最新的在最前面**。
+   - 2026-11-24 以后的几节和本项目直接相关。
+   - 更早的 SearchAuditBench、Jev 缺点 / 快思考等方向是背景，已经不是当前任务。
+
+## 硬性约束（用户定的，必须遵守）
+
+- **调用 Jev API（付费）和用 GPU 跑实验之前，都要先得到用户明确同意。** 目前两样都**还没有**被同意。
+  - 不要自动扩大付费调用的规模；失败的请求不要自动重试；不要换模型、换账号或提高预算。
+  - 先发极少量请求确认格式、权限和计费，再按用户同意的数量跑。
+- **密钥**：Jev 的密钥放在服务器本地不进 git 的 `.env` 里（变量名 `TYPESAFE_API_KEY`）。**不要打印、不要写进日志、不要提交。** `.gitignore` 已经排除了 `.env` 和 `.env.*`。
+- **数据集和模型权重不进仓库**，只提交脚本、文档和小的结果文件。
+- 下载的数据当作不可信数据：脚本只放 `scripts/`，用 `python3 -I` 运行，数据路径作为参数传入，不在 `data/` 里运行任何东西。
+- 张树文相关资料属于另一个工作空间，和本项目无关，不要引入。
+- 计划文档有一份线上副本给学长看，**改计划前先问用户**。
+- 下载新的数据集（例如 SituatedQA）要先问用户。用户 2026-11-29 说 SituatedQA 先不下。
+- 和用户交流用简体中文。
+
+## 当前进度（2026-11-30）
+
+| 步骤 | 状态 |
+|---|---|
+| 计划 | 已定稿。范围：Qwen3-0.6B/1.7B/4B、Llama-3.2-3B，另加 Qwen3-8B 对接原论文；数据集主要用 NQ、TriviaQA，MS MARCO-FQA 以后再定 |
+| 数据下载 | 本地 Mac 已下好、校验过；**服务器上需要重新下载**，见 README |
+| 数据审计 A / B / E | 已做完不需要 GPU 和 API 的部分。三份抽查样本只有 Claude 的预标注，`human_*` 列等人工复核 |
+| 第 0 步：用 Qwen3-8B 复现一部分原论文标签 | 没做，需要 GPU |
+| 第 1 步：小规模测试 | 没做，需要 GPU，还要调用 Jev |
+
+审计里要带进实验的结论：
+
+- **答案判定**：
+  - 主指标用子串匹配（has_answer），同时报告 EM，都用 [`scripts/answer_match.py`](scripts/answer_match.py)。它和原论文的官方分数逐条一致。
+  - 关掉推理模式（thinking off），回答限制在 32 个 token 以内，**只匹配最终回答**。在推理文字上匹配会多算 12 个百分点。
+- **要标出来、结果分开报告的题**：别名就出现在题目里的题（TriviaQA 7.2%、NQ 1.7%）和极端笼统别名的题，标记在 `results/audit/alias_flags_*.jsonl`，由 `scripts/audit_answers.py` 生成。
+- **时效题**：NQ 估计约 19%，规则只能抓到约四成。小规模测试用 TriviaQA（约 1%），不受影响。NQ 进全量实验前要再定怎么处理。
+- **MS MARCO-FQA**：不进小规模测试。
+
+## 下一步（计划第七节）
+
+**第 0 步**
+
+- 在服务器上下载数据，命令见 README。
+- 用 Qwen3-8B 对一小部分题复现原论文的“不给文档 / 给一篇文档”结果，确认生成流程和答案判定没问题。
+- 原论文的提示词和评测代码在下载下来的 `data/specubench/evaluation/` 里。
+- 标签规则：给这篇文档时答对 − 不给文档时答对 > 0，见 `evaluation/performance_divergence_conut.py`。
+
+**第 1 步：小规模测试**
+
+- TriviaQA 约 500 题，先只用 Qwen3-1.7B 一个模型。
+- 每题用 BGE-M3 的前 20 篇（`top_200_passages.jsonl` 已按排名存好，取前 20 条）。
+- Jev 对 20 篇**逐篇**打分，两种用法都跑：
+  - 重排后取前 k，k = 1 / 3 / 5；
+  - 按阈值过滤，最多 k 篇，可以为 0。Jev 的信心不是概率，阈值要调。
+- 对照：
+  - 不检索；
+  - BGE-M3 前 k；
+  - 重排模型（例如 bge-reranker）；
+  - 理想上限：20 篇逐篇试。
+  - 小规模测试先不跑大模型基线（Qwen3-32B 挑文档）。
+- 指标：
+  - EM 和子串匹配的准确率；
+  - 相对 BGE-M3 前 k 的增益，用配对检验；
+  - 补上的差距比例 = (Jev − BGE 前 k) / (理想上限 − BGE 前 k)；
+  - 成本。
+  - 生成时顺带记录“不给文档答对、给了反而答错”的有害情况。
+- **过关标准**：Jev 前 k 明显好于 BGE-M3 前 k，并且不输给重排模型。达不到就转向分析 Jev 在哪里挑错。
+- 费用粗估：500 题 × 20 篇约 1 万次 Jev 打分，约 2 美元。单价未核实，以实际计费为准。
+
+## 怎么调用 Jev
+
+- 接口：`POST https://api.typesafe.ai/v1/systemone`，请求头 `Authorization: Bearer <TYPESAFE_API_KEY>`。
+- 请求体：`state`（要判断的内容）、`model`、`questions`。每个问题是 `{"type": "choice", "instructions": ..., "criteria": {选项名: 选项说明}}`。
+- 返回：每个选项的 `probabilities`，有时还有 `choice`、`confidence`，以及 `usage`。
+- 以前用的模型版本固定为 `jev-1.13.0`。
+- 公开文档：JevAgentHarness 仓库（<https://github.com/JevAgentHarness/JevAgentHarness>）的 `docs/configuration.md` 里 “Jev wire format” 一节。
+- [`reference/jev_api_example_searchaudit_experiment.py`](reference/jev_api_example_searchaudit_experiment.py) 是以前一个实验（Search Agent 轨迹里定位关键错误）的完整代码，可以参考：
+  - 怎么组请求、怎么校验返回的概率；
+  - 怎么在内存里读密钥、通过 stdin 交给 curl，并在错误信息里抹掉密钥；
+  - 怎么用 `--max-requests` 限制调用次数、已完成的请求不重发、失败不自动重试。
+  - 详见 [`reference/README.md`](reference/README.md)。
+
+## 记录进展
+
+- 新的进展写进 `docs/handoff.md` 的**最前面**：日期、做了什么、有没有调用付费 API 或用 GPU、结果和产出文件在哪。
+- 写完提交到这个仓库。
+- 本地 Mac 上还有一份原始的 `handoff.md`，两边可能会分叉，以仓库为准时在 handoff 里注明。

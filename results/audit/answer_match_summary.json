@@ -1,0 +1,47 @@
+[
+ {
+  "dataset": "nq",
+  "model": "Qwen3-14B",
+  "n": 2837,
+  "has": 2182,
+  "em": 1579,
+  "disputed": 612,
+  "only_loose": 72
+ },
+ {
+  "dataset": "nq",
+  "model": "Qwen3-32B",
+  "n": 2837,
+  "has": 2222,
+  "em": 1293,
+  "disputed": 935,
+  "only_loose": 120
+ },
+ {
+  "dataset": "nq",
+  "model": "Llama-3.1-8B",
+  "n": 2837,
+  "has": 1799,
+  "em": 1099,
+  "disputed": 709,
+  "only_loose": 105
+ },
+ {
+  "dataset": "triviaqa",
+  "model": "Qwen3-32B",
+  "n": 5359,
+  "has": 5080,
+  "em": 4289,
+  "disputed": 794,
+  "only_loose": 82
+ },
+ {
+  "dataset": "nq",
+  "model": "Qwen3-32B-cot",
+  "n": 2837,
+  "has": 1944,
+  "em": 1361,
+  "disputed": 602,
+  "only_loose": 93
+ }
+]

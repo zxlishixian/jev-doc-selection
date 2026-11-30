@@ -1,0 +1,21 @@
+== coverage
+   gt_answer.jsonl 3199 questions; gt_answer_single.jsonl 3306 lines, 3255 unique
+   in single but not in gt_answer: 56 (empty extraction: 32)
+== extracted answers (3199 questions)
+   empty                0    0.0%
+   extractive_all    2968   92.8%
+   extractive_none    109    3.4%
+   in_question        143    4.5%
+   list_like          489   15.3%
+   numeric           1468   45.9%
+   long_alias          80    2.5%
+   yes_no              34    1.1%
+   mojibake             0    0.0%
+   aliases per question: Counter({1: 2321, 2: 491, 5: 159, 3: 143, 4: 85})  (5 = 5 or more)
+   original answer tokens: median 11, p90 27
+   first word of question: what 819, how 640, where 277, who 266, when 181, average 73, which 63, cost 35, most 25, what's 22, population 20, largest 19, calories 16, symptoms 16, the 15
+== gold alias in top-20 BGE-M3 passages
+   nq        2608/2837 questions (91.9%); passages with mojibake 9/56740 (0.0%)
+   triviaqa  5187/5359 questions (96.8%); passages with mojibake 28/107180 (0.0%)
+   msmarco   2613/3199 questions (81.7%); passages with mojibake 3551/63980 (5.6%)
+sample: 100 rows
