@@ -2,7 +2,7 @@
 
 对应计划：[docs/SpecUBench数据集评估与研究计划_2026-11-26.md](docs/SpecUBench数据集评估与研究计划_2026-11-26.md)。
 
-**接手的人或 AI 先读 [CLAUDE.md](CLAUDE.md)**：里面有硬性约束、当前进度和下一步。
+**接手的人或 AI 先读 [AGENTS.md](AGENTS.md)**：里面有硬性约束、当前进度和下一步（`CLAUDE.md` 引用的是同一份内容）。
 
 ## 服务器上快速开始
 
