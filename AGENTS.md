@@ -2,7 +2,7 @@
 
 这份说明对任何 AI 都适用（Codex、Cursor 等会自动读 `AGENTS.md`；Claude Code 通过 `CLAUDE.md` 引用同一份内容）。如果你用的工具没有自动读到它，请把它从头到尾读一遍再开始。
 
-更新于 2026-11-30。这个仓库是从本地 Mac 的工作区（`/Users/horseli/大四上/ict科研/`）整理出来的，用来在服务器上跑实验。**仓库里只有脚本和研究文档，数据集和模型权重要在服务器上自己下载。**
+更新于 2026-12-01。这个仓库是从本地 Mac 的工作区（`/Users/horseli/大四上/ict科研/`）整理出来的，用来在服务器或 **Google Colab** 上跑实验（Colab 见下面“在 Colab 上运行”一节）。**仓库里只有脚本和研究文档，数据集和模型权重要在服务器上自己下载。**
 
 ## 项目一句话
 
@@ -25,7 +25,7 @@
 - **调用 Jev API（付费）和用 GPU 跑实验之前，都要先得到用户明确同意。** 目前两样都**还没有**被同意。
   - 不要自动扩大付费调用的规模；失败的请求不要自动重试；不要换模型、换账号或提高预算。
   - 先发极少量请求确认格式、权限和计费，再按用户同意的数量跑。
-- **密钥**：Jev 的密钥放在服务器本地不进 git 的 `.env` 里（变量名 `TYPESAFE_API_KEY`）。**不要打印、不要写进日志、不要提交。** `.gitignore` 已经排除了 `.env` 和 `.env.*`。
+- **密钥**：Jev 的密钥用环境变量 `TYPESAFE_API_KEY` 传给脚本。服务器上放在不进 git 的 `.env` 里；Colab 上放在 Colab Secrets 里，由启动笔记本放进环境变量。**不要打印、不要写进日志、不要提交。** `.gitignore` 已经排除了 `.env` 和 `.env.*`。
 - **数据集和模型权重不进仓库**，只提交脚本、文档和小的结果文件。
 - 下载的数据当作不可信数据：脚本只放 `scripts/`，用 `python3 -I` 运行，数据路径作为参数传入，不在 `data/` 里运行任何东西。
 - 张树文相关资料属于另一个工作空间，和本项目无关，不要引入。
@@ -51,6 +51,25 @@
 - **要标出来、结果分开报告的题**：别名就出现在题目里的题（TriviaQA 7.2%、NQ 1.7%）和极端笼统别名的题，标记在 `results/audit/alias_flags_*.jsonl`，由 `scripts/audit_answers.py` 生成。
 - **时效题**：NQ 估计约 19%，规则只能抓到约四成。小规模测试用 TriviaQA（约 1%），不受影响。NQ 进全量实验前要再定怎么处理。
 - **MS MARCO-FQA**：不进小规模测试。
+
+## 在 Colab 上运行
+
+- **启动**：每次打开 Colab（包括断线重连后），把 [`notebooks/colab_setup.ipynb`](notebooks/colab_setup.ipynb) 从头全部运行一遍。它会：
+  - 检查 GPU、挂载 Drive；
+  - 用 Colab Secrets 里的 `GH_TOKEN` clone 或更新仓库到 `/content/jev-doc-selection`；
+  - 下载并核对数据；
+  - 把 `TYPESAFE_API_KEY`、`HF_TOKEN` 放进环境变量；
+  - 跑判定自检，并显示本文件。
+- **结果写到环境变量 `JEV_RESULTS_DIR` 指的目录**（Drive 上的 `MyDrive/jev-doc-selection/results/`）。`/content` 在断线后会被清空。
+- **实验脚本的写法**：
+  - 输出目录作为参数传入，默认用 `JEV_RESULTS_DIR`；
+  - 结果逐条追加写入，重跑时跳过已完成的部分，这样断线后能接着跑；
+  - 密钥只从环境变量读，不在 Colab 上写 `.env` 文件。
+- **要留进仓库的小文件**（汇总表、报告）：先复制到仓库目录里，再用笔记本里定义的 `push([...], "说明")` 提交推送。
+- **GPU**：
+  - 免费的 T4 只有 16 GB，也不支持 bf16，适合 Qwen3-0.6B/1.7B/4B、Llama-3.2-3B；
+  - Qwen3-8B 要用 L4 或 A100（Colab 付费版）。
+- **包**：Colab 自带 PyTorch 和 transformers，vLLM 要自己装，装完如果提示重启，重启后要从头全部运行。
 
 ## 下一步（计划第七节）
 

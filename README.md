@@ -20,6 +20,8 @@ python3 -I scripts/answer_match.py data/specubench/Golden_utility_passage/nq/.ip
 
 脚本只用 Python 标准库（3.8 以上）和系统的 `curl`。
 
+**在 Google Colab 上**：打开 [`notebooks/colab_setup.ipynb`](notebooks/colab_setup.ipynb)，菜单 代码执行程序 → 全部运行。它会自动完成上面的下载和自检；第一次用之前要先在 Colab Secrets 里添加 `GH_TOKEN`，笔记本开头有说明。
+
 ## 目录
 
 | 目录 | 放什么 |
@@ -30,6 +32,7 @@ python3 -I scripts/answer_match.py data/specubench/Golden_utility_passage/nq/.ip
 | `results/` | 实验结果；`results/audit/` 是数据审计的结果（可由脚本重新生成的大文件不进 git） |
 | `docs/` | 研究计划、交接记录 `handoff.md`（最新在前） |
 | `reference/` | 以前调用 Jev API 的代码，供参考 |
+| `notebooks/` | Colab 启动笔记本 |
 | `logs/` | 运行日志 |
 
 ## 数据
