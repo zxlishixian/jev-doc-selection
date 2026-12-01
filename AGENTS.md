@@ -22,7 +22,7 @@
 
 ## 硬性约束（用户定的，必须遵守）
 
-- **调用 Jev API（付费）和用 GPU 跑实验之前，都要先得到用户明确同意。** 目前两样都**还没有**被同意。
+- **调用 Jev API（付费）和用 GPU 跑实验之前，都要先得到用户明确同意。** 2026-12-01 用户同意并已完成小规模测试的 Jev 打分（TriviaQA 500 题 × 20 篇，在本地 Mac 上跑，约 0.55 美元）；**其余 Jev 调用（包括补发失败的 46 条）和 GPU 运行仍要先问。**
   - 不要自动扩大付费调用的规模；失败的请求不要自动重试；不要换模型、换账号或提高预算。
   - 先发极少量请求确认格式、权限和计费，再按用户同意的数量跑。
 - **密钥**：Jev 的密钥用环境变量 `TYPESAFE_API_KEY` 传给脚本。服务器上放在不进 git 的 `.env` 里；Colab 上放在 Colab Secrets 里，由启动笔记本放进环境变量。**不要打印、不要写进日志、不要提交。** `.gitignore` 已经排除了 `.env` 和 `.env.*`。
@@ -33,7 +33,7 @@
 - 下载新的数据集（例如 SituatedQA）要先问用户。用户 2026-11-29 说 SituatedQA 先不下。
 - 和用户交流用简体中文。
 
-## 当前进度（2026-11-30）
+## 当前进度（2026-12-01）
 
 | 步骤 | 状态 |
 |---|---|
@@ -41,7 +41,7 @@
 | 数据下载 | 本地 Mac 已下好、校验过；**服务器上需要重新下载**，见 README |
 | 数据审计 A / B / E | 已做完不需要 GPU 和 API 的部分。三份抽查样本只有 Claude 的预标注，`human_*` 列等人工复核 |
 | 第 0 步：用 Qwen3-8B 复现一部分原论文标签 | 没做，需要 GPU |
-| 第 1 步：小规模测试 | 没做，需要 GPU，还要调用 Jev |
+| 第 1 步：小规模测试 | **Jev 打分已完成**（本地 Mac；结果和用法见 [`results/jev_scores/README.md`](results/jev_scores/README.md)；和现有标签对比，Jev 的排序明显好于 BGE-M3 原始顺序）。还差：在 GPU 上生成回答（各方法 + 理想上限）、重排模型打分、汇总指标 |
 
 审计里要带进实验的结论：
 
@@ -100,7 +100,7 @@
   - 成本。
   - 生成时顺带记录“不给文档答对、给了反而答错”的有害情况。
 - **过关标准**：Jev 前 k 明显好于 BGE-M3 前 k，并且不输给重排模型。达不到就转向分析 Jev 在哪里挑错。
-- 费用粗估：500 题 × 20 篇约 1 万次 Jev 打分，约 2 美元。单价未核实，以实际计费为准。
+- Jev 打分已在本地 Mac 做完（`results/jev_scores/triviaqa_pilot500_v1/`），按公开价估算约 0.55 美元。GPU 端直接读 `scores.jsonl`，**不用再调用 Jev**；用法见 `results/jev_scores/README.md`。
 
 ## 怎么调用 Jev
 
@@ -108,6 +108,7 @@
 - 请求体：`state`（要判断的内容）、`model`、`questions`。每个问题是 `{"type": "choice", "instructions": ..., "criteria": {选项名: 选项说明}}`。
 - 返回：每个选项的 `probabilities`，有时还有 `choice`、`confidence`，以及 `usage`。
 - 以前用的模型版本固定为 `jev-1.13.0`。
+- 本项目的打分脚本：[`scripts/jev_score_passages.py`](scripts/jev_score_passages.py)（prepare / run / report，只有 run 花钱）。返回的概率只有两位小数，排序时同分按 BGE-M3 名次。国内那台服务器调用 Jev 返回 451，所以 Jev 打分放在本地 Mac 上做。
 - 公开文档：JevAgentHarness 仓库（<https://github.com/JevAgentHarness/JevAgentHarness>）的 `docs/configuration.md` 里 “Jev wire format” 一节。
 - [`reference/jev_api_example_searchaudit_experiment.py`](reference/jev_api_example_searchaudit_experiment.py) 是以前一个实验（Search Agent 轨迹里定位关键错误）的完整代码，可以参考：
   - 怎么组请求、怎么校验返回的概率；

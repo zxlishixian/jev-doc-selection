@@ -1,0 +1,50 @@
+{
+ "prompt_version": "passage_helps_v1",
+ "model_requested": "jev-1.13.0",
+ "models_returned": [
+  "jev-1.13.0"
+ ],
+ "n_requests": 10000,
+ "n_attempted": 10000,
+ "status_counts": {
+  "ok": 9954,
+  "transport_error:None": 46
+ },
+ "valid_by": {
+  "probabilities": 9954
+ },
+ "questions_with_all_k_scores": 460,
+ "cost_usd_reported": 0.0,
+ "responses_with_reported_cost": 0,
+ "input_tokens": 5471086,
+ "cost_usd_estimate_if_unreported": 0.547109,
+ "latency_s": {
+  "0.1": 0.535,
+  "0.25": 0.617,
+  "0.5": 0.837,
+  "0.75": 1.169,
+  "0.9": 1.712
+ },
+ "p_useful": {
+  "0.1": 0.0,
+  "0.25": 0.0,
+  "0.5": 0.06,
+  "0.75": 0.94,
+  "0.9": 1.0
+ },
+ "share_p_useful_ge_0.5": 0.3702,
+ "p_useful_when_passage_has_answer": {
+  "0.1": 0.13,
+  "0.25": 0.71,
+  "0.5": 0.98,
+  "0.75": 1.0,
+  "0.9": 1.0
+ },
+ "p_useful_when_passage_lacks_answer": {
+  "0.1": 0.0,
+  "0.25": 0.0,
+  "0.5": 0.0,
+  "0.75": 0.05,
+  "0.9": 0.39
+ }
+}

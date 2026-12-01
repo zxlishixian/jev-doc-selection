@@ -21,3 +21,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .ipynb_checkpoints/
+
+# Jev 请求体含文档原文，可由 jev_score_passages.py prepare 原样重建（manifest 里有校验码）
+results/jev_scores/*/requests.jsonl

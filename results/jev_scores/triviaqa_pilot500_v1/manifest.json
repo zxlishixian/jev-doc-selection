@@ -1,0 +1,25 @@
+{
+ "created": "2026-12-01T13:47:40+00:00",
+ "dataset": "triviaqa",
+ "n_questions": 500,
+ "k": 20,
+ "salt": "jev-doc-selection-pilot-2026-12",
+ "selection": "first n question ids sorted by sha256(salt|query_id)",
+ "model": "jev-1.13.0",
+ "url": "https://api.typesafe.ai/v1/systemone",
+ "prompt_version": "passage_helps_v1",
+ "question_name": "passage_helps",
+ "instructions": "A small language model will answer the QUESTION below in a few words, using the PASSAGE as its only context. Judge whether this passage would help it give the correct answer.",
+ "criteria": {
+  "useful": "The passage contains the correct answer to the question, stated or clearly implied, so a reader of the passage can answer correctly.",
+  "not_useful": "The passage does not contain the correct answer: it is about something else, or it only mentions the question's topic or entities without giving the answer."
+ },
+ "state_template": "QUESTION: {query}\\n\\nPASSAGE\\nTitle: {title}\\n{text}",
+ "n_requests": 10000,
+ "source_files": {
+  "triviaqa-dev.jsonl": "fa354047d154542a8c023531f31b7661a00da2a190a1c88aa9455c8b84734a18",
+  "gt_answer.jsonl": "d85021b8b7562dadb0da8384e667f7cf42d8b836df05bbeb98b4778f3d6d97f0",
+  "top_200_passages.jsonl": "34ae5ddc8cbabfc74633e760d8dcda4dee1cb7de803c725888d20b46bcfcbb41"
+ },
+ "requests_sha256": "4e878e618462b76570ccbfa392aed12903044fd81a95cb144493bc643b59cba5"
+}
