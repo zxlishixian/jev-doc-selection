@@ -169,7 +169,7 @@
 {"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 9, "docid": "24096282", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 10, "docid": "15892088", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 11, "docid": "5339912", "has_answer": 1, "status": "ok", "p_useful": 0.3}
-{"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 12, "docid": "25663710", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 12, "docid": "25663710", "has_answer": 1, "status": "ok", "p_useful": 0.96}
 {"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 13, "docid": "16492059", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 14, "docid": "8093306", "has_answer": 1, "status": "ok", "p_useful": 0.92}
 {"query_id": "What_is_the_name_of_a_calculating_machine_that_originally_consisted_of_beans_or_stones_moved_in_grooves_in_sand_or_on_tablets_of_wood,_stone,_or_metal?", "rank": 15, "docid": "22434056", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -456,7 +456,7 @@
 {"query_id": "Mr_and_Mrs_Potato_Head_appear_in_which_film_franchise?", "rank": 16, "docid": "4115259", "has_answer": 0, "status": "ok", "p_useful": 0.12}
 {"query_id": "Mr_and_Mrs_Potato_Head_appear_in_which_film_franchise?", "rank": 17, "docid": "22362752", "has_answer": 0, "status": "ok", "p_useful": 0.4}
 {"query_id": "Mr_and_Mrs_Potato_Head_appear_in_which_film_franchise?", "rank": 18, "docid": "3879676", "has_answer": 0, "status": "ok", "p_useful": 0.01}
-{"query_id": "Mr_and_Mrs_Potato_Head_appear_in_which_film_franchise?", "rank": 19, "docid": "22362764", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Mr_and_Mrs_Potato_Head_appear_in_which_film_franchise?", "rank": 19, "docid": "22362764", "has_answer": 1, "status": "ok", "p_useful": 0.91}
 {"query_id": "Mr_and_Mrs_Potato_Head_appear_in_which_film_franchise?", "rank": 20, "docid": "22362750", "has_answer": 0, "status": "ok", "p_useful": 0.25}
 {"query_id": "The_fictional_characters_William_Dobbin_and_Rawdon_Crawley_appear_in_which_novel?", "rank": 1, "docid": "29806388", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "The_fictional_characters_William_Dobbin_and_Rawdon_Crawley_appear_in_which_novel?", "rank": 2, "docid": "7304164", "has_answer": 1, "status": "ok", "p_useful": 0.94}
@@ -665,9 +665,9 @@
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 5, "docid": "4130798", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 6, "docid": "13372099", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 7, "docid": "270831", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 8, "docid": "17041065", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 8, "docid": "17041065", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 9, "docid": "25473709", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 10, "docid": "34982871", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 10, "docid": "34982871", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 11, "docid": "4802879", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 12, "docid": "31288501", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_the_UK_television_series_‘Doctor_Who’,_what_is_the_name_of_the_leader_of_the_underground-dwelling_race_‘Tractators’?", "rank": 13, "docid": "34377432", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -998,7 +998,7 @@
 {"query_id": "Which_literary_location_did_John_Jarndyce_own?", "rank": 18, "docid": "2421641", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Which_literary_location_did_John_Jarndyce_own?", "rank": 19, "docid": "14950856", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_literary_location_did_John_Jarndyce_own?", "rank": 20, "docid": "7341889", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "What_type_of_exhibit_can_be_seen_in_the_military_museum_at_Bovington_in_Dorset?", "rank": 1, "docid": "27017062", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "What_type_of_exhibit_can_be_seen_in_the_military_museum_at_Bovington_in_Dorset?", "rank": 1, "docid": "27017062", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "What_type_of_exhibit_can_be_seen_in_the_military_museum_at_Bovington_in_Dorset?", "rank": 2, "docid": "20081364", "has_answer": 1, "status": "ok", "p_useful": 0.99}
 {"query_id": "What_type_of_exhibit_can_be_seen_in_the_military_museum_at_Bovington_in_Dorset?", "rank": 3, "docid": "30352200", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "What_type_of_exhibit_can_be_seen_in_the_military_museum_at_Bovington_in_Dorset?", "rank": 4, "docid": "22242730", "has_answer": 1, "status": "ok", "p_useful": 0.63}
@@ -1280,7 +1280,7 @@
 {"query_id": "In_the_novel_by_Dumas,_where_was_the_Count_of_Monte_Cristo_imprisoned_for_14_years?", "rank": 20, "docid": "5888858", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 1, "docid": "34192493", "has_answer": 0, "status": "ok", "p_useful": 0.19}
 {"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 2, "docid": "34192497", "has_answer": 0, "status": "ok", "p_useful": 0.2}
-{"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 3, "docid": "34896299", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 3, "docid": "34896299", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 4, "docid": "34896320", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 5, "docid": "3993091", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "(As_at_2012,_and_here_translated_into_English)_it_is_illegal_to_use_the_slogan_'One_People,_one_Empire,_one_Leader'_in_what_country?", "rank": 6, "docid": "7778770", "has_answer": 0, "status": "ok", "p_useful": 0.04}
@@ -1570,7 +1570,7 @@
 {"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 10, "docid": "20917385", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 11, "docid": "32365813", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 12, "docid": "12383243", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 13, "docid": "9393632", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 13, "docid": "9393632", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 14, "docid": "22114790", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 15, "docid": "3300337", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "what_is_chased_down_Cooper's_Hill_in_Gloucestershire_in_a_traditional_race_every_Spring_Bank_Holiday?", "rank": 16, "docid": "20917399", "has_answer": 1, "status": "ok", "p_useful": 0.91}
@@ -1736,7 +1736,7 @@
 {"query_id": "Lacock_Abbey_in_Wiltshire,_now_in_the_hands_of_the_National_Trust,_was_the_home_of_which_pioneer_of_photography?", "rank": 16, "docid": "24348525", "has_answer": 0, "status": "ok", "p_useful": 0.04}
 {"query_id": "Lacock_Abbey_in_Wiltshire,_now_in_the_hands_of_the_National_Trust,_was_the_home_of_which_pioneer_of_photography?", "rank": 17, "docid": "24814998", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Lacock_Abbey_in_Wiltshire,_now_in_the_hands_of_the_National_Trust,_was_the_home_of_which_pioneer_of_photography?", "rank": 18, "docid": "9699764", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Lacock_Abbey_in_Wiltshire,_now_in_the_hands_of_the_National_Trust,_was_the_home_of_which_pioneer_of_photography?", "rank": 19, "docid": "4848076", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Lacock_Abbey_in_Wiltshire,_now_in_the_hands_of_the_National_Trust,_was_the_home_of_which_pioneer_of_photography?", "rank": 19, "docid": "4848076", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Lacock_Abbey_in_Wiltshire,_now_in_the_hands_of_the_National_Trust,_was_the_home_of_which_pioneer_of_photography?", "rank": 20, "docid": "35576045", "has_answer": 0, "status": "ok", "p_useful": 0.2}
 {"query_id": "What_game,_created_in_1904_by_a_quaker,_Elizabeth_(Lizzie)_Phillips,_when_revised_by_Charles_Darrow_and_others_became_one_of_the_world's_most_played_commercial_board_games?", "rank": 1, "docid": "29438073", "has_answer": 1, "status": "ok", "p_useful": 0.66}
 {"query_id": "What_game,_created_in_1904_by_a_quaker,_Elizabeth_(Lizzie)_Phillips,_when_revised_by_Charles_Darrow_and_others_became_one_of_the_world's_most_played_commercial_board_games?", "rank": 2, "docid": "24281061", "has_answer": 1, "status": "ok", "p_useful": 0.81}
@@ -2052,7 +2052,7 @@
 {"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 12, "docid": "28244137", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 13, "docid": "28244117", "has_answer": 0, "status": "ok", "p_useful": 0.53}
 {"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 14, "docid": "28244125", "has_answer": 0, "status": "ok", "p_useful": 0.15}
-{"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 15, "docid": "28244115", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 15, "docid": "28244115", "has_answer": 0, "status": "ok", "p_useful": 1.0}
 {"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 16, "docid": "28244121", "has_answer": 0, "status": "ok", "p_useful": 0.06}
 {"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 17, "docid": "28244156", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "To_the_nearest_two,_how_many_tennis_Grand_Slam_titles_did_Jimmy_Connors_win?", "rank": 18, "docid": "28244118", "has_answer": 0, "status": "ok", "p_useful": 0.29}
@@ -2295,7 +2295,7 @@
 {"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 15, "docid": "30573909", "has_answer": 0, "status": "ok", "p_useful": 0.13}
 {"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 16, "docid": "21449991", "has_answer": 0, "status": "ok", "p_useful": 0.85}
 {"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 17, "docid": "5506262", "has_answer": 0, "status": "ok", "p_useful": 0.82}
-{"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 18, "docid": "5716264", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 18, "docid": "5716264", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 19, "docid": "5716262", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Who_wrote_the_music_for_'Jerusalem'?", "rank": 20, "docid": "3222806", "has_answer": 0, "status": "ok", "p_useful": 0.96}
 {"query_id": "Bernie_Ecclestone_and_Flavio_Briatore_were_at_one_time_co-owners_of_which_Premier_League_club?", "rank": 1, "docid": "30529296", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -2317,7 +2317,7 @@
 {"query_id": "Bernie_Ecclestone_and_Flavio_Briatore_were_at_one_time_co-owners_of_which_Premier_League_club?", "rank": 17, "docid": "30529312", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Bernie_Ecclestone_and_Flavio_Briatore_were_at_one_time_co-owners_of_which_Premier_League_club?", "rank": 18, "docid": "18068011", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Bernie_Ecclestone_and_Flavio_Briatore_were_at_one_time_co-owners_of_which_Premier_League_club?", "rank": 19, "docid": "30529339", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Bernie_Ecclestone_and_Flavio_Briatore_were_at_one_time_co-owners_of_which_Premier_League_club?", "rank": 20, "docid": "16768", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Bernie_Ecclestone_and_Flavio_Briatore_were_at_one_time_co-owners_of_which_Premier_League_club?", "rank": 20, "docid": "16768", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Which_is_the_most_powerful_chess_piece?", "rank": 1, "docid": "5383523", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Which_is_the_most_powerful_chess_piece?", "rank": 2, "docid": "24120688", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Which_is_the_most_powerful_chess_piece?", "rank": 3, "docid": "5481839", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -2889,7 +2889,7 @@
 {"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 9, "docid": "17984819", "has_answer": 0, "status": "ok", "p_useful": 0.18}
 {"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 10, "docid": "30583344", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 11, "docid": "17466687", "has_answer": 0, "status": "ok", "p_useful": 0.02}
-{"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 12, "docid": "25746053", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 12, "docid": "25746053", "has_answer": 1, "status": "ok", "p_useful": 0.07}
 {"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 13, "docid": "34592982", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 14, "docid": "30502440", "has_answer": 1, "status": "ok", "p_useful": 0.37}
 {"query_id": "What_is_next_in_the_sequence:_Lima,_Quito,_Bogota...?", "rank": 15, "docid": "17537366", "has_answer": 0, "status": "ok", "p_useful": 0.55}
@@ -2927,7 +2927,7 @@
 {"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 7, "docid": "33218829", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 8, "docid": "20062721", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 9, "docid": "15304344", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 10, "docid": "21947512", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 10, "docid": "21947512", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 11, "docid": "15304347", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 12, "docid": "7277970", "has_answer": 0, "status": "ok", "p_useful": 0.03}
 {"query_id": "Which_method_of_painting_consists_of_applying_pigment_to_wet_plaster?", "rank": 13, "docid": "21947511", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -3358,7 +3358,7 @@
 {"query_id": "The_advance_south_into_England_by_Bonnie_Prince_Charlie_in_1745_reached_approximately_as_far_as_the_Swarkstone_Bridge_on_which_major_English_River?", "rank": 18, "docid": "25438393", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "The_advance_south_into_England_by_Bonnie_Prince_Charlie_in_1745_reached_approximately_as_far_as_the_Swarkstone_Bridge_on_which_major_English_River?", "rank": 19, "docid": "8935633", "has_answer": 1, "status": "ok", "p_useful": 0.5}
 {"query_id": "The_advance_south_into_England_by_Bonnie_Prince_Charlie_in_1745_reached_approximately_as_far_as_the_Swarkstone_Bridge_on_which_major_English_River?", "rank": 20, "docid": "26278153", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "HRH_Princess_Anne?s_Gloucestershire_country_home_is_called_what?", "rank": 1, "docid": "4619418", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "HRH_Princess_Anne?s_Gloucestershire_country_home_is_called_what?", "rank": 1, "docid": "4619418", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "HRH_Princess_Anne?s_Gloucestershire_country_home_is_called_what?", "rank": 2, "docid": "29793202", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "HRH_Princess_Anne?s_Gloucestershire_country_home_is_called_what?", "rank": 3, "docid": "9750035", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "HRH_Princess_Anne?s_Gloucestershire_country_home_is_called_what?", "rank": 4, "docid": "20998427", "has_answer": 0, "status": "ok", "p_useful": 0.03}
@@ -3387,7 +3387,7 @@
 {"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 7, "docid": "5925582", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 8, "docid": "25610268", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 9, "docid": "19335331", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 10, "docid": "17457250", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 10, "docid": "17457250", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 11, "docid": "26762603", "has_answer": 1, "status": "ok", "p_useful": 0.99}
 {"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 12, "docid": "8269107", "has_answer": 1, "status": "ok", "p_useful": 0.92}
 {"query_id": "What_is_the_Greek_and_Turkish_delicacy_of_spiced_rice_and_meat_wrapped_in_vine_leaves?", "rank": 13, "docid": "14135825", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -3432,7 +3432,7 @@
 {"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 12, "docid": "22141417", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 13, "docid": "24983498", "has_answer": 1, "status": "ok", "p_useful": 0.98}
 {"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 14, "docid": "22141418", "has_answer": 1, "status": "ok", "p_useful": 1.0}
-{"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 15, "docid": "4087412", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 15, "docid": "4087412", "has_answer": 1, "status": "ok", "p_useful": 0.68}
 {"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 16, "docid": "22882097", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 17, "docid": "33738576", "has_answer": 1, "status": "ok", "p_useful": 0.91}
 {"query_id": "The_Centigrade_temperature_scale_is_also_known_commonly_by_what_name?", "rank": 18, "docid": "24983497", "has_answer": 1, "status": "ok", "p_useful": 0.94}
@@ -3557,8 +3557,8 @@
 {"query_id": "“Tis_Herself’_published_in_2005_was_the_autobiography_of_which_Irish-American_actress?", "rank": 17, "docid": "30070695", "has_answer": 0, "status": "ok", "p_useful": 0.07}
 {"query_id": "“Tis_Herself’_published_in_2005_was_the_autobiography_of_which_Irish-American_actress?", "rank": 18, "docid": "19098898", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "“Tis_Herself’_published_in_2005_was_the_autobiography_of_which_Irish-American_actress?", "rank": 19, "docid": "17815203", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "“Tis_Herself’_published_in_2005_was_the_autobiography_of_which_Irish-American_actress?", "rank": 20, "docid": "29462947", "has_answer": 0, "status": "transport_error:None"}
-{"query_id": "In_which_country_are_the_ruins_of_the_ancient_city_of_Carthage?", "rank": 1, "docid": "23659213", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "“Tis_Herself’_published_in_2005_was_the_autobiography_of_which_Irish-American_actress?", "rank": 20, "docid": "29462947", "has_answer": 0, "status": "ok", "p_useful": 0.01}
+{"query_id": "In_which_country_are_the_ruins_of_the_ancient_city_of_Carthage?", "rank": 1, "docid": "23659213", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "In_which_country_are_the_ruins_of_the_ancient_city_of_Carthage?", "rank": 2, "docid": "30613078", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "In_which_country_are_the_ruins_of_the_ancient_city_of_Carthage?", "rank": 3, "docid": "25553874", "has_answer": 0, "status": "ok", "p_useful": 0.06}
 {"query_id": "In_which_country_are_the_ruins_of_the_ancient_city_of_Carthage?", "rank": 4, "docid": "10500035", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -3836,7 +3836,7 @@
 {"query_id": "Which_Palestinian_co-founded_al_Fatah_in_1957?", "rank": 16, "docid": "34737763", "has_answer": 1, "status": "ok", "p_useful": 0.01}
 {"query_id": "Which_Palestinian_co-founded_al_Fatah_in_1957?", "rank": 17, "docid": "17433272", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_Palestinian_co-founded_al_Fatah_in_1957?", "rank": 18, "docid": "24922487", "has_answer": 1, "status": "ok", "p_useful": 0.17}
-{"query_id": "Which_Palestinian_co-founded_al_Fatah_in_1957?", "rank": 19, "docid": "35574011", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Which_Palestinian_co-founded_al_Fatah_in_1957?", "rank": 19, "docid": "35574011", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_Palestinian_co-founded_al_Fatah_in_1957?", "rank": 20, "docid": "24922503", "has_answer": 1, "status": "ok", "p_useful": 0.16}
 {"query_id": "Who_was_hanged_in_1962_for_the_murder_of_Michael_Gregson?", "rank": 1, "docid": "17248347", "has_answer": 1, "status": "ok", "p_useful": 0.99}
 {"query_id": "Who_was_hanged_in_1962_for_the_murder_of_Michael_Gregson?", "rank": 2, "docid": "25228488", "has_answer": 0, "status": "ok", "p_useful": 0.17}
@@ -4353,7 +4353,7 @@
 {"query_id": "What_is_the_currency_of_Lithuania?", "rank": 13, "docid": "21337621", "has_answer": 1, "status": "ok", "p_useful": 0.89}
 {"query_id": "What_is_the_currency_of_Lithuania?", "rank": 14, "docid": "21337624", "has_answer": 1, "status": "ok", "p_useful": 0.68}
 {"query_id": "What_is_the_currency_of_Lithuania?", "rank": 15, "docid": "364940", "has_answer": 1, "status": "ok", "p_useful": 0.66}
-{"query_id": "What_is_the_currency_of_Lithuania?", "rank": 16, "docid": "9140613", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "What_is_the_currency_of_Lithuania?", "rank": 16, "docid": "9140613", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "What_is_the_currency_of_Lithuania?", "rank": 17, "docid": "28724999", "has_answer": 1, "status": "ok", "p_useful": 0.95}
 {"query_id": "What_is_the_currency_of_Lithuania?", "rank": 18, "docid": "13201373", "has_answer": 0, "status": "ok", "p_useful": 0.02}
 {"query_id": "What_is_the_currency_of_Lithuania?", "rank": 19, "docid": "21337625", "has_answer": 1, "status": "ok", "p_useful": 0.59}
@@ -4749,7 +4749,7 @@
 {"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 9, "docid": "5149887", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 10, "docid": "5063889", "has_answer": 0, "status": "ok", "p_useful": 0.03}
 {"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 11, "docid": "5149885", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 12, "docid": "5149852", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 12, "docid": "5149852", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 13, "docid": "18806141", "has_answer": 1, "status": "ok", "p_useful": 0.28}
 {"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 14, "docid": "3327000", "has_answer": 1, "status": "ok", "p_useful": 0.87}
 {"query_id": "Also_a_plumber,_what_is_the_name_of_'Super_Mario's'_older_brother?", "rank": 15, "docid": "15843499", "has_answer": 1, "status": "ok", "p_useful": 0.04}
@@ -4959,7 +4959,7 @@
 {"query_id": "\"Which_English_comedian_had_a_minor_hit_in_1958_with_his_cover_version_of_the_Bobby_Darin_song,_\"\"Splish_Splash\"\"?\"", "rank": 19, "docid": "3454406", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"Which_English_comedian_had_a_minor_hit_in_1958_with_his_cover_version_of_the_Bobby_Darin_song,_\"\"Splish_Splash\"\"?\"", "rank": 20, "docid": "2779505", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_which_English_county_was_Henry_1st_born?", "rank": 1, "docid": "22974742", "has_answer": 1, "status": "ok", "p_useful": 1.0}
-{"query_id": "In_which_English_county_was_Henry_1st_born?", "rank": 2, "docid": "22974751", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "In_which_English_county_was_Henry_1st_born?", "rank": 2, "docid": "22974751", "has_answer": 0, "status": "ok", "p_useful": 0.02}
 {"query_id": "In_which_English_county_was_Henry_1st_born?", "rank": 3, "docid": "22974736", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "In_which_English_county_was_Henry_1st_born?", "rank": 4, "docid": "4068425", "has_answer": 0, "status": "ok", "p_useful": 0.44}
 {"query_id": "In_which_English_county_was_Henry_1st_born?", "rank": 5, "docid": "11042631", "has_answer": 0, "status": "ok", "p_useful": 0.01}
@@ -5178,7 +5178,7 @@
 {"query_id": "The_Battle_of_the_Plains_of_Abraham_in_1759,_a_pivotal_battle_in_the_Seven_Years'_War_fought_between_the_English_and_the_French,_is_the_only_major_confrontation_ever_to_have_taken_place_in_what_country?", "rank": 18, "docid": "22363626", "has_answer": 0, "status": "ok", "p_useful": 0.23}
 {"query_id": "The_Battle_of_the_Plains_of_Abraham_in_1759,_a_pivotal_battle_in_the_Seven_Years'_War_fought_between_the_English_and_the_French,_is_the_only_major_confrontation_ever_to_have_taken_place_in_what_country?", "rank": 19, "docid": "31911347", "has_answer": 0, "status": "ok", "p_useful": 0.03}
 {"query_id": "The_Battle_of_the_Plains_of_Abraham_in_1759,_a_pivotal_battle_in_the_Seven_Years'_War_fought_between_the_English_and_the_French,_is_the_only_major_confrontation_ever_to_have_taken_place_in_what_country?", "rank": 20, "docid": "3832423", "has_answer": 0, "status": "ok", "p_useful": 0.04}
-{"query_id": "The_International_Bureau_of_Weights_and_Measures_is_based_in_which_European_country?", "rank": 1, "docid": "7167707", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "The_International_Bureau_of_Weights_and_Measures_is_based_in_which_European_country?", "rank": 1, "docid": "7167707", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "The_International_Bureau_of_Weights_and_Measures_is_based_in_which_European_country?", "rank": 2, "docid": "8375624", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "The_International_Bureau_of_Weights_and_Measures_is_based_in_which_European_country?", "rank": 3, "docid": "7167708", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "The_International_Bureau_of_Weights_and_Measures_is_based_in_which_European_country?", "rank": 4, "docid": "863938", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -5329,7 +5329,7 @@
 {"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 9, "docid": "22832080", "has_answer": 0, "status": "ok", "p_useful": 0.19}
 {"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 10, "docid": "26555835", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 11, "docid": "11303121", "has_answer": 1, "status": "ok", "p_useful": 1.0}
-{"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 12, "docid": "11303120", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 12, "docid": "11303120", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 13, "docid": "11303116", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 14, "docid": "6605683", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Complete_the_title_of_the_Woody_Allen_directed_film_'Vicky_Christina_.", "rank": 15, "docid": "11303126", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -5359,7 +5359,7 @@
 {"query_id": "On_what_can_Gypsum,_Calcite,_Fluorite,_Apatite_and_six_others_be_classified?", "rank": 19, "docid": "28469601", "has_answer": 0, "status": "ok", "p_useful": 0.02}
 {"query_id": "On_what_can_Gypsum,_Calcite,_Fluorite,_Apatite_and_six_others_be_classified?", "rank": 20, "docid": "28469661", "has_answer": 0, "status": "ok", "p_useful": 0.1}
 {"query_id": "A_nectarine_is_a_shiny-skinned_variety_of_what?", "rank": 1, "docid": "9813118", "has_answer": 1, "status": "ok", "p_useful": 1.0}
-{"query_id": "A_nectarine_is_a_shiny-skinned_variety_of_what?", "rank": 2, "docid": "13220324", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "A_nectarine_is_a_shiny-skinned_variety_of_what?", "rank": 2, "docid": "13220324", "has_answer": 1, "status": "ok", "p_useful": 0.09}
 {"query_id": "A_nectarine_is_a_shiny-skinned_variety_of_what?", "rank": 3, "docid": "5138844", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "A_nectarine_is_a_shiny-skinned_variety_of_what?", "rank": 4, "docid": "5138845", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "A_nectarine_is_a_shiny-skinned_variety_of_what?", "rank": 5, "docid": "14972074", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -5433,7 +5433,7 @@
 {"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 13, "docid": "18767550", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 14, "docid": "25210109", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 15, "docid": "29589457", "has_answer": 0, "status": "ok", "p_useful": 0.01}
-{"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 16, "docid": "26453621", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 16, "docid": "26453621", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 17, "docid": "12196901", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 18, "docid": "35633464", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_novelist,_born_in_Bombay_in_1865,_was_awarded_the_Nobel_prize_for_Literature_in_1907?", "rank": 19, "docid": "28181080", "has_answer": 0, "status": "ok", "p_useful": 0.74}
@@ -5644,8 +5644,8 @@
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 4, "docid": "33159567", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 5, "docid": "9931091", "has_answer": 0, "status": "ok", "p_useful": 0.9}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 6, "docid": "9931085", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 7, "docid": "22129616", "has_answer": 1, "status": "transport_error:None"}
-{"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 8, "docid": "29635940", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 7, "docid": "22129616", "has_answer": 1, "status": "ok", "p_useful": 1.0}
+{"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 8, "docid": "29635940", "has_answer": 0, "status": "ok", "p_useful": 0.03}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 9, "docid": "9931093", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 10, "docid": "33159568", "has_answer": 0, "status": "ok", "p_useful": 0.87}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 11, "docid": "9931092", "has_answer": 0, "status": "ok", "p_useful": 0.11}
@@ -5653,7 +5653,7 @@
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 13, "docid": "33159555", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 14, "docid": "33159561", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 15, "docid": "1230885", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 16, "docid": "24523887", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 16, "docid": "24523887", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 17, "docid": "33159641", "has_answer": 0, "status": "ok", "p_useful": 0.05}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 18, "docid": "9931100", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_played_Grandad_in_the_UK_television_series_‘Only_Fools_and_Horses’?", "rank": 19, "docid": "9931087", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -5777,7 +5777,7 @@
 {"query_id": "Charlotte,_TJ's,_Adelphi,_Barfly;_Joiners,_and_Forum_are/were_names_in_what_UK_market_sector?", "rank": 17, "docid": "25999831", "has_answer": 0, "status": "ok", "p_useful": 0.03}
 {"query_id": "Charlotte,_TJ's,_Adelphi,_Barfly;_Joiners,_and_Forum_are/were_names_in_what_UK_market_sector?", "rank": 18, "docid": "30000606", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Charlotte,_TJ's,_Adelphi,_Barfly;_Joiners,_and_Forum_are/were_names_in_what_UK_market_sector?", "rank": 19, "docid": "15536137", "has_answer": 0, "status": "ok", "p_useful": 0.4}
-{"query_id": "Charlotte,_TJ's,_Adelphi,_Barfly;_Joiners,_and_Forum_are/were_names_in_what_UK_market_sector?", "rank": 20, "docid": "29646917", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Charlotte,_TJ's,_Adelphi,_Barfly;_Joiners,_and_Forum_are/were_names_in_what_UK_market_sector?", "rank": 20, "docid": "29646917", "has_answer": 0, "status": "ok", "p_useful": 0.43}
 {"query_id": "Name_Adele's_record-breaking_2015_album?", "rank": 1, "docid": "15227494", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Name_Adele's_record-breaking_2015_album?", "rank": 2, "docid": "5038090", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Name_Adele's_record-breaking_2015_album?", "rank": 3, "docid": "5038133", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -6263,7 +6263,7 @@
 {"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 3, "docid": "10174938", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 4, "docid": "30873799", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 5, "docid": "17640719", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 6, "docid": "8638966", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 6, "docid": "8638966", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 7, "docid": "16781766", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 8, "docid": "30130029", "has_answer": 0, "status": "ok", "p_useful": 0.06}
 {"query_id": "What_slippery_synthetic_substance_was_Ronald_Reagan_compared_to_-_because_no_scandals_stuck_to_him?", "rank": 9, "docid": "9268162", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -6605,7 +6605,7 @@
 {"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 5, "docid": "12791489", "has_answer": 1, "status": "ok", "p_useful": 0.81}
 {"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 6, "docid": "12791492", "has_answer": 0, "status": "ok", "p_useful": 0.04}
 {"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 7, "docid": "5467763", "has_answer": 1, "status": "ok", "p_useful": 1.0}
-{"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 8, "docid": "7812486", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 8, "docid": "7812486", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 9, "docid": "12791485", "has_answer": 0, "status": "ok", "p_useful": 0.06}
 {"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 10, "docid": "4054640", "has_answer": 0, "status": "ok", "p_useful": 0.48}
 {"query_id": "Which_band_released_a_1999_album_entitled_‘The_Man_Who’?", "rank": 11, "docid": "4054638", "has_answer": 0, "status": "ok", "p_useful": 0.35}
@@ -6812,7 +6812,7 @@
 {"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 12, "docid": "26373568", "has_answer": 1, "status": "ok", "p_useful": 0.98}
 {"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 13, "docid": "33637362", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 14, "docid": "16009244", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 15, "docid": "3865015", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 15, "docid": "3865015", "has_answer": 0, "status": "ok", "p_useful": 0.12}
 {"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 16, "docid": "26622250", "has_answer": 1, "status": "ok", "p_useful": 0.97}
 {"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 17, "docid": "26917307", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_was_the_only_female_prime_minister_of_the_United_Kingdom?", "rank": 18, "docid": "19067566", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -6918,7 +6918,7 @@
 {"query_id": "John_Forsythe_was_a_regular_in_which_TV_series,_but_was_never_seen?", "rank": 18, "docid": "29670054", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "John_Forsythe_was_a_regular_in_which_TV_series,_but_was_never_seen?", "rank": 19, "docid": "5364917", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "John_Forsythe_was_a_regular_in_which_TV_series,_but_was_never_seen?", "rank": 20, "docid": "30788603", "has_answer": 0, "status": "ok", "p_useful": 0.01}
-{"query_id": "Thomas_the_Tank_Engine_lives_on_which_fictional_island?", "rank": 1, "docid": "17848747", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Thomas_the_Tank_Engine_lives_on_which_fictional_island?", "rank": 1, "docid": "17848747", "has_answer": 1, "status": "ok", "p_useful": 0.34}
 {"query_id": "Thomas_the_Tank_Engine_lives_on_which_fictional_island?", "rank": 2, "docid": "11300604", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Thomas_the_Tank_Engine_lives_on_which_fictional_island?", "rank": 3, "docid": "3695704", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Thomas_the_Tank_Engine_lives_on_which_fictional_island?", "rank": 4, "docid": "6021652", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -8200,8 +8200,8 @@
 {"query_id": "(When_discovered_Jan_2013)_the_largest_known_structure_in_the_universe_-_a_large_quasar_group_named_'Huge-LQG'_-_would_take_how_many_years_to_cross_if_travelling_at_the_speed_of_light?", "rank": 20, "docid": "15224200", "has_answer": 0, "status": "ok", "p_useful": 0.46}
 {"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 1, "docid": "25150439", "has_answer": 0, "status": "ok", "p_useful": 0.08}
 {"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 2, "docid": "25150441", "has_answer": 0, "status": "ok", "p_useful": 0.1}
-{"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 3, "docid": "35217916", "has_answer": 0, "status": "transport_error:None"}
-{"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 4, "docid": "28594979", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 3, "docid": "35217916", "has_answer": 0, "status": "ok", "p_useful": 0.01}
+{"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 4, "docid": "28594979", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 5, "docid": "16285462", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 6, "docid": "26206622", "has_answer": 0, "status": "ok", "p_useful": 0.02}
 {"query_id": "What_movie_takes_place_at_Shermer_High_School's_detention?", "rank": 7, "docid": "35516729", "has_answer": 0, "status": "ok", "p_useful": 0.05}
@@ -8412,7 +8412,7 @@
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 12, "docid": "13231264", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 13, "docid": "13231272", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 14, "docid": "14343550", "has_answer": 0, "status": "ok", "p_useful": 0.01}
-{"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 15, "docid": "29571894", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 15, "docid": "29571894", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 16, "docid": "17621629", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 17, "docid": "17621637", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 18, "docid": "17621640", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -8420,11 +8420,11 @@
 {"query_id": "Who_wrote_the_Thursday_Next_books?", "rank": 20, "docid": "16277587", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 1, "docid": "1432043", "has_answer": 1, "status": "ok", "p_useful": 0.99}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 2, "docid": "27666604", "has_answer": 1, "status": "ok", "p_useful": 1.0}
-{"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 3, "docid": "1432055", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 3, "docid": "1432055", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 4, "docid": "21424364", "has_answer": 1, "status": "ok", "p_useful": 0.59}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 5, "docid": "4020600", "has_answer": 1, "status": "ok", "p_useful": 0.52}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 6, "docid": "687606", "has_answer": 1, "status": "ok", "p_useful": 0.86}
-{"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 7, "docid": "21777665", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 7, "docid": "21777665", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 8, "docid": "15142792", "has_answer": 1, "status": "ok", "p_useful": 0.34}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 9, "docid": "4382456", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Barnacles_,_crabs_and_lobsters_belong_to_which_class_of_marine_life_?", "rank": 10, "docid": "14358620", "has_answer": 0, "status": "ok", "p_useful": 0.0}
@@ -8590,7 +8590,7 @@
 {"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 10, "docid": "17336851", "has_answer": 0, "status": "ok", "p_useful": 0.03}
 {"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 11, "docid": "12899806", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 12, "docid": "12899819", "has_answer": 0, "status": "ok", "p_useful": 0.04}
-{"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 13, "docid": "17336828", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 13, "docid": "17336828", "has_answer": 0, "status": "ok", "p_useful": 0.02}
 {"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 14, "docid": "10103538", "has_answer": 0, "status": "ok", "p_useful": 0.02}
 {"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 15, "docid": "1926155", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "Roald_Dahl's_BFG_was_a_big,_friendly_what?", "rank": 16, "docid": "1650040", "has_answer": 1, "status": "ok", "p_useful": 0.01}
@@ -8887,14 +8887,14 @@
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 7, "docid": "31288094", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 8, "docid": "474894", "has_answer": 1, "status": "ok", "p_useful": 0.03}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 9, "docid": "31288092", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 10, "docid": "32639589", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 10, "docid": "32639589", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 11, "docid": "11653223", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 12, "docid": "6362", "has_answer": 1, "status": "ok", "p_useful": 0.05}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 13, "docid": "474893", "has_answer": 1, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 14, "docid": "32639558", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 15, "docid": "19086569", "has_answer": 0, "status": "ok", "p_useful": 0.01}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 16, "docid": "31288095", "has_answer": 0, "status": "ok", "p_useful": 0.03}
-{"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 17, "docid": "16691375", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 17, "docid": "16691375", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 18, "docid": "24072330", "has_answer": 1, "status": "ok", "p_useful": 0.39}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 19, "docid": "8998532", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "\"What_latin_phrase_means_\"\"unaccompanied\"\"_when_applied_to_music?\"", "rank": 20, "docid": "16982949", "has_answer": 0, "status": "ok", "p_useful": 0.08}
@@ -9091,7 +9091,7 @@
 {"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 11, "docid": "29175470", "has_answer": 1, "status": "ok", "p_useful": 0.01}
 {"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 12, "docid": "8970516", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 13, "docid": "28365518", "has_answer": 0, "status": "ok", "p_useful": 0.27}
-{"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 14, "docid": "28365512", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 14, "docid": "28365512", "has_answer": 1, "status": "ok", "p_useful": 0.0}
 {"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 15, "docid": "19424969", "has_answer": 0, "status": "ok", "p_useful": 0.26}
 {"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 16, "docid": "25436285", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "In_1825_which_canal_was_opened,_cutting_travel_time_from_New_York_City_to_the_Great_Lakes?", "rank": 17, "docid": "6634893", "has_answer": 1, "status": "ok", "p_useful": 1.0}
@@ -9252,7 +9252,7 @@
 {"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 12, "docid": "6599879", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 13, "docid": "6599877", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 14, "docid": "6599880", "has_answer": 0, "status": "ok", "p_useful": 0.0}
-{"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 15, "docid": "30025922", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 15, "docid": "30025922", "has_answer": 1, "status": "ok", "p_useful": 0.9}
 {"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 16, "docid": "9267609", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 17, "docid": "6599871", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Who_wrote_the_1911_opera_‘Der_Rosenkavalier’?", "rank": 18, "docid": "18654485", "has_answer": 1, "status": "ok", "p_useful": 0.99}
@@ -9842,7 +9842,7 @@
 {"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 2, "docid": "209538", "has_answer": 1, "status": "ok", "p_useful": 0.99}
 {"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 3, "docid": "20056900", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 4, "docid": "9782528", "has_answer": 1, "status": "ok", "p_useful": 0.97}
-{"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 5, "docid": "16167262", "has_answer": 0, "status": "transport_error:None"}
+{"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 5, "docid": "16167262", "has_answer": 0, "status": "ok", "p_useful": 0.21}
 {"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 6, "docid": "34292782", "has_answer": 0, "status": "ok", "p_useful": 0.73}
 {"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 7, "docid": "13541796", "has_answer": 1, "status": "ok", "p_useful": 1.0}
 {"query_id": "What_well-known_mountain_pass_connects_Pakistan_and_Afghanistan?", "rank": 8, "docid": "10426774", "has_answer": 0, "status": "ok", "p_useful": 0.55}
@@ -9965,7 +9965,7 @@
 {"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 5, "docid": "2036361", "has_answer": 1, "status": "ok", "p_useful": 0.7}
 {"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 6, "docid": "12282061", "has_answer": 1, "status": "ok", "p_useful": 0.7}
 {"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 7, "docid": "18475139", "has_answer": 1, "status": "ok", "p_useful": 0.07}
-{"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 8, "docid": "12282094", "has_answer": 1, "status": "transport_error:None"}
+{"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 8, "docid": "12282094", "has_answer": 1, "status": "ok", "p_useful": 0.58}
 {"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 9, "docid": "3333136", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 10, "docid": "11080780", "has_answer": 0, "status": "ok", "p_useful": 0.0}
 {"query_id": "Which_ex_Prime_Minister_died_at_his_home_in_Hawarden_in_1898?", "rank": 11, "docid": "12282098", "has_answer": 1, "status": "ok", "p_useful": 0.99}

@@ -7,23 +7,22 @@
  "n_requests": 10000,
  "n_attempted": 10000,
  "status_counts": {
-  "ok": 9954,
-  "transport_error:None": 46
+  "ok": 10000
  },
  "valid_by": {
-  "probabilities": 9954
+  "probabilities": 10000
  },
- "questions_with_all_k_scores": 460,
+ "questions_with_all_k_scores": 500,
  "cost_usd_reported": 0.0,
  "responses_with_reported_cost": 0,
- "input_tokens": 5471086,
- "cost_usd_estimate_if_unreported": 0.547109,
+ "input_tokens": 5496255,
+ "cost_usd_estimate_if_unreported": 0.549625,
  "latency_s": {
-  "0.1": 0.535,
+  "0.1": 0.536,
   "0.25": 0.617,
   "0.5": 0.837,
   "0.75": 1.169,
-  "0.9": 1.712
+  "0.9": 1.711
  },
  "p_useful": {
   "0.1": 0.0,
@@ -32,7 +31,7 @@
   "0.75": 0.94,
   "0.9": 1.0
  },
- "share_p_useful_ge_0.5": 0.3702,
+ "share_p_useful_ge_0.5": 0.3701,
  "p_useful_when_passage_has_answer": {
   "0.1": 0.13,
   "0.25": 0.71,

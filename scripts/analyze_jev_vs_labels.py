@@ -67,6 +67,10 @@ def sign_test(wins, losses):
     return min(1.0, 2 * p)
 
 
+def fmt_p(p):
+    return "p<0.0001" if p < 0.0001 else f"p={p:.4f}"
+
+
 def evaluate(qids, passages, label_of, jev_order):
     """passages[q] = list of rows in BGE order; label_of(q, row) -> bool."""
     res = {"n_questions": len(qids)}
@@ -86,7 +90,7 @@ def evaluate(qids, passages, label_of, jev_order):
         res[name] = m
     wins = sum(label_of(q, jev_order(q)[0]) and not label_of(q, passages[q][0]) for q in qids)
     losses = sum(label_of(q, passages[q][0]) and not label_of(q, jev_order(q)[0]) for q in qids)
-    res["hit@1_paired"] = {"jev_only": wins, "bge_only": losses, "sign_test_p": round(sign_test(wins, losses), 4)}
+    res["hit@1_paired"] = {"jev_only": wins, "bge_only": losses, "sign_test_p": float(f"{sign_test(wins, losses):.3g}")}
     pos = [r["p_useful"] for q in qids for r in passages[q] if label_of(q, r)]
     neg = [r["p_useful"] for q in qids for r in passages[q] if not label_of(q, r)]
     posb = [-r["rank"] for q in qids for r in passages[q] if label_of(q, r)]
@@ -156,7 +160,7 @@ def main() -> None:
         lines.append(f"| {lab} | {r['questions_with_any_positive']}/{r['n_questions']} | {b['hit@1']:.3f} → {j['hit@1']:.3f} | "
                      f"{b['hit@3']:.3f} → {j['hit@3']:.3f} | {b['precision@5']:.3f} → {j['precision@5']:.3f} | "
                      f"{b['mrr']:.3f} → {j['mrr']:.3f} | {r['hit@1_paired']['jev_only']} / {r['hit@1_paired']['bge_only']} "
-                     f"(p={r['hit@1_paired']['sign_test_p']}) | {r['passage_auroc']['jev_p_useful']} / {r['passage_auroc']['bge_rank']} |")
+                     f"({fmt_p(r['hit@1_paired']['sign_test_p'])}) | {r['passage_auroc']['jev_p_useful']} / {r['passage_auroc']['bge_rank']} |")
     lines += ["", "阈值法（逐篇按 p_useful ≥ t 选）在 has_answer 标签上的情况：", "",
               "| t | 选中篇数 | 精确率 | 召回率 | 一篇都没选中的题 |", "|---|---|---|---|---|"]
     for t, v in results["labels"]["has_answer"]["thresholds"].items():

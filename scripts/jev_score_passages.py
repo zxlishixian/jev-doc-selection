@@ -17,7 +17,9 @@ Rules kept from the earlier Jev experiments:
   --env, into memory only. It is passed to curl on stdin, never printed or logged, and removed from any
   error text or response.
 - Every request is logged in attempts.jsonl before it is sent. A request that was attempted is never
-  sent again, even if it failed: failed requests are not retried automatically.
+  sent again, even if it failed: failed requests are not retried automatically. Only when the user
+  asks for it, `run --retry-failed` sends each request whose latest response is not ok once more
+  (still capped by --max-requests); `report` uses the latest response for each request.
 - `run` stops sending new requests after --stop-after-errors consecutive failures.
 
 Outputs in --out:
@@ -200,10 +202,17 @@ def run(args) -> None:
     if sha256_file(os.path.join(out, "requests.jsonl")) != manifest["requests_sha256"]:
         raise SystemExit("requests.jsonl does not match the manifest checksum; not sending anything.")
     attempted = {a["id"] for a in read_jsonl(os.path.join(out, "attempts.jsonl"))}
-    pending = [r for r in read_jsonl(os.path.join(out, "requests.jsonl")) if r["id"] not in attempted]
+    reqs = read_jsonl(os.path.join(out, "requests.jsonl"))
+    if args.retry_failed:
+        latest = {r["id"]: r["status"] for r in read_jsonl(os.path.join(out, "responses.jsonl"))}
+        pending = [r for r in reqs if r["id"] in attempted and latest.get(r["id"]) != "ok"]
+        what = "attempted but not ok (resending each once, as asked)"
+    else:
+        pending = [r for r in reqs if r["id"] not in attempted]
+        what = "never attempted"
     todo = pending[:args.max_requests]
-    print(f"{len(attempted)} attempted before, {len(pending)} never attempted; sending {len(todo)} "
-          f"(workers={args.workers}). Failed requests are not retried.", flush=True)
+    print(f"{len(attempted)} attempted before, {len(pending)} {what}; sending {len(todo)} "
+          f"(workers={args.workers}). Failures in this run are not retried.", flush=True)
     if not todo:
         return
     key = read_key(args.env)
@@ -361,6 +370,8 @@ def main() -> None:
     r.add_argument("--timeout", type=int, default=60)
     r.add_argument("--stop-after-errors", type=int, default=10)
     r.add_argument("--env", default="", help=".env file with TYPESAFE_API_KEY= (used if the env var is unset)")
+    r.add_argument("--retry-failed", action="store_true",
+                   help="only when the user asks: resend, once, requests whose latest response is not ok")
     s = sub.add_parser("report")
     s.add_argument("--out", required=True)
     args = ap.parse_args()

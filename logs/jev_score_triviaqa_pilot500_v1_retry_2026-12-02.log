@@ -1,0 +1,4 @@
+10000 attempted before, 46 attempted but not ok (resending each once, as asked); sending 46 (workers=2). Failures in this run are not retried.
+  2026-12-02T10:40:45+00:00 sent 46/46, ok 46
+done: 46 sent, 46 ok
+exit 0

@@ -22,6 +22,8 @@ python3 -I scripts/answer_match.py data/specubench/Golden_utility_passage/nq/.ip
 
 **在 Google Colab 上**：打开 [`notebooks/colab_setup.ipynb`](notebooks/colab_setup.ipynb)，菜单 代码执行程序 → 全部运行。它会自动完成上面的下载和自检；第一次用之前要先在 Colab Secrets 里添加 `GH_TOKEN`，笔记本开头有说明。
 
+**在 JupyterLab 里一步步做**：上传 [`notebooks/server_setup_smoke_test.ipynb`](notebooks/server_setup_smoke_test.ipynb) 和仓库压缩包 `jev-doc-selection.zip`（解压后目录名为 `jev-doc-selection/`）到家目录，逐格运行。它会建 Python 环境、下载数据和 Qwen3-1.7B，再用 [`scripts/smoke_generate.py`](scripts/smoke_generate.py) 对 5 道 TriviaQA 题试一次生成和判分。
+
 ## 目录
 
 | 目录 | 放什么 |

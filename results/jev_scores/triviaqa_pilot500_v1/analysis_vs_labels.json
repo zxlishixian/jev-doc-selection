@@ -2,306 +2,306 @@
  "dataset": "triviaqa",
  "k": 20,
  "prompt_version": "passage_helps_v1",
- "questions_scored": 460,
+ "questions_scored": 500,
  "labels": {
   "has_answer": {
-   "n_questions": 460,
-   "questions_with_any_positive": 439,
-   "positives_per_question": 7.772,
+   "n_questions": 500,
+   "questions_with_any_positive": 474,
+   "positives_per_question": 7.734,
    "bge": {
-    "hit@1": 0.7221,
-    "precision@1": 0.6891,
-    "hit@3": 0.8884,
-    "precision@3": 0.5957,
-    "hit@5": 0.9203,
-    "precision@5": 0.5439,
-    "mrr": 0.8148
+    "hit@1": 0.7278,
+    "precision@1": 0.69,
+    "hit@3": 0.8882,
+    "precision@3": 0.596,
+    "hit@5": 0.9198,
+    "precision@5": 0.5444,
+    "mrr": 0.8179
    },
    "jev": {
-    "hit@1": 0.918,
-    "precision@1": 0.8761,
-    "hit@3": 0.9772,
-    "precision@3": 0.8203,
-    "hit@5": 0.9909,
-    "precision@5": 0.7596,
-    "mrr": 0.9487
+    "hit@1": 0.9198,
+    "precision@1": 0.872,
+    "hit@3": 0.9768,
+    "precision@3": 0.8173,
+    "hit@5": 0.9895,
+    "precision@5": 0.7592,
+    "mrr": 0.9492
    },
    "hit@1_paired": {
-    "jev_only": 92,
+    "jev_only": 97,
     "bge_only": 6,
-    "sign_test_p": 0.0
+    "sign_test_p": 3e-22
    },
    "passage_auroc": {
-    "jev_p_useful": 0.9283,
-    "bge_rank": 0.6202
+    "jev_p_useful": 0.9299,
+    "bge_rank": 0.6217
    },
-   "question_any_positive_auroc_of_max_p": 0.9212,
+   "question_any_positive_auroc_of_max_p": 0.9052,
    "thresholds": {
     "0.3": {
-     "selected": 3762,
-     "precision": 0.8235,
-     "recall": 0.8666,
-     "questions_with_none_selected": 16
+     "selected": 4076,
+     "precision": 0.8238,
+     "recall": 0.8684,
+     "questions_with_none_selected": 18
     },
     "0.5": {
-     "selected": 3415,
-     "precision": 0.8545,
-     "recall": 0.8162,
-     "questions_with_none_selected": 25
+     "selected": 3701,
+     "precision": 0.8552,
+     "recall": 0.8185,
+     "questions_with_none_selected": 28
     },
     "0.7": {
-     "selected": 3070,
-     "precision": 0.8779,
-     "recall": 0.7538,
-     "questions_with_none_selected": 34
+     "selected": 3321,
+     "precision": 0.8793,
+     "recall": 0.7551,
+     "questions_with_none_selected": 38
     },
     "0.9": {
-     "selected": 2528,
-     "precision": 0.9118,
-     "recall": 0.6448,
-     "questions_with_none_selected": 56
+     "selected": 2740,
+     "precision": 0.9142,
+     "recall": 0.6478,
+     "questions_with_none_selected": 63
     }
    }
   },
   "utility_Qwen3-8B": {
-   "n_questions": 460,
-   "questions_with_any_positive": 163,
-   "positives_per_question": 2.035,
+   "n_questions": 500,
+   "questions_with_any_positive": 178,
+   "positives_per_question": 2.04,
    "bge": {
-    "hit@1": 0.6564,
-    "precision@1": 0.2326,
-    "hit@3": 0.816,
-    "precision@3": 0.1775,
-    "hit@5": 0.865,
-    "precision@5": 0.1583,
-    "mrr": 0.7545
+    "hit@1": 0.6517,
+    "precision@1": 0.232,
+    "hit@3": 0.8146,
+    "precision@3": 0.178,
+    "hit@5": 0.8652,
+    "precision@5": 0.1588,
+    "mrr": 0.7504
    },
    "jev": {
-    "hit@1": 0.8712,
-    "precision@1": 0.3087,
-    "hit@3": 0.9387,
-    "precision@3": 0.2587,
-    "hit@5": 0.9693,
-    "precision@5": 0.2226,
-    "mrr": 0.9149
+    "hit@1": 0.8596,
+    "precision@1": 0.306,
+    "hit@3": 0.9213,
+    "precision@3": 0.2567,
+    "hit@5": 0.9551,
+    "precision@5": 0.2224,
+    "mrr": 0.9037
    },
    "hit@1_paired": {
-    "jev_only": 38,
+    "jev_only": 40,
     "bge_only": 3,
-    "sign_test_p": 0.0
+    "sign_test_p": 3.02e-09
    },
    "passage_auroc": {
-    "jev_p_useful": 0.6994,
-    "bge_rank": 0.6081
+    "jev_p_useful": 0.6957,
+    "bge_rank": 0.6057
    },
-   "question_any_positive_auroc_of_max_p": 0.4628,
+   "question_any_positive_auroc_of_max_p": 0.4664,
    "thresholds": {
     "0.3": {
-     "selected": 3762,
-     "precision": 0.1808,
-     "recall": 0.7265,
-     "questions_with_none_selected": 16
+     "selected": 4076,
+     "precision": 0.1801,
+     "recall": 0.7196,
+     "questions_with_none_selected": 18
     },
     "0.5": {
-     "selected": 3415,
-     "precision": 0.1877,
-     "recall": 0.6848,
-     "questions_with_none_selected": 25
+     "selected": 3701,
+     "precision": 0.1875,
+     "recall": 0.6804,
+     "questions_with_none_selected": 28
     },
     "0.7": {
-     "selected": 3070,
-     "precision": 0.1954,
-     "recall": 0.641,
-     "questions_with_none_selected": 34
+     "selected": 3321,
+     "precision": 0.196,
+     "recall": 0.6382,
+     "questions_with_none_selected": 38
     },
     "0.9": {
-     "selected": 2528,
-     "precision": 0.2017,
-     "recall": 0.5449,
-     "questions_with_none_selected": 56
+     "selected": 2740,
+     "precision": 0.2015,
+     "recall": 0.5412,
+     "questions_with_none_selected": 63
     }
    },
-   "labeled_useful_in_topk": "936/936"
+   "labeled_useful_in_topk": "1020/1020"
   },
   "utility_Qwen3-14B": {
-   "n_questions": 460,
-   "questions_with_any_positive": 124,
-   "positives_per_question": 1.637,
+   "n_questions": 500,
+   "questions_with_any_positive": 138,
+   "positives_per_question": 1.68,
    "bge": {
-    "hit@1": 0.629,
-    "precision@1": 0.1696,
-    "hit@3": 0.7823,
-    "precision@3": 0.1341,
-    "hit@5": 0.8387,
-    "precision@5": 0.1196,
-    "mrr": 0.7314
+    "hit@1": 0.6232,
+    "precision@1": 0.172,
+    "hit@3": 0.7754,
+    "precision@3": 0.1353,
+    "hit@5": 0.8333,
+    "precision@5": 0.122,
+    "mrr": 0.7269
    },
    "jev": {
-    "hit@1": 0.871,
-    "precision@1": 0.2348,
-    "hit@3": 0.9516,
-    "precision@3": 0.208,
-    "hit@5": 0.9839,
-    "precision@5": 0.173,
-    "mrr": 0.9171
+    "hit@1": 0.8623,
+    "precision@1": 0.238,
+    "hit@3": 0.9348,
+    "precision@3": 0.2093,
+    "hit@5": 0.9638,
+    "precision@5": 0.1756,
+    "mrr": 0.9062
    },
    "hit@1_paired": {
-    "jev_only": 31,
+    "jev_only": 34,
     "bge_only": 1,
-    "sign_test_p": 0.0
+    "sign_test_p": 2.1e-09
    },
    "passage_auroc": {
-    "jev_p_useful": 0.6607,
-    "bge_rank": 0.5878
+    "jev_p_useful": 0.6578,
+    "bge_rank": 0.5834
    },
-   "question_any_positive_auroc_of_max_p": 0.4691,
+   "question_any_positive_auroc_of_max_p": 0.4646,
    "thresholds": {
     "0.3": {
-     "selected": 3762,
-     "precision": 0.139,
-     "recall": 0.6946,
-     "questions_with_none_selected": 16
+     "selected": 4076,
+     "precision": 0.1408,
+     "recall": 0.6833,
+     "questions_with_none_selected": 18
     },
     "0.5": {
-     "selected": 3415,
-     "precision": 0.1414,
-     "recall": 0.6414,
-     "questions_with_none_selected": 25
+     "selected": 3701,
+     "precision": 0.1435,
+     "recall": 0.6321,
+     "questions_with_none_selected": 28
     },
     "0.7": {
-     "selected": 3070,
-     "precision": 0.143,
-     "recall": 0.583,
-     "questions_with_none_selected": 34
+     "selected": 3321,
+     "precision": 0.1454,
+     "recall": 0.575,
+     "questions_with_none_selected": 38
     },
     "0.9": {
-     "selected": 2528,
-     "precision": 0.1428,
-     "recall": 0.4794,
-     "questions_with_none_selected": 56
+     "selected": 2740,
+     "precision": 0.1434,
+     "recall": 0.4679,
+     "questions_with_none_selected": 63
     }
    },
-   "labeled_useful_in_topk": "753/753"
+   "labeled_useful_in_topk": "840/840"
   },
   "utility_Qwen3-32B": {
-   "n_questions": 460,
-   "questions_with_any_positive": 106,
-   "positives_per_question": 1.417,
+   "n_questions": 500,
+   "questions_with_any_positive": 115,
+   "positives_per_question": 1.448,
    "bge": {
-    "hit@1": 0.6509,
-    "precision@1": 0.15,
-    "hit@3": 0.8396,
-    "precision@3": 0.1203,
-    "hit@5": 0.8774,
-    "precision@5": 0.1035,
-    "mrr": 0.7618
+    "hit@1": 0.6609,
+    "precision@1": 0.152,
+    "hit@3": 0.8435,
+    "precision@3": 0.1207,
+    "hit@5": 0.8783,
+    "precision@5": 0.1044,
+    "mrr": 0.7689
    },
    "jev": {
-    "hit@1": 0.8019,
-    "precision@1": 0.1848,
-    "hit@3": 0.9057,
-    "precision@3": 0.1609,
-    "hit@5": 0.9623,
-    "precision@5": 0.1383,
-    "mrr": 0.8678
+    "hit@1": 0.8,
+    "precision@1": 0.184,
+    "hit@3": 0.9043,
+    "precision@3": 0.1607,
+    "hit@5": 0.9565,
+    "precision@5": 0.138,
+    "mrr": 0.8665
    },
    "hit@1_paired": {
-    "jev_only": 22,
-    "bge_only": 6,
-    "sign_test_p": 0.0037
+    "jev_only": 23,
+    "bge_only": 7,
+    "sign_test_p": 0.00522
    },
    "passage_auroc": {
-    "jev_p_useful": 0.6286,
-    "bge_rank": 0.5788
+    "jev_p_useful": 0.616,
+    "bge_rank": 0.5747
    },
-   "question_any_positive_auroc_of_max_p": 0.4357,
+   "question_any_positive_auroc_of_max_p": 0.437,
    "thresholds": {
     "0.3": {
-     "selected": 3762,
-     "precision": 0.109,
-     "recall": 0.6288,
-     "questions_with_none_selected": 16
+     "selected": 4076,
+     "precision": 0.1089,
+     "recall": 0.6133,
+     "questions_with_none_selected": 18
     },
     "0.5": {
-     "selected": 3415,
-     "precision": 0.1104,
-     "recall": 0.5782,
-     "questions_with_none_selected": 25
+     "selected": 3701,
+     "precision": 0.1108,
+     "recall": 0.5663,
+     "questions_with_none_selected": 28
     },
     "0.7": {
-     "selected": 3070,
-     "precision": 0.1104,
-     "recall": 0.5199,
-     "questions_with_none_selected": 34
+     "selected": 3321,
+     "precision": 0.1108,
+     "recall": 0.5083,
+     "questions_with_none_selected": 38
     },
     "0.9": {
-     "selected": 2528,
-     "precision": 0.1147,
-     "recall": 0.4448,
-     "questions_with_none_selected": 56
+     "selected": 2740,
+     "precision": 0.1131,
+     "recall": 0.4282,
+     "questions_with_none_selected": 63
     }
    },
-   "labeled_useful_in_topk": "652/652"
+   "labeled_useful_in_topk": "724/724"
   },
   "utility_Llama-3.1-8B": {
-   "n_questions": 460,
-   "questions_with_any_positive": 97,
-   "positives_per_question": 1.311,
+   "n_questions": 500,
+   "questions_with_any_positive": 106,
+   "positives_per_question": 1.332,
    "bge": {
-    "hit@1": 0.5773,
-    "precision@1": 0.1217,
-    "hit@3": 0.8144,
+    "hit@1": 0.5755,
+    "precision@1": 0.122,
+    "hit@3": 0.8113,
     "precision@3": 0.1007,
-    "hit@5": 0.866,
-    "precision@5": 0.0926,
-    "mrr": 0.715
+    "hit@5": 0.8679,
+    "precision@5": 0.0932,
+    "mrr": 0.7148
    },
    "jev": {
-    "hit@1": 0.7938,
-    "precision@1": 0.1674,
-    "hit@3": 0.9278,
-    "precision@3": 0.1399,
-    "hit@5": 0.9485,
-    "precision@5": 0.1191,
-    "mrr": 0.861
+    "hit@1": 0.7925,
+    "precision@1": 0.168,
+    "hit@3": 0.9151,
+    "precision@3": 0.14,
+    "hit@5": 0.934,
+    "precision@5": 0.12,
+    "mrr": 0.8562
    },
    "hit@1_paired": {
-    "jev_only": 26,
+    "jev_only": 28,
     "bge_only": 5,
-    "sign_test_p": 0.0002
+    "sign_test_p": 6.62e-05
    },
    "passage_auroc": {
-    "jev_p_useful": 0.6097,
-    "bge_rank": 0.5867
+    "jev_p_useful": 0.5989,
+    "bge_rank": 0.5832
    },
-   "question_any_positive_auroc_of_max_p": 0.4429,
+   "question_any_positive_auroc_of_max_p": 0.4327,
    "thresholds": {
     "0.3": {
-     "selected": 3762,
-     "precision": 0.0973,
-     "recall": 0.607,
-     "questions_with_none_selected": 16
+     "selected": 4076,
+     "precision": 0.0976,
+     "recall": 0.5976,
+     "questions_with_none_selected": 18
     },
     "0.5": {
-     "selected": 3415,
-     "precision": 0.0972,
-     "recall": 0.5506,
-     "questions_with_none_selected": 25
+     "selected": 3701,
+     "precision": 0.0975,
+     "recall": 0.542,
+     "questions_with_none_selected": 28
     },
     "0.7": {
-     "selected": 3070,
-     "precision": 0.0997,
-     "recall": 0.5075,
-     "questions_with_none_selected": 34
+     "selected": 3321,
+     "precision": 0.0988,
+     "recall": 0.4925,
+     "questions_with_none_selected": 38
     },
     "0.9": {
-     "selected": 2528,
-     "precision": 0.0997,
-     "recall": 0.4179,
-     "questions_with_none_selected": 56
+     "selected": 2740,
+     "precision": 0.0964,
+     "recall": 0.3964,
+     "questions_with_none_selected": 63
     }
    },
-   "labeled_useful_in_topk": "603/603"
+   "labeled_useful_in_topk": "666/666"
   }
  }
 }
