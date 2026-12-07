@@ -1,5 +1,21 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-07：服务器环境搭好；定下第 0、1 步方案并写好 GPU 脚本（无 Jev 调用；GPU 只跑了冒烟测试）
+
+- **服务器**：用户把仓库改为公开，在服务器上 `git clone` 到 `~/jev-doc-selection`，逐格跑完 `server_setup_smoke_test.ipynb`。
+  - 数据 VERIFIED 121/121，判定自检 2837/2837；torch 2.15 + transformers 5.26；vLLM 0.34 装在 `~/venvs/jev-vllm`。
+  - Qwen3-1.7B 冒烟测试 transformers 和 vLLM 都是 SMOKE TEST OK。
+  - 遇到的坑：hf-mirror 返回 429 限流（改用 ModelScope 下的模型）；transformers 5.x 默认用 hub kernels，要连 huggingface.co，已在脚本里传 `use_kernels=False`、设 `HF_HUB_OFFLINE=1`（提交 c246f2b）。
+  - Jupyter 文件栏根目录是 `~/jupyterlab`，看不到 `~/jev-doc-selection`，用终端操作。
+- **查到原论文的答题设置**：论文正文没写，在作者仓库 `src/dataset.py` 等文件里：提示词原文、vLLM、temperature 0、max_tokens 4096、enable_thinking=False、整段输出上判 has_answer。数据集里的 `evaluation/` 没有提示词，AGENTS.md 原来写错了，已改。
+- **用户按推荐定下五处**：主看 k = 3；不输给重排模型 = 低不超过 1 个百分点且不显著；阈值两折交叉；重排模型 bge-reranker-v2-m3；先只跑 Qwen3-1.7B。
+- **新增**：
+  - `docs/实验方案_第0步和第1步_2026-12-07.md`：定稿细节和服务器上的运行命令；
+  - `scripts/rag_common.py`（原论文提示词、数据读取、各方法排序、判分）、`generate_answers.py`、`rerank_passages.py`、`evaluate_rag.py`、`download_model.py`。
+  - 主指标看前 32 个生成 token，同时报原论文的整段判法和 EM。
+- **验证**：Mac 上用假模型把建任务、生成、断点续跑、评估整条跑通；vLLM 和重排模型部分要在服务器上验证。第 0 步 10,500 次生成，第 1 步约 14,400 次。
+- **下一步**：服务器上下载 Qwen3-8B 和 bge-reranker-v2-m3，先跑第 0 步，把 `eval.md` 发回来看过再跑第 1 步。
+
 ## 2026-12-02：补发失败的 46 条 Jev 请求（付费，约 0.003 美元；无 GPU）
 
 - 用户同意“先补上缺分数的题目”。

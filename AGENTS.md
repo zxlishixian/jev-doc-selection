@@ -2,7 +2,7 @@
 
 这份说明对任何 AI 都适用（Codex、Cursor 等会自动读 `AGENTS.md`；Claude Code 通过 `CLAUDE.md` 引用同一份内容）。如果你用的工具没有自动读到它，请把它从头到尾读一遍再开始。
 
-更新于 2026-12-02。这个仓库是从本地 Mac 的工作区（`/Users/horseli/大四上/ict科研/`）整理出来的，用来在服务器或 **Google Colab** 上跑实验（Colab 见下面“在 Colab 上运行”一节）。**仓库里只有脚本和研究文档，数据集和模型权重要在服务器上自己下载。**
+更新于 2026-12-07。这个仓库是从本地 Mac 的工作区（`/Users/horseli/大四上/ict科研/`）整理出来的，用来在服务器或 **Google Colab** 上跑实验（Colab 见下面“在 Colab 上运行”一节）。**仓库里只有脚本和研究文档，数据集和模型权重要在服务器上自己下载。**
 
 ## 项目一句话
 
@@ -15,6 +15,7 @@
 
 1. 本文件。
 2. [`docs/SpecUBench数据集评估与研究计划_2026-11-26.md`](docs/SpecUBench数据集评估与研究计划_2026-11-26.md)：已经和学长、用户定下来的计划。第六节是实验设计，第七节是步骤。
+   - [`docs/实验方案_第0步和第1步_2026-12-07.md`](docs/实验方案_第0步和第1步_2026-12-07.md)：第 0、1 步的定稿细节（判断标准、原论文提示词、脚本和服务器上的运行命令）。**接着做实验先看它。**
 3. [`results/audit/数据审计报告_2026-11-29.md`](results/audit/数据审计报告_2026-11-29.md)：数据审计结论，会影响答案怎么判、哪些题要排除。
 4. [`docs/handoff.md`](docs/handoff.md)：完整交接记录，**最新的在最前面**。
    - 2026-11-24 以后的几节和本项目直接相关。
@@ -33,16 +34,16 @@
 - 下载新的数据集（例如 SituatedQA）要先问用户。用户 2026-11-29 说 SituatedQA 先不下。
 - 和用户交流用简体中文。
 
-## 当前进度（2026-12-02）
+## 当前进度（2026-12-07）
 
 | 步骤 | 状态 |
 |---|---|
 | 计划 | 已定稿。范围：Qwen3-0.6B/1.7B/4B、Llama-3.2-3B，另加 Qwen3-8B 对接原论文；数据集主要用 NQ、TriviaQA，MS MARCO-FQA 以后再定 |
 | 数据下载 | 本地 Mac 已下好、校验过；**服务器上需要重新下载**，见 README |
 | 数据审计 A / B / E | 已做完不需要 GPU 和 API 的部分。三份抽查样本只有 Claude 的预标注，`human_*` 列等人工复核 |
-| 服务器环境 | 2026-12-01 查过：RTX 4090 D 24 GB、16 核、60 GB 内存；家目录是网络盘（重开实例还在），根目录会清空；连不上 huggingface.co（用 hf-mirror）和 **Jev 接口（返回 451，Jev 打分改在本地 Mac 上做）**；服务器上没有 AI，用户手动操作。搭环境和冒烟测试用 `notebooks/server_setup_smoke_test.ipynb` |
-| 第 0 步：用 Qwen3-8B 复现一部分原论文标签 | 没做，需要 GPU |
-| 第 1 步：小规模测试 | **Jev 打分已完成，500 题每题 20 篇都有分数**（本地 Mac；结果和用法见 [`results/jev_scores/README.md`](results/jev_scores/README.md)；和现有标签对比，Jev 的排序明显好于 BGE-M3 原始顺序）。还差：在 GPU 上生成回答（各方法 + 理想上限）、重排模型打分、汇总指标；这些 GPU 脚本还没写 |
+| 服务器环境 | 2026-12-01 查过：RTX 4090 D 24 GB、16 核、60 GB 内存；家目录是网络盘（重开实例还在），根目录会清空；连不上 huggingface.co（用 hf-mirror）和 **Jev 接口（返回 451，Jev 打分改在本地 Mac 上做）**；服务器上没有 AI，用户手动操作。搭环境和冒烟测试用 `notebooks/server_setup_smoke_test.ipynb`。**2026-12-07 已搭好并通过冒烟测试**：仓库 clone 在 `~/jev-doc-selection`；`~/venvs/jev`（torch 2.15 + transformers 5.26）和 `~/venvs/jev-vllm`（vLLM 0.34）；数据校验 121/121、判定自检 2837/2837；`~/models/Qwen3-1.7B`。Jupyter 文件栏根目录是 `~/jupyterlab`，看不到家目录下的仓库，用终端操作。transformers 5.x 加载模型要传 `use_kernels=False`，否则会去连 huggingface.co |
+| 第 0 步：用 Qwen3-8B 复现一部分原论文标签 | 脚本已写好（见实验方案文档），等在服务器上运行 |
+| 第 1 步：小规模测试 | **Jev 打分已完成，500 题每题 20 篇都有分数**（本地 Mac；结果和用法见 [`results/jev_scores/README.md`](results/jev_scores/README.md)；和现有标签对比，Jev 的排序明显好于 BGE-M3 原始顺序）。还差：在 GPU 上生成回答（各方法 + 理想上限）、重排模型打分、汇总指标；脚本已写好，等第 0 步通过后运行 |
 
 审计里要带进实验的结论：
 
@@ -78,10 +79,10 @@
 
 - 在服务器上下载数据，命令见 README。
 - 用 Qwen3-8B 对一小部分题复现原论文的“不给文档 / 给一篇文档”结果，确认生成流程和答案判定没问题。
-- 原论文的提示词和评测代码在下载下来的 `data/specubench/evaluation/` 里。
+- 原论文的答题提示词和生成设置**不在**下载下来的 `data/specubench/evaluation/` 里（那里只有算标签和统计的代码），在作者仓库 <https://github.com/Trustworthy-Information-Access/LLM_specific_utility> 的 `src/dataset.py`；已原样抄进 `scripts/rag_common.py`。
 - 标签规则：给这篇文档时答对 − 不给文档时答对 > 0，见 `evaluation/performance_divergence_conut.py`。
 
-**第 1 步：小规模测试**
+**第 1 步：小规模测试**（判断标准等定稿细节见实验方案文档）
 
 - TriviaQA 约 500 题，先只用 Qwen3-1.7B 一个模型。
 - 每题用 BGE-M3 的前 20 篇（`top_200_passages.jsonl` 已按排名存好，取前 20 条）。
