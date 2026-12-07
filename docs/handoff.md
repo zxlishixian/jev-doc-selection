@@ -1,5 +1,21 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-08：学长第 1、2、3、5 点的结果（服务器 GPU + Mac 分析；无 Jev / DeepSeek 调用）
+
+- 服务器上 `run_more_rankers.sh --bge-only` 01:11 跑完，`push_results.sh` 自动推送成功（提交 3f46324，作者 jev-server）。服务器推送凭据已配好，以后结果都能直接推。
+- 12-07 那次看起来卡在 `1. rerank` 的旧版运行，其实已经把 Qwen3-Reranker 0.6B/4B/8B 的打分跑完了（23:13–23:23），分数和 run_info 也一起推了上来。它们没进答题实验，只进了排序分析。在 Mac 上用 `analyze_rankers.py` 重跑了 6 种方法，不用 GPU，输出到 `results/analysis/rankers_pilot500_all/`。说明见 `results/analysis/README.md`（提交 4bacb25）。
+- **最重要的新发现**：Qwen3-Reranker-4B/8B 的 hit@1（has_answer）是 0.920 / 0.924，Jev 是 0.920，排第 1 的配对是 14/14 和 16/18，不显著；四套原论文有用标签上也都不显著。所以“Jev 胜过重排模型”目前只对 0.57B 的 bge-reranker-v2-m3 成立。
+- 其他结果：
+  - 新加的 k = 2：Jev 比 bge-reranker 多答对 3.0–5.8 个百分点，四个模型都显著。
+  - Qwen3-8B 只给 1 篇：BGE 75.6%、重排 81.0%、Jev 86.0%（+5.0，p = 0.0006）。
+  - 成本：给 1 万篇打分，一张 4090 D 上 bge-reranker 12 秒（不含加载），Qwen3-Reranker 0.6B/4B/8B 分别 49 秒、3.5 分钟、6.2 分钟（含加载），显存 5.6/12.8/21.1 GB；Jev 约 0.55 美元、2 并发约 85 分钟。
+  - 答案明显程度：强重排模型和 Jev 一样偏爱含答案原词的文档，也一样把“有用但不含答案原词”的文档排到后面（平均名次 12.6–12.9）；只有 BGE-M3 不压它们。所以这是这类方法共有的倾向，不是 Jev 独有。
+- 给学长的在线文档更新到 rev 85：新增“按学长意见补充的对比（12-08）”一节，有两张新图（各方法随篇数的准确率、排序命中率和成本）和 5 张表，并改了结论、局限、下一步和文件表。本地副本是 `组会周报/Jev文档筛选_小规模测试设置与结果_2026-12-08.md`，附两张新 PNG；12-07 版保留。
+- **下一步**：
+  - Qwen3-Reranker 的答题实验：只用 GPU，在服务器上运行 `git pull && nohup bash scripts/run_more_rankers.sh > logs/more_rankers.log 2>&1 &`（不加 `--bge-only`）。脚本会跳过已有分数，只补 q3r 的组合，然后评估并自动推送。用户 12-07 说过“先不加”，要不要跑请先问。
+  - DeepSeek 排序基线：付费，要先问。
+  - 改写实验：暂不做。
+
 ## 2026-12-07（续）：服务器上直接推送结果到 GitHub（无 Jev / DeepSeek 调用）
 
 - 用户第一次跑 `run_more_rankers.sh --bge-only` 时日志停在 `1. rerank`：服务器上跑的是加开关之前的旧版脚本（旧版日志这一行没有 “(Qwen3-Reranker: …)”），它去加载没下载的 Qwen3-Reranker，出错退出。要先 `git pull` 再跑。
