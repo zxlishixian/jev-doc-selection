@@ -241,7 +241,8 @@ def main() -> None:
             row = []
             for k in KS:
                 v = curve[k].get(t, {})
-                row.append(f"{sum(x['ok'] for x in v.values()) / len(v):.3f}" if v else "")
+                # only when every question has this threshold set (singles-only runs lack k = 3, 5)
+                row.append(f"{sum(x['ok'] for x in v.values()) / len(v):.3f}" if len(v) == len(pilot) else "")
             out.append(f"| {t} | " + " | ".join(row) + " |")
         out.append("")
     if check:
