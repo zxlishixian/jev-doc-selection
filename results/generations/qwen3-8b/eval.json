@@ -1,0 +1,251 @@
+{
+ "model": "Qwen3-8B",
+ "n_questions": 500,
+ "n_generations": 10500,
+ "missing": {
+  "bge@2": 500,
+  "bge@3": 500,
+  "bge@5": 500,
+  "jev@2": 500,
+  "jev@3": 500,
+  "jev@5": 500,
+  "rerank@2": 500,
+  "rerank@3": 500,
+  "rerank@5": 500,
+  "jev_thr_cv@2": 1,
+  "jev_thr_cv@3": 1,
+  "jev_thr_cv@5": 1
+ },
+ "threshold_cv_choice": {
+  "1": {
+   "0": 0.6,
+   "1": 0.2
+  }
+ },
+ "subsets": {
+  "all": {
+   "n": 500,
+   "accuracy": {
+    "bge@1": {
+     "ok": 0.756,
+     "ok_full": 0.756,
+     "em": 0.69
+    },
+    "jev@1": {
+     "ok": 0.86,
+     "ok_full": 0.86,
+     "em": 0.8
+    },
+    "jev_thr_cv@1": {
+     "ok": 0.864,
+     "ok_full": 0.864,
+     "em": 0.802
+    },
+    "no_passage": {
+     "ok": 0.592,
+     "ok_full": 0.592,
+     "em": 0.544
+    },
+    "oracle_20_singles": {
+     "ok": 0.948,
+     "ok_full": 0.948,
+     "em": 0.924
+    },
+    "rerank@1": {
+     "ok": 0.81,
+     "ok_full": 0.81,
+     "em": 0.756
+    }
+   },
+   "harmful": {
+    "bge@1": 0.1115,
+    "jev@1": 0.0642,
+    "jev_thr_cv@1": 0.0541,
+    "oracle_20_singles": 0.0034,
+    "rerank@1": 0.098
+   },
+   "pairs": {
+    "jev@1 vs bge@1": {
+     "diff": 0.104,
+     "ci95": [
+      0.074,
+      0.136
+     ],
+     "only_a": 62,
+     "only_b": 10,
+     "mcnemar_p": 2.69e-10,
+     "gap_closed": 0.5417
+    },
+    "jev@1 vs rerank@1": {
+     "diff": 0.05,
+     "ci95": [
+      0.024,
+      0.078
+     ],
+     "only_a": 38,
+     "only_b": 13,
+     "mcnemar_p": 0.000621,
+     "gap_closed": null
+    },
+    "rerank@1 vs bge@1": {
+     "diff": 0.054,
+     "ci95": [
+      0.016,
+      0.09
+     ],
+     "only_a": 55,
+     "only_b": 28,
+     "mcnemar_p": 0.00404,
+     "gap_closed": 0.2813
+    },
+    "jev_thr_cv@1 vs bge@1": {
+     "diff": 0.108,
+     "ci95": [
+      0.076,
+      0.14
+     ],
+     "only_a": 63,
+     "only_b": 9,
+     "mcnemar_p": 4.18e-11,
+     "gap_closed": 0.5625
+    },
+    "jev_thr_cv@1 vs jev@1": {
+     "diff": 0.004,
+     "ci95": [
+      -0.004,
+      0.012
+     ],
+     "only_a": 3,
+     "only_b": 1,
+     "mcnemar_p": 0.625,
+     "gap_closed": null
+    }
+   }
+  },
+  "no_alias_in_question": {
+   "n": 466,
+   "accuracy": {
+    "bge@1": {
+     "ok": 0.7489,
+     "ok_full": 0.7489,
+     "em": 0.6781
+    },
+    "jev@1": {
+     "ok": 0.8584,
+     "ok_full": 0.8584,
+     "em": 0.794
+    },
+    "jev_thr_cv@1": {
+     "ok": 0.8627,
+     "ok_full": 0.8627,
+     "em": 0.7961
+    },
+    "no_passage": {
+     "ok": 0.5794,
+     "ok_full": 0.5794,
+     "em": 0.53
+    },
+    "oracle_20_singles": {
+     "ok": 0.9442,
+     "ok_full": 0.9442,
+     "em": 0.9185
+    },
+    "rerank@1": {
+     "ok": 0.8026,
+     "ok_full": 0.8026,
+     "em": 0.7446
+    }
+   },
+   "harmful": {
+    "bge@1": 0.1185,
+    "jev@1": 0.063,
+    "jev_thr_cv@1": 0.0519,
+    "oracle_20_singles": 0.0037,
+    "rerank@1": 0.1037
+   },
+   "pairs": {
+    "jev@1 vs bge@1": {
+     "diff": 0.1094,
+     "ci95": [
+      0.0773,
+      0.1438
+     ],
+     "only_a": 59,
+     "only_b": 8,
+     "mcnemar_p": 1.02e-10,
+     "gap_closed": 0.5604
+    },
+    "jev@1 vs rerank@1": {
+     "diff": 0.0558,
+     "ci95": [
+      0.0279,
+      0.0837
+     ],
+     "only_a": 37,
+     "only_b": 11,
+     "mcnemar_p": 0.000222,
+     "gap_closed": null
+    },
+    "rerank@1 vs bge@1": {
+     "diff": 0.0536,
+     "ci95": [
+      0.0172,
+      0.0901
+     ],
+     "only_a": 52,
+     "only_b": 27,
+     "mcnemar_p": 0.00655,
+     "gap_closed": 0.2747
+    },
+    "jev_thr_cv@1 vs bge@1": {
+     "diff": 0.1137,
+     "ci95": [
+      0.0815,
+      0.1481
+     ],
+     "only_a": 60,
+     "only_b": 7,
+     "mcnemar_p": 1.33e-11,
+     "gap_closed": 0.5824
+    },
+    "jev_thr_cv@1 vs jev@1": {
+     "diff": 0.0043,
+     "ci95": [
+      -0.0021,
+      0.0129
+     ],
+     "only_a": 3,
+     "only_b": 1,
+     "mcnemar_p": 0.625,
+     "gap_closed": null
+    }
+   }
+  }
+ },
+ "pass_check_k3": {},
+ "labels_vs_paper": {
+  "model": "Qwen3-8B",
+  "ok_full": {
+   "passages": 10000,
+   "ours_pos": 1019,
+   "paper_pos": 1020,
+   "agree": 0.9973,
+   "kappa": 0.9853,
+   "precision": 0.9872,
+   "recall": 0.9863,
+   "f1": 0.9868
+  },
+  "ok": {
+   "passages": 10000,
+   "ours_pos": 1002,
+   "paper_pos": 1020,
+   "agree": 0.9958,
+   "kappa": 0.9769,
+   "precision": 0.988,
+   "recall": 0.9706,
+   "f1": 0.9792
+  },
+  "no_passage_ok_full_on_questions_with_paper_positives": 0.0,
+  "paper_no_retrieval_accuracy_full_dev": 59.19
+ }
+}

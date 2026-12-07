@@ -1,0 +1,12 @@
+{
+ "model": "/home/u2023212703/models/bge-reranker-v2-m3",
+ "n_pairs": 10000,
+ "seconds": 12.0,
+ "ms_per_pair": 1.197,
+ "max_length": 512,
+ "dtype": "float16",
+ "gpu": "NVIDIA GeForce RTX 4090 D",
+ "torch": "2.15.0+cu132",
+ "transformers": "5.26.0",
+ "time": "2026-12-07T17:32:54"
+}

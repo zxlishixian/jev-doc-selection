@@ -1,0 +1,18 @@
+{
+ "model": "/home/u2023212703/models/Qwen3-Reranker-4B",
+ "kind": "qwen3",
+ "n_pairs": 10000,
+ "seconds_incl_load": 211.9,
+ "ms_per_pair": 21.192,
+ "peak_gpu_mem_gb": 12.75,
+ "gpu": "NVIDIA GeForce RTX 4090 D",
+ "torch": "2.15.0+cu132",
+ "transformers": "5.26.0",
+ "batch": 16,
+ "auroc_has_answer_first3000": 0.9,
+ "time": "2026-12-07T23:16:40",
+ "dtype": "bfloat16",
+ "instruction": "Given a question, retrieve passages that contain the answer to the question",
+ "yes_id": 9693,
+ "no_id": 2152
+}
