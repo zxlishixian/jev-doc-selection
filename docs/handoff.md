@@ -12,7 +12,7 @@
   - `analyze_rankers.py`：hit@1/2/3/5、MRR；各方法第 1 篇的答案出现次数、是否在标题、首次出现位置；“有用但不含答案词”的文档在各方法里排第几。
   - `run_more_rankers.sh`：服务器上一条命令跑完重排、生成、评估、汇总、打包。
 - Mac 上用假模型测通；只有 BGE-M3 和 Jev 时的分析已跑出初步结论：Jev 第 1 篇含答案 87%（BGE 69%），答案在标题里 25%（BGE 18%）；原论文判为“有用”但不含答案词的文档，Jev 平均只给 0.12 分、排第 12.7，和没用的文档（12.9）差不多，说明 Jev 主要靠文档里有没有答案词。重排模型的对照等服务器结果。
-- **下一步**：服务器上下载三个 Qwen3-Reranker，跑 `run_more_rankers.sh`，下载 `~/jupyterlab/results_more_rankers.tgz` 传回 Mac；然后更新表格、图表和给学长的文档。
+- **下一步**：用户决定三个 Qwen3-Reranker 先不加。服务器上跑 `bash scripts/run_more_rankers.sh --bge-only`（只补 k = 2 的组合，只用 bge-reranker-v2-m3），下载 `~/jupyterlab/results_more_rankers.tgz` 传回 Mac；然后更新表格、图表和给学长的文档。
 
 ## 2026-12-07（续）：小规模测试补完 Qwen3-0.6B、4B、Llama-3.2-3B（服务器 GPU，用户手动运行；无 Jev 调用）
 
