@@ -1,5 +1,19 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-07（续）：按学长意见加补充实验的脚本（无 Jev / DeepSeek 调用；GPU 部分待用户在服务器上跑）
+
+- 学长看了初步结果，提了五点：①重排模型和 Jev 的规模与成本对比；②表格要给出各方法自身的准确率，多做图表；③加更严格的指标（hit@1、hit@2）；④加一个便宜的普通 LLM（DeepSeek 最便宜的模型）一起排序；⑤分析 Jev 是否偏爱答案写得明显的文档，以后可做“改写成不含答案词”的实验（暂不做）。
+- 用户选“先做不花钱的”：DeepSeek（④）暂不跑。查过官网：最便宜的是 `deepseek-flash`（V4.1-Flash），每百万输入 token 非高峰 0.15 美元、高峰 0.30 美元，输出 0.60 / 1.20 美元；同样 1 万次逐篇打分估计 0.6–1.2 美元。11 月曾出现余额不足（HTTP 402），跑之前要确认余额。
+- 规模：BGE-M3 和 bge-reranker-v2-m3 都是 5.68 亿参数；Jev 参数量我们手上没有资料；Jev 费用 0.55 美元是按公开工具的默认单价估的，要以 TypeSafe 账户实扣为准。
+- **新增 / 修改**：
+  - `rerank_passages.py --kind qwen3`：Qwen3-Reranker 0.6B / 4B / 8B（按模型卡：P("yes")；指令 “Given a question, retrieve passages that contain the answer to the question”）。
+  - `generate_answers.py` / `evaluate_rag.py`：`--ranker NAME=PATH` 可加多个排序方法；k 增加 2（KS = 1, 2, 3, 5）。已有生成按文档列表去重，自动复用。
+  - `summarize_models.py`：每个 k 一张“各方法自身准确率”表 + Jev 对每个方法的差值表 + 有害率表。
+  - `analyze_rankers.py`：hit@1/2/3/5、MRR；各方法第 1 篇的答案出现次数、是否在标题、首次出现位置；“有用但不含答案词”的文档在各方法里排第几。
+  - `run_more_rankers.sh`：服务器上一条命令跑完重排、生成、评估、汇总、打包。
+- Mac 上用假模型测通；只有 BGE-M3 和 Jev 时的分析已跑出初步结论：Jev 第 1 篇含答案 87%（BGE 69%），答案在标题里 25%（BGE 18%）；原论文判为“有用”但不含答案词的文档，Jev 平均只给 0.12 分、排第 12.7，和没用的文档（12.9）差不多，说明 Jev 主要靠文档里有没有答案词。重排模型的对照等服务器结果。
+- **下一步**：服务器上下载三个 Qwen3-Reranker，跑 `run_more_rankers.sh`，下载 `~/jupyterlab/results_more_rankers.tgz` 传回 Mac；然后更新表格、图表和给学长的文档。
+
 ## 2026-12-07（续）：小规模测试补完 Qwen3-0.6B、4B、Llama-3.2-3B（服务器 GPU，用户手动运行；无 Jev 调用）
 
 - 用户同意补三个小模型（改了原计划“小规模测试只跑一个模型”，用户需告知学长）。Llama-3.2-3B-Instruct 从 ModelScope（LLM-Research/）下载。新增 `scripts/summarize_models.py` 汇总多个模型。

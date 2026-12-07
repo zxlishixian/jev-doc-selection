@@ -3,9 +3,9 @@
 Two job sets (deduplicated by the exact ordered passage list):
 - singles: no passage, and each of the top-20 passages alone (21 per question). Step 0 (Qwen3-8B,
   checked against the paper's labels) and the oracle / all k=1 conditions of step 1 come from these.
-- sets:    multi-passage prefixes for k = 3, 5 of the BGE-M3 order and the reranker order, and prefixes
+- sets:    multi-passage prefixes for k = 2, 3, 5 of the BGE-M3 order and of each ranker's order, and prefixes
   of length 2..5 of the Jev order (these also cover every Jev threshold condition, which is always a
-  prefix of the Jev order). Needs --reranker-scores for the reranker prefixes.
+  prefix of the Jev order). Rankers come from --reranker-scores (named "rerank") and --ranker NAME=PATH.
 
 Prompts and settings follow the paper's code (see rag_common.py): one user message, enable_thinking=False,
 temperature 0, max_tokens 4096. Each output also keeps `text_short`, the first 32 generated tokens.
@@ -30,11 +30,11 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rag_common import (DEFAULT_SCORES, SHORT_TOKENS, job_id, load_pilot, load_reranker, messages,  # noqa: E402
+from rag_common import (DEFAULT_SCORES, SHORT_TOKENS, job_id, load_pilot, load_rankers, messages,  # noqa: E402
                         rankings, read_jsonl)
 
 
-def build_jobs(pilot, kinds, rerank):
+def build_jobs(pilot, kinds, rankers):
     jobs, seen = [], set()
 
     def add(qid, docids, why):
@@ -53,11 +53,10 @@ def build_jobs(pilot, kinds, rerank):
             for p in q["passages"]:
                 add(qid, [p["docid"]], f"single_rank{p['rank']}")
         if "sets" in kinds:
-            r = rankings(q, rerank.get(qid) if rerank else None)
-            for method, lengths in (("bge", (3, 5)), ("rerank", (3, 5)), ("jev", (2, 3, 4, 5))):
-                if method in r:
-                    for n in lengths:
-                        add(qid, r[method][:n], f"{method}_top{n}")
+            r = rankings(q, {name: sc[qid] for name, sc in rankers.items()})
+            for method, order in r.items():
+                for n in ((2, 3, 4, 5) if method == "jev" else (2, 3, 5)):
+                    add(qid, order[:n], f"{method}_top{n}")
     return jobs
 
 
@@ -150,7 +149,8 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", default="data/specubench")
     ap.add_argument("--scores", default=DEFAULT_SCORES, help="Jev scores dir (questions + p_useful)")
-    ap.add_argument("--reranker-scores", default="", help="rerank_passages.py output (needed for reranker sets)")
+    ap.add_argument("--reranker-scores", default="", help="bge-reranker-v2-m3 scores (the ranker named rerank)")
+    ap.add_argument("--ranker", action="append", default=[], help="NAME=PATH of more rerank_passages.py outputs")
     ap.add_argument("--backend", choices=["vllm", "transformers", "fake"], default="vllm")
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--max-tokens", type=int, default=4096, help="paper: 4096")
@@ -169,12 +169,13 @@ def main() -> None:
     pilot = load_pilot(args.data, args.scores)
     if args.limit_questions:
         pilot = dict(list(pilot.items())[:args.limit_questions])
-    rerank = load_reranker(args.reranker_scores) if args.reranker_scores else {}
-    if "sets" in kinds and not rerank:
-        print("WARNING: no --reranker-scores; reranker sets are skipped.", flush=True)
-    if rerank and any(q not in rerank or len(rerank[q]) != 20 for q in pilot):
-        raise SystemExit("reranker scores are missing for some questions")
-    jobs = build_jobs(pilot, kinds, rerank)
+    rankers = load_rankers(args.ranker, args.reranker_scores)
+    if "sets" in kinds and not rankers:
+        print("WARNING: no rankers given; only BGE-M3 and Jev sets are built.", flush=True)
+    for name, sc in rankers.items():
+        if any(q not in sc or len(sc[q]) != 20 for q in pilot):
+            raise SystemExit(f"ranker {name}: scores are missing for some questions")
+    jobs = build_jobs(pilot, kinds, rankers)
     os.makedirs(args.out, exist_ok=True)
     path = os.path.join(args.out, "generations.jsonl")
     done = {r["id"] for r in read_jsonl(path)}

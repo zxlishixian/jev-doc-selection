@@ -24,7 +24,7 @@ WITH_PASSAGES = ("Information: \n{pas}\n Answer the following question based on 
                  "your internal knowledge  with one or few words without the source.\n Question: {question}\n\n Answer:")
 SHORT_TOKENS = 32          # our main metric only looks at the first 32 generated tokens (audit decision)
 K_TOP = 20                 # BGE-M3 top-20 per question
-KS = (1, 3, 5)
+KS = (1, 2, 3, 5)
 THRESHOLDS = tuple(round(0.1 * i, 1) for i in range(1, 10))
 DEFAULT_SCORES = "results/jev_scores/triviaqa_pilot500_v1"
 
@@ -101,13 +101,30 @@ def load_reranker(path: str):
     return res
 
 
-def rankings(q: dict, rerank: dict = None) -> dict:
-    """Ordered docid lists for each method. Ties are broken by BGE-M3 rank."""
+def load_rankers(specs, reranker_scores: str = "") -> dict:
+    """{name: {qid: {docid: score}}} from `NAME=PATH` specs (rerank_passages.py outputs).
+    `reranker_scores` (the older single-file option) is the ranker named "rerank" (bge-reranker-v2-m3)."""
+    res = {}
+    if reranker_scores:
+        res["rerank"] = load_reranker(reranker_scores)
+    for spec in specs or []:
+        name, _, path = spec.partition("=")
+        if not name or not path or name in ("bge", "jev") or "@" in name or "_" in name:
+            raise SystemExit(f"bad --ranker {spec!r}: use NAME=PATH, NAME without '_' or '@', not bge/jev")
+        res[name] = load_reranker(path)
+        if not res[name]:
+            raise SystemExit(f"--ranker {name}: no scores in {path}")
+    return res
+
+
+def rankings(q: dict, rankers: dict = None) -> dict:
+    """Ordered docid lists for each method: BGE-M3, Jev and every ranker in `rankers` ({name: {docid: score}}).
+    Ties are broken by BGE-M3 rank."""
     ps = q["passages"]
     res = {"bge": [p["docid"] for p in ps],
            "jev": [p["docid"] for p in sorted(ps, key=lambda p: (-p["p_useful"], p["rank"]))]}
-    if rerank:
-        res["rerank"] = [p["docid"] for p in sorted(ps, key=lambda p: (-rerank[p["docid"]], p["rank"]))]
+    for name, sc in (rankers or {}).items():
+        res[name] = [p["docid"] for p in sorted(ps, key=lambda p: (-sc[p["docid"]], p["rank"]))]
     return res
 
 

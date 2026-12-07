@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# 2026-12-07 学长意见后的补充实验（只用 GPU，不调用任何付费 API）。在服务器上从仓库根目录运行：
+#   cd ~/jev-doc-selection && nohup bash scripts/run_more_rankers.sh > logs/more_rankers.log 2>&1 &
+# 1. Qwen3-Reranker 0.6B / 4B / 8B 给 500 × 20 篇打分（已打过的跳过）
+# 2. 四个小模型用所有排序方法 + k = 2 生成（已生成的自动跳过）
+# 3. 评估五个模型（Qwen3-8B 只有逐篇生成，只能比 k = 1）、汇总、排序分析
+# 4. 把结果打包到 ~/jupyterlab/results_more_rankers.tgz，供在 JupyterLab 里下载
+set -euo pipefail
+PY=~/venvs/jev/bin/python
+PYV=~/venvs/jev-vllm/bin/python
+RR="--reranker-scores results/rerank/bge-reranker-v2-m3/scores.jsonl"
+for s in 0.6b 4b 8b; do
+  RR="$RR --ranker q3r-$s=results/rerank/qwen3-reranker-$s/scores.jsonl"
+done
+
+echo "== $(date '+%F %T') 1. rerank"
+for s in 0.6B 4B 8B; do
+  out=results/rerank/qwen3-reranker-$(echo $s | tr 'A-Z' 'a-z')
+  if [ -s "$out/scores.jsonl" ]; then echo "skip $out"; continue; fi
+  $PY scripts/rerank_passages.py --kind qwen3 --model ~/models/Qwen3-Reranker-$s --out "$out" --batch 16
+done
+
+echo "== $(date '+%F %T') 2. generate"
+for pair in Qwen3-0.6B:Qwen3-0.6B Qwen3-1.7B:qwen3-1.7b Qwen3-4B:Qwen3-4B Llama-3.2-3B-Instruct:Llama-3.2-3B-Instruct; do
+  m=${pair%%:*}; d=${pair##*:}
+  $PYV scripts/generate_answers.py --model ~/models/$m --jobs singles,sets $RR --out results/generations/$d
+done
+
+echo "== $(date '+%F %T') 3. evaluate"
+for d in Qwen3-0.6B qwen3-1.7b Qwen3-4B Llama-3.2-3B-Instruct; do
+  $PY -I scripts/evaluate_rag.py --gen results/generations/$d $RR > /dev/null
+done
+$PY -I scripts/evaluate_rag.py --gen results/generations/qwen3-8b $RR --labels-model Qwen3-8B > /dev/null
+mkdir -p results/analysis
+$PY -I scripts/summarize_models.py results/generations/Qwen3-0.6B results/generations/qwen3-1.7b \
+  results/generations/Qwen3-4B results/generations/Llama-3.2-3B-Instruct \
+  --json results/analysis/summary_4_small_models.json > results/analysis/summary_4_small_models.md
+$PY -I scripts/analyze_rankers.py $RR --out results/analysis/rankers_pilot500 > /dev/null
+
+echo "== $(date '+%F %T') 4. pack"
+tar czf ~/jupyterlab/results_more_rankers.tgz results/rerank results/generations results/analysis logs/more_rankers.log
+ls -la ~/jupyterlab/results_more_rankers.tgz
+echo "== $(date '+%F %T') ALL DONE"

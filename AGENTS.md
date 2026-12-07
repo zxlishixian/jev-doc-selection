@@ -43,7 +43,7 @@
 | 数据审计 A / B / E | 已做完不需要 GPU 和 API 的部分。三份抽查样本只有 Claude 的预标注，`human_*` 列等人工复核 |
 | 服务器环境 | 2026-12-01 查过：RTX 4090 D 24 GB、16 核、60 GB 内存；家目录是网络盘（重开实例还在），根目录会清空；连不上 huggingface.co（用 hf-mirror）和 **Jev 接口（返回 451，Jev 打分改在本地 Mac 上做）**；服务器上没有 AI，用户手动操作。搭环境和冒烟测试用 `notebooks/server_setup_smoke_test.ipynb`。**2026-12-07 已搭好并通过冒烟测试**：仓库 clone 在 `~/jev-doc-selection`；`~/venvs/jev`（torch 2.15 + transformers 5.26）和 `~/venvs/jev-vllm`（vLLM 0.34）；数据校验 121/121、判定自检 2837/2837；`~/models/Qwen3-1.7B`。Jupyter 文件栏根目录是 `~/jupyterlab`，看不到家目录下的仓库，用终端操作。transformers 5.x 加载模型要传 `use_kernels=False`，否则会去连 huggingface.co |
 | 第 0 步：用 Qwen3-8B 复现一部分原论文标签 | **2026-12-07 完成，复现成功**：逐篇标签和原论文 kappa 0.985，不给文档准确率 0.592（原论文 59.19%）。结果见 `results/generations/qwen3-8b/` |
-| 第 1 步：小规模测试 | **Jev 打分已完成，500 题每题 20 篇都有分数**（本地 Mac；结果和用法见 [`results/jev_scores/README.md`](results/jev_scores/README.md)；和现有标签对比，Jev 的排序明显好于 BGE-M3 原始顺序）。**2026-12-07 用 Qwen3-1.7B 跑完，按计划标准过关**：k = 3 时 Jev 0.774、重排 0.756、BGE 0.672；k = 1 时 Jev 明显好于重排模型（0.796 vs 0.730）。结果见 `results/generations/qwen3-1.7b/README.md`。**同日补完 Qwen3-0.6B、4B、Llama-3.2-3B，四个都过关**，汇总见 `results/generations/四个小模型汇总_2026-12-07.md`。下一步待用户定：更新给学长的文档、全量实验（要新的付费 Jev 打分） |
+| 第 1 步：小规模测试 | **Jev 打分已完成，500 题每题 20 篇都有分数**（本地 Mac；结果和用法见 [`results/jev_scores/README.md`](results/jev_scores/README.md)；和现有标签对比，Jev 的排序明显好于 BGE-M3 原始顺序）。**2026-12-07 用 Qwen3-1.7B 跑完，按计划标准过关**：k = 3 时 Jev 0.774、重排 0.756、BGE 0.672；k = 1 时 Jev 明显好于重排模型（0.796 vs 0.730）。结果见 `results/generations/qwen3-1.7b/README.md`。**同日补完 Qwen3-0.6B、4B、Llama-3.2-3B，四个都过关**，汇总见 `results/generations/四个小模型汇总_2026-12-07.md`。给学长的文档已更新。**学长 12-07 提了五点补充意见**（见 handoff 同日最新一节）：加 Qwen3-Reranker 0.6B/4B/8B、k = 2、更严格的排序指标、答案明显程度分析，脚本 `scripts/run_more_rankers.sh` 已写好待服务器运行；DeepSeek 对照（付费）用户暂缓 |
 
 审计里要带进实验的结论：
 

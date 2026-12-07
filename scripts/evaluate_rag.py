@@ -26,7 +26,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rag_common import (DEFAULT_SCORES, KS, THRESHOLDS, fold_of, jev_threshold_set, job_id, judge,  # noqa: E402
-                        load_pilot, load_reranker, rankings, read_jsonl)
+                        load_pilot, load_rankers, rankings, read_jsonl)
 
 QREL_PREFIX = {"Qwen3-8B": "Qwen3-8B", "Qwen3-14B": "Qwen3-14B", "Qwen3-32B": "Qwen3-32B",
                "Llama-3.1-8B": "llama31-8b-instruct"}
@@ -66,13 +66,14 @@ def main() -> None:
     ap.add_argument("--gen", required=True, help="output dir of generate_answers.py")
     ap.add_argument("--data", default="data/specubench")
     ap.add_argument("--scores", default=DEFAULT_SCORES)
-    ap.add_argument("--reranker-scores", default="")
+    ap.add_argument("--reranker-scores", default="", help="bge-reranker-v2-m3 scores (the ranker named rerank)")
+    ap.add_argument("--ranker", action="append", default=[], help="NAME=PATH of more rerank_passages.py outputs")
     ap.add_argument("--labels-model", default="", choices=[""] + sorted(QREL_PREFIX),
                     help="step 0: compare our utility labels with the paper's labels for this model")
     args = ap.parse_args()
 
     pilot = load_pilot(args.data, args.scores, with_text=False)
-    rerank = load_reranker(args.reranker_scores) if args.reranker_scores else {}
+    rankers = load_rankers(args.ranker, args.reranker_scores)
     gens = {r["id"]: r for r in read_jsonl(os.path.join(args.gen, "generations.jsonl"))}
     info = read_jsonl(os.path.join(args.gen, "run_info.jsonl"))
     model_name = info[-1]["model_name"] if info else os.path.basename(os.path.normpath(args.gen))
@@ -101,7 +102,7 @@ def main() -> None:
                 conds["oracle_20_singles"].setdefault(m, {})[qid] = int(any(s[m] for s in singles))
         else:
             missing["oracle_20_singles"] += 1
-        r = rankings(q, rerank.get(qid) if rerank else None)
+        r = rankings(q, {name: sc[qid] for name, sc in rankers.items()})
         for method, order in r.items():
             for k in KS:
                 put(f"{method}@{k}", qid, job_id(qid, order[:k]))
@@ -143,8 +144,9 @@ def main() -> None:
                 known = [q for q in qids if nod[q]]
                 S["harmful"][name] = round(sum(not c["ok"][q] for q in known) / len(known), 4) if known else None
         for k in KS:
-            for a, b in (("jev", "bge"), ("jev", "rerank"), ("rerank", "bge"), ("jev_thr_cv", "bge"),
-                         ("jev_thr_cv", "jev")):
+            comps = [("jev", "bge")] + [("jev", n) for n in rankers] + [(n, "bge") for n in rankers] \
+                + [("jev_thr_cv", "bge"), ("jev_thr_cv", "jev")]
+            for a, b in comps:
                 na, nb = f"{a}@{k}", f"{b}@{k}"
                 if na in complete and nb in complete:
                     va, vb = complete[na]["ok"], complete[nb]["ok"]
