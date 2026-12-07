@@ -1,5 +1,15 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-07（续）：服务器上直接推送结果到 GitHub（无 Jev / DeepSeek 调用）
+
+- 用户第一次跑 `run_more_rankers.sh --bge-only` 时日志停在 `1. rerank`：服务器上跑的是加开关之前的旧版脚本（旧版日志这一行没有 “(Qwen3-Reranker: …)”），它去加载没下载的 Qwen3-Reranker，出错退出。要先 `git pull` 再跑。
+- 用户希望不用手动下载结果。新增 `scripts/push_results.sh`：只提交汇总类小文件（各模型 eval.json / eval.md / run_info.jsonl、重排分数和 run_info、`results/analysis/`、日志），先 `pull --rebase` 再推送。`run_more_rankers.sh` 最后一步改成调用它，推送失败才打包到 `~/jupyterlab/results_more_rankers.tgz`。`.gitignore` 排除了较大的 `generations.jsonl`。
+- **服务器推送凭据（用户自己在服务器上配，一次即可）**：
+  - 在 GitHub 上建一个 fine-grained token：只选 `jev-doc-selection` 这个仓库，权限 Contents: Read and write，设一个较短的有效期。
+  - 服务器仓库里设提交身份和凭据保存：`git config user.name jev-server`、`git config user.email jev-server@users.noreply.github.com`、`git config credential.helper store`。
+  - 第一次 `git push` 时输入 GitHub 用户名，密码处粘贴 token；之后保存在 `~/.git-credentials`（明文，只对这个仓库有效，到期自动失效）。
+  - 不要把 token 发到聊天里，也不要写进仓库。
+
 ## 2026-12-07（续）：按学长意见加补充实验的脚本（无 Jev / DeepSeek 调用；GPU 部分待用户在服务器上跑）
 
 - 学长看了初步结果，提了五点：①重排模型和 Jev 的规模与成本对比；②表格要给出各方法自身的准确率，多做图表；③加更严格的指标（hit@1、hit@2）；④加一个便宜的普通 LLM（DeepSeek 最便宜的模型）一起排序；⑤分析 Jev 是否偏爱答案写得明显的文档，以后可做“改写成不含答案词”的实验（暂不做）。

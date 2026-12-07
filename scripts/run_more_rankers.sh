@@ -5,7 +5,7 @@
 # 1. Qwen3-Reranker 0.6B / 4B / 8B 给 500 × 20 篇打分（已打过的跳过）
 # 2. 四个小模型用所有排序方法 + k = 2 生成（已生成的自动跳过）
 # 3. 评估五个模型（Qwen3-8B 只有逐篇生成，只能比 k = 1）、汇总、排序分析
-# 4. 把结果打包到 ~/jupyterlab/results_more_rankers.tgz，供在 JupyterLab 里下载
+# 4. 用 scripts/push_results.sh 把小结果文件推送到 GitHub；推送失败就打包到 ~/jupyterlab/results_more_rankers.tgz
 set -euo pipefail
 PY=~/venvs/jev/bin/python
 PYV=~/venvs/jev-vllm/bin/python
@@ -43,7 +43,8 @@ $PY -I scripts/summarize_models.py results/generations/Qwen3-0.6B results/genera
   --json results/analysis/summary_4_small_models.json > results/analysis/summary_4_small_models.md
 $PY -I scripts/analyze_rankers.py $RR --out results/analysis/rankers_pilot500 > /dev/null
 
-echo "== $(date '+%F %T') 4. pack"
-tar czf ~/jupyterlab/results_more_rankers.tgz results/rerank results/generations results/analysis logs/more_rankers.log
-ls -la ~/jupyterlab/results_more_rankers.tgz
+echo "== $(date '+%F %T') 4. push to GitHub"
+bash scripts/push_results.sh "More rankers / k=2 results" \
+  || { tar czf ~/jupyterlab/results_more_rankers.tgz results/rerank results/analysis results/generations/*/eval.* logs/more_rankers.log;
+       echo "push failed; packed ~/jupyterlab/results_more_rankers.tgz instead (download it in JupyterLab)"; }
 echo "== $(date '+%F %T') ALL DONE"
