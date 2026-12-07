@@ -65,6 +65,7 @@ def strip_output(text: str) -> str:
 
 
 def generate_transformers(model_path, prompts):
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")  # the model is local; never reach the hub
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_path)
@@ -72,7 +73,10 @@ def generate_transformers(model_path, prompts):
     import transformers
     major, minor = (int(x) for x in transformers.__version__.split(".")[:2])
     dtype_arg = "dtype" if (major, minor) >= (4, 56) else "torch_dtype"  # renamed in 4.56
-    model = AutoModelForCausalLM.from_pretrained(model_path, device_map="cuda", **{dtype_arg: torch.bfloat16})
+    kw = {dtype_arg: torch.bfloat16}
+    if (major, minor) >= (4, 54):
+        kw["use_kernels"] = False  # hub kernels need huggingface.co, which the server cannot reach
+    model = AutoModelForCausalLM.from_pretrained(model_path, device_map="cuda", **kw)
     model.eval()
     texts = [tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True, enable_thinking=False)
              for m in prompts]
