@@ -13,7 +13,9 @@ import os
 
 LABEL = {"no_passage": "不检索", "bge": "BGE-M3", "rerank": "bge-reranker-v2-m3（0.57B）",
          "q3r-0.6b": "Qwen3-Reranker-0.6B", "q3r-4b": "Qwen3-Reranker-4B", "q3r-8b": "Qwen3-Reranker-8B",
-         "deepseek": "DeepSeek-Flash", "jev": "Jev", "jev_thr_cv": "Jev 阈值过滤", "oracle_20_singles": "理想上限"}
+         "deepseek": "DeepSeek-Flash", "jev": "Jev", "jev_thr_cv": "Jev 阈值过滤", "oracle_20_singles": "理想上限",
+         # MuSiQue: "bge" is MuSiQue's own paragraph order there (no retrieval); BGE-M3 is the ranker "bgem3"
+         "bgem3": "BGE-M3（稠密）", "q3r-4b-mh": "Qwen3-Reranker-4B（多跳指令）", "q3r-8b-mh": "Qwen3-Reranker-8B（多跳指令）"}
 
 
 def p_fmt(p):
@@ -24,7 +26,7 @@ def methods_of(evs, k):
     """Methods present at this k in every model, in display order."""
     names = set.intersection(*[{c.split("@")[0] for c in e["subsets"]["all"]["accuracy"] if c.endswith(f"@{k}")}
                                for e in evs])
-    pref = ["rerank", "q3r-0.6b", "q3r-4b", "q3r-8b", "deepseek"]
+    pref = ["bgem3", "rerank", "q3r-0.6b", "q3r-4b", "q3r-8b", "q3r-4b-mh", "q3r-8b-mh", "deepseek"]
     rankers = sorted((n for n in names if n not in ("bge", "jev", "jev_thr_cv")),
                      key=lambda n: (pref.index(n) if n in pref else len(pref), n))
     return [n for n in ["bge"] + rankers + ["jev", "jev_thr_cv"] if n in names]

@@ -31,3 +31,4 @@ results/deepseek_scores/*/responses.jsonl
 # 每次生成的原始回答较大，留在服务器上；汇总结果（eval.json / eval.md）照常提交
 results/generations/*/generations.jsonl
 results/generations/*/eval_server.md
+data/musique/

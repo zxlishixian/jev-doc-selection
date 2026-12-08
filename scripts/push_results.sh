@@ -9,7 +9,7 @@ msg="${1:-Server results}"
 cd "$(dirname "$0")/.."
 files=()
 for f in results/generations/*/eval.json results/generations/*/eval.md results/generations/*/run_info.jsonl \
-         results/rerank/*/scores.jsonl results/rerank/*/run_info.json results/analysis logs/more_rankers.log; do
+         results/rerank/*/scores.jsonl results/rerank/*/run_info.json results/analysis logs/more_rankers.log logs/musique.log; do
   [ -e "$f" ] && files+=("$f")
 done
 if [ ${#files[@]} -eq 0 ]; then echo "nothing to push"; exit 0; fi
