@@ -14,6 +14,7 @@ PYV=~/venvs/jev-vllm/bin/python
 DATA=data/musique
 SCORES=results/jev_scores/musique_pilot500_mh_v1
 SRC_SHA=15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 echo "== $(date '+%F %T') 0. data"
 mkdir -p $DATA

@@ -98,7 +98,11 @@ def score_qwen3(args, pairs, torch, transformers):
                       return_attention_mask=False, max_length=max_len - len(pre) - len(suf))
             enc["input_ids"] = [pre + ids + suf for ids in enc["input_ids"]]
             enc = tok.pad(enc, padding=True, return_tensors="pt", max_length=max_len).to("cuda")
-            logits = model(**enc).logits[:, -1, :]
+            # Only the last position is needed: run the decoder without a KV cache and apply lm_head to the
+            # last hidden state, instead of full-sequence logits (batch x length x 151k vocab), which ran out of
+            # GPU memory on MuSiQue's longer paragraphs. Same numbers as model(**enc).logits[:, -1, :].
+            h = model.model(**enc, use_cache=False).last_hidden_state[:, -1, :]
+            logits = model.lm_head(h)
             two = torch.stack([logits[:, no], logits[:, yes]], dim=1).float()
             p_yes = torch.nn.functional.log_softmax(two, dim=1)[:, 1].exp().tolist()
             for i, p in zip(idx, p_yes):
