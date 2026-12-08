@@ -17,6 +17,9 @@ if [ $QWEN3 = 1 ]; then
     RR="$RR --ranker q3r-$s=results/rerank/qwen3-reranker-$s/scores.jsonl"
   done
 fi
+# DeepSeek 逐篇打分在 Mac 上做（scripts/deepseek_score_passages.py），分数随仓库推过来；有就加进来
+DS=results/rerank/deepseek-flash/scores.jsonl
+if [ -s "$DS" ]; then RR="$RR --ranker deepseek=$DS"; fi
 
 echo "== $(date '+%F %T') 1. rerank (Qwen3-Reranker: $QWEN3)"
 for s in 0.6B 4B 8B; do
