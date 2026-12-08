@@ -1,0 +1,18 @@
+{
+ "model": "/home/u2023212703/models/Qwen3-Reranker-8B",
+ "kind": "qwen3",
+ "n_pairs": 10000,
+ "seconds_incl_load": 350.9,
+ "ms_per_pair": 35.092,
+ "peak_gpu_mem_gb": 19.03,
+ "gpu": "NVIDIA GeForce RTX 4090 D",
+ "torch": "2.15.0+cu132",
+ "transformers": "5.26.0",
+ "batch": 16,
+ "auroc_has_answer_first3000": 0.8124,
+ "time": "2026-12-09T00:42:57",
+ "dtype": "bfloat16",
+ "instruction": "Given a multi-step question, retrieve passages that give the final answer or a fact needed for one of the intermediate steps",
+ "yes_id": 9693,
+ "no_id": 2152
+}

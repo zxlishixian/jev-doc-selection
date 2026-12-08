@@ -1,0 +1,17 @@
+{
+ "model": "/home/u2023212703/models/bge-m3",
+ "kind": "bi-encoder",
+ "n_pairs": 10000,
+ "seconds_incl_load": 40.2,
+ "ms_per_pair": 4.017,
+ "peak_gpu_mem_gb": 1.36,
+ "gpu": "NVIDIA GeForce RTX 4090 D",
+ "torch": "2.15.0+cu132",
+ "transformers": "5.26.0",
+ "batch": 16,
+ "auroc_has_answer_first3000": 0.7177,
+ "time": "2026-12-09T00:13:42",
+ "dtype": "float16",
+ "max_length": 512,
+ "pooling": "cls, normalised"
+}
