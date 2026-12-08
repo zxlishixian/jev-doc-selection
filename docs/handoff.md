@@ -1,5 +1,21 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-08（晚）：换到多跳数据集 MuSiQue，Jev 和 DeepSeek 逐篇打分（付费，用户同意；无 GPU）
+
+- **为什么换**：TriviaQA 基本是单跳题，答案原词写在文档里，各方法排序和答题都打平。用户和学长决定不做 NQ（和 TQ 差不多），先试多跳。选 MuSiQue-Ans（每题自带 20 段、2–4 段是推理需要的，专门去掉了单段就能答的捷径题）；学长问过 HotpotQA，SpecUBench 里没有，HotpotQA distractor 每题 10 段、捷径题多，暂不用。
+- **数据**（用户同意下载）：Hugging Face 社区镜像 `dgslibisey/MuSiQue` 的 `musique_ans_v1.0_dev.jsonl`（30.4 MB，2,417 题，sha256 15fa6379…），放在仓库外 `jev_doc_selection/data/musique/`。`scripts/musique_to_specubench.py` 转成 SpecUBench 格式（去掉不足 20 段的 16 题，剩 2,401），另写 `supporting.jsonl`（每段是否需要、对应第几步）。按新种子抽 500 题：2 跳 259、3 跳 151、4 跳 90。**服务器上要自己下载并转换**（经 hf-mirror）。
+- **提示词**：原提示词 `passage_helps_v1` 规定“只提到实体、不含答案的不算有用”，会把中间那一跳的段落判没用。新加 `passage_helps_multihop_v1`（给出最终答案或某一步需要的事实都算有用）。用户决定**只跑多跳提示词**。`jev_score_passages.py prepare` 新增 `--prompt`；DeepSeek 脚本改为沿用 Jev 那次运行的提示词（TQ 旧请求核对过不变）。
+- **运行**：
+  - DeepSeek-Flash：1 万条，15 条建连失败，按用户同意补发全部成功。全部在非高峰，估算 0.34 美元。结果 `results/deepseek_scores/musique_pilot500_flash_mh_v1/`，重排格式分数 `results/rerank/deepseek-flash-musique/`。
+  - Jev：开始时经本机代理建 TLS 连接约 13% 失败（请求没发出去）。停下后给 `call_api` 加了建连阶段重试（curl 35，或 28 且是 SSL/连接超时，最多 6 次；这时请求还没发出，不算重发），之后全部成功。失败的 10 条加上停进程时在途的 2 条，按用户同意补发，全部成功。输入 592 万 token，按 0.10 美元 / 百万估算约 0.59 美元。结果 `results/jev_scores/musique_pilot500_mh_v1/`。Jev 概率只有两位小数，前 5 名边界有同分的题约 96 道（同分按 MuSiQue 原顺序，和是否需要无关）。
+- **排序结果**（`scripts/analyze_musique_rankers.py`，`results/analysis/musique_rankers_pilot500/`）：需要的段落全部排进前 k 的比例——
+  - Jev：前 2 / 3 / 5 / 8 段 23.6% / 39.4% / 60.8% / 81.0%；DeepSeek 27.0% / 44.8% / 65.2% / 80.6%；MuSiQue 原顺序约等于随机（0% / 0.2% / 1.6% / 7.0%）。
+  - Jev 在前 3、4、5 段上略输 DeepSeek（只有 Jev 全中 / 只有 DeepSeek 全中 = 38/65、42/68、43/65，p = 0.010、0.017、0.043，未做多重比较校正）；前 8 段打平（p = 0.91）。
+  - 两者都把中间那一跳的段落排得很靠前（平均第 3.9 / 3.6 名，最终答案段 3.0 / 3.1，干扰段 11.6），多跳提示词起了作用。
+  - 4 跳题前 5 段全中只有 19%（Jev）/ 28%（DeepSeek），提升空间大，和 TQ 不同。
+- **服务器端脚本已改好、未运行**：`rag_common.load_pilot` 按打分目录 manifest 里的数据集读数据；`rerank_passages.py` 加 `--kind bi-encoder`（BGE-M3 稠密打分，补检索器排序对照）和 `--instruction multihop`（给 Qwen3-Reranker 对应的多跳指令）。
+- **下一步（要先问）**：服务器上 BGE-M3、bge-reranker、Qwen3-Reranker（原指令和多跳指令）打分，小模型答题实验；给学长的文档加多跳一节。
+
 ## 2026-12-08（续）：DeepSeek-Flash 的答题实验（服务器 GPU，用户同意；无新的付费调用）
 
 - 用户在服务器上运行 `run_more_rankers.sh`（11:19–11:27），只补了 DeepSeek 的给 2/3/5 篇组合，自动推送成功（提交 1aa75e0）。

@@ -28,6 +28,9 @@ QWEN3_SYSTEM = ('Judge whether the Document meets the requirements based on the 
 QWEN3_PREFIX = "<|im_start|>system\n" + QWEN3_SYSTEM + "<|im_end|>\n<|im_start|>user\n"
 QWEN3_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 DEFAULT_INSTRUCTION = "Given a question, retrieve passages that contain the answer to the question"
+# for MuSiQue, matching Jev's passage_helps_multihop_v1 criterion
+MULTIHOP_INSTRUCTION = ("Given a multi-step question, retrieve passages that give the final answer or a fact needed "
+                        "for one of the intermediate steps")
 
 
 def model_kwargs(transformers, torch, dtype):
@@ -51,6 +54,29 @@ def score_cross_encoder(args, pairs, torch, transformers):
                       return_tensors="pt").to("cuda")
             scores += model(**enc).logits.view(-1).float().tolist()
     return scores, {"dtype": "float16", "max_length": args.max_length}
+
+
+def score_bi_encoder(args, pairs, torch, transformers):
+    """BGE-M3 dense retrieval score, as in its model card: CLS vector, L2-normalised, dot product.
+    Used for MuSiQue, whose candidate paragraphs come in no retrieval order."""
+    from transformers import AutoModel, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModel.from_pretrained(args.model, **model_kwargs(transformers, torch, torch.float16)).cuda().eval()
+
+    def embed(texts):
+        out = []
+        with torch.no_grad():
+            for i in range(0, len(texts), args.batch):
+                enc = tok(texts[i:i + args.batch], padding=True, truncation=True, max_length=args.max_length,
+                          return_tensors="pt").to("cuda")
+                v = model(**enc).last_hidden_state[:, 0].float()
+                out.append(torch.nn.functional.normalize(v, dim=-1))
+        return torch.cat(out)
+    queries = sorted({x[3] for x in pairs})
+    qv = dict(zip(queries, embed(queries)))
+    pv = embed([x[4] for x in pairs])
+    scores = [float(qv[x[3]] @ pv[i]) for i, x in enumerate(pairs)]
+    return scores, {"dtype": "float16", "max_length": args.max_length, "pooling": "cls, normalised"}
 
 
 def score_qwen3(args, pairs, torch, transformers):
@@ -84,14 +110,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--kind", choices=["cross-encoder", "qwen3"], default="cross-encoder")
-    ap.add_argument("--instruction", default=DEFAULT_INSTRUCTION, help="qwen3 only")
+    ap.add_argument("--kind", choices=["cross-encoder", "qwen3", "bi-encoder"], default="cross-encoder")
+    ap.add_argument("--instruction", default=DEFAULT_INSTRUCTION, help="qwen3 only; 'multihop' = MULTIHOP_INSTRUCTION")
     ap.add_argument("--data", default="data/specubench")
     ap.add_argument("--scores", default=DEFAULT_SCORES)
     ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--max-length", type=int, default=512, help="cross-encoder only")
+    ap.add_argument("--max-length", type=int, default=512, help="cross-encoder and bi-encoder")
     args = ap.parse_args()
     args.model = os.path.expanduser(args.model)
+    if args.instruction == "multihop":
+        args.instruction = MULTIHOP_INSTRUCTION
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     import torch
     import transformers
@@ -100,7 +128,7 @@ def main() -> None:
     pairs = [(qid, p["rank"], p["docid"], q["query"], p["text"]) for qid, q in pilot.items() for p in q["passages"]]
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    fn = score_qwen3 if args.kind == "qwen3" else score_cross_encoder
+    fn = {"qwen3": score_qwen3, "bi-encoder": score_bi_encoder}.get(args.kind, score_cross_encoder)
     scores, extra = fn(args, pairs, torch, transformers)
     secs = time.time() - t0
     os.makedirs(args.out, exist_ok=True)

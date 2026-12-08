@@ -1,0 +1,10 @@
+{
+ "model": "deepseek-flash",
+ "kind": "deepseek-pointwise",
+ "prompt_version": "passage_helps_multihop_v1",
+ "n_pairs": 10000,
+ "cost_usd_estimate": 0.3411,
+ "latency_s_median": 1.121,
+ "source": "results/deepseek_scores/musique_pilot500_flash_mh_v1",
+ "time": "2026-12-08T13:38:12+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "created": "2026-12-08T10:00:19+00:00",
+ "dataset": "musique",
+ "n_questions": 500,
+ "k": 20,
+ "salt": "jev-doc-selection-musique-2026-12",
+ "selection": "first n question ids sorted by sha256(salt|query_id)",
+ "model": "jev-1.13.0",
+ "url": "https://api.typesafe.ai/v1/systemone",
+ "prompt_version": "passage_helps_multihop_v1",
+ "question_name": "passage_helps",
+ "instructions": "A small language model will answer the QUESTION below in a few words, using a few passages as its only context. Answering may need several facts from different passages, chained together. Judge whether this passage would help: it helps if it gives the final answer or a fact needed for one of the steps.",
+ "criteria": {
+  "useful": "The passage states a fact needed to answer the question: the final answer, or an intermediate fact such as which entity the question refers to indirectly, or a link between entities in the question.",
+  "not_useful": "The passage gives no fact needed for any step: it is about something else, or it only mentions the question's topic or entities without a needed fact."
+ },
+ "state_template": "QUESTION: {query}\\n\\nPASSAGE\\nTitle: {title}\\n{text}",
+ "n_requests": 10000,
+ "source_files": {
+  "musique-dev.jsonl": "85ff647eb9dce08e574d09d17b87bc83edca03dab71123f93b09eeb71591cded",
+  "gt_answer.jsonl": "9c149b151988e25da971ccf607ba9a43814cc17db27de6c5827337a79c6fd13c",
+  "top_200_passages.jsonl": "819243e4f3e5c499df1b0794677b8753f114423867d8ae7f885769bc8d0b7b4b"
+ },
+ "requests_sha256": "e515c1b32f3701e37e52ba4fe053231a76fe5d20bfde367f66f850d9505a0251"
+}

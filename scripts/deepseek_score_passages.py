@@ -50,9 +50,13 @@ MODEL = "deepseek-flash"
 # USD per 1M tokens, api-docs.deepseek.com/quick_start/pricing (read 2026-12-08). Peak = 2 x off-peak.
 PRICE_OFFPEAK = {"cache_hit": 0.003, "cache_miss": 0.15, "output": 0.6}
 PEAK_UTC = [(1, 4), (6, 10)]  # Mon-Fri, excluding Chinese public holidays (not modelled: counted as peak)
-SYSTEM = (INSTRUCTIONS + "\n\nChoose exactly one label:\n"
-          + "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
-          + "\n\nReply with the label only (useful or not_useful), nothing else.")
+def system_text(instructions: str = INSTRUCTIONS, criteria: dict = CRITERIA) -> str:
+    return (instructions + "\n\nChoose exactly one label:\n"
+            + "\n".join(f"- {k}: {v}" for k, v in criteria.items())
+            + "\n\nReply with the label only (useful or not_useful), nothing else.")
+
+
+SYSTEM = system_text()  # passage_helps_v1; other prompts come from the Jev manifest at prepare time
 MAX_TOKENS = 8
 # temperature 0 makes the returned logprobs one-hot (chosen token 0.0, the rest -9999; seen in the v1 smoke
 # test), so keep the model's own distribution: temperature 1. Only the first token's top logprobs are used.
@@ -60,9 +64,9 @@ TEMPERATURE = 1
 TOP_LOGPROBS = 10
 
 
-def build_body(state: str) -> dict:
+def build_body(state: str, system: str = SYSTEM) -> dict:
     # The fixed system message comes first so DeepSeek's prefix cache can serve it.
-    return {"model": MODEL, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": state}],
+    return {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": state}],
             "thinking": {"type": "disabled"}, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS,
             "logprobs": True, "top_logprobs": TOP_LOGPROBS, "stream": False}
 
@@ -81,16 +85,17 @@ def prepare(args) -> None:
     jreq = os.path.join(args.jev, "requests.jsonl")
     if sha256_file(jreq) != jm["requests_sha256"]:
         raise SystemExit("Jev requests.jsonl does not match its manifest checksum.")
+    system = system_text(jm["instructions"], jm["criteria"])  # same prompt as the Jev run
     os.makedirs(out, exist_ok=True)
     n = 0
     with open(os.path.join(out, "requests.jsonl"), "w", encoding="utf-8") as f:
         for r in read_jsonl(jreq):
             f.write(json.dumps({"id": r["id"], "query_id": r["query_id"], "rank": r["rank"], "docid": r["docid"],
-                                "body": build_body(r["body"]["state"])}, ensure_ascii=False) + "\n")
+                                "body": build_body(r["body"]["state"], system)}, ensure_ascii=False) + "\n")
             n += 1
     manifest = {
-        "created": now(), "model": MODEL, "url": BASE + "/chat/completions", "prompt_version": PROMPT_VERSION,
-        "system": SYSTEM, "state_template": jm["state_template"], "thinking": "disabled", "temperature": TEMPERATURE,
+        "created": now(), "model": MODEL, "url": BASE + "/chat/completions", "prompt_version": jm["prompt_version"],
+        "system": system, "state_template": jm["state_template"], "thinking": "disabled", "temperature": TEMPERATURE,
         "max_tokens": MAX_TOKENS, "top_logprobs": TOP_LOGPROBS,
         "score": "P(useful) from the first answer token's top logprobs: tokens starting with 'use' vs 'not', renormalised",
         "price_usd_per_1m_offpeak": PRICE_OFFPEAK, "peak_hours_utc_mon_fri": PEAK_UTC,
@@ -361,12 +366,12 @@ def report(args) -> None:
     }
     json.dump(summary, open(os.path.join(out, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if args.rerank_out and scores:
-        info = {"model": MODEL, "kind": "deepseek-pointwise", "prompt_version": PROMPT_VERSION,
+        info = {"model": MODEL, "kind": "deepseek-pointwise", "prompt_version": manifest["prompt_version"],
                 "n_pairs": sum(1 for s in scores if s["query_id"] in complete),
                 "cost_usd_estimate": summary["cost_usd_estimate"], "latency_s_median": summary["latency_s"].get("0.5"),
                 "source": out, "time": now()}
         json.dump(info, open(os.path.join(args.rerank_out, "run_info.json"), "w"), indent=1)
-    lines = [f"# DeepSeek 逐篇打分（{MODEL}，提示词 {PROMPT_VERSION}）", "",
+    lines = [f"# DeepSeek 逐篇打分（{MODEL}，提示词 {manifest['prompt_version']}）", "",
              f"- 请求 {len(reqs)}，已发 {len(latest)}，状态 {status}，分数来源 {how}",
              f"- 20 篇都有分数的题：{len(complete)}；不同分数值 {summary['distinct_scores']} 个",
              f"- token（非高峰 / 高峰）：缓存命中 {usage['cache_hit']}，未命中 {usage['cache_miss']}，输出 {usage['output']}",

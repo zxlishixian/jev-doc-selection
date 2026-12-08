@@ -54,6 +54,7 @@ URL = "https://api.typesafe.ai/v1/systemone"
 MODEL = "jev-1.13.0"
 PROMPT_VERSION = "passage_helps_v1"
 QNAME = "passage_helps"
+CONNECT_TRIES = 6
 INSTRUCTIONS = ("A small language model will answer the QUESTION below in a few words, using the PASSAGE as "
                 "its only context. Judge whether this passage would help it give the correct answer.")
 CRITERIA = {
@@ -62,7 +63,21 @@ CRITERIA = {
     "not_useful": ("The passage does not contain the correct answer: it is about something else, or it only "
                    "mentions the question's topic or entities without giving the answer."),
 }
-QUESTION_FILES = {"triviaqa": "triviaqa-dev.jsonl", "nq": "nq-dev.jsonl", "msmarco": "gt_answer.jsonl"}
+# Multi-hop variant (MuSiQue): a passage can help by giving a fact for an intermediate step, not only the answer.
+INSTRUCTIONS_MH = ("A small language model will answer the QUESTION below in a few words, using a few passages as "
+                   "its only context. Answering may need several facts from different passages, chained together. "
+                   "Judge whether this passage would help: it helps if it gives the final answer or a fact needed "
+                   "for one of the steps.")
+CRITERIA_MH = {
+    "useful": ("The passage states a fact needed to answer the question: the final answer, or an intermediate "
+               "fact such as which entity the question refers to indirectly, or a link between entities in the "
+               "question."),
+    "not_useful": ("The passage gives no fact needed for any step: it is about something else, or it only mentions "
+                   "the question's topic or entities without a needed fact."),
+}
+PROMPTS = {PROMPT_VERSION: (INSTRUCTIONS, CRITERIA), "passage_helps_multihop_v1": (INSTRUCTIONS_MH, CRITERIA_MH)}
+QUESTION_FILES = {"triviaqa": "triviaqa-dev.jsonl", "nq": "nq-dev.jsonl", "msmarco": "gt_answer.jsonl",
+                  "musique": "musique-dev.jsonl"}
 
 
 def now() -> str:
@@ -88,9 +103,10 @@ def state_text(query: str, title: str, text: str) -> str:
     return f"QUESTION: {query}\n\nPASSAGE\nTitle: {title}\n{text}"
 
 
-def build_body(query: str, title: str, text: str) -> dict:
+def build_body(query: str, title: str, text: str, prompt: str = PROMPT_VERSION) -> dict:
+    instructions, criteria = PROMPTS[prompt]
     return {"model": MODEL, "state": state_text(query, title, text),
-            "questions": {QNAME: {"type": "choice", "instructions": INSTRUCTIONS, "criteria": CRITERIA}}}
+            "questions": {QNAME: {"type": "choice", "instructions": instructions, "criteria": criteria}}}
 
 
 # ---------------------------------------------------------------- prepare
@@ -138,14 +154,14 @@ def prepare(args) -> None:
                                      "has_answer": has_answer(al, p["title"] + " " + p["text"])},
                                     ensure_ascii=False) + "\n")
                 fr.write(json.dumps({"id": rid, "query_id": q, "rank": rank, "docid": p["docid"],
-                                     "body": build_body(query, p["title"], p["text"])}, ensure_ascii=False) + "\n")
+                                     "body": build_body(query, p["title"], p["text"], args.prompt)}, ensure_ascii=False) + "\n")
                 n_req += 1
 
     manifest = {
         "created": now(), "dataset": args.dataset, "n_questions": len(chosen), "k": args.k, "salt": args.salt,
         "selection": "first n question ids sorted by sha256(salt|query_id)",
-        "model": MODEL, "url": URL, "prompt_version": PROMPT_VERSION, "question_name": QNAME,
-        "instructions": INSTRUCTIONS, "criteria": CRITERIA,
+        "model": MODEL, "url": URL, "prompt_version": args.prompt, "question_name": QNAME,
+        "instructions": PROMPTS[args.prompt][0], "criteria": PROMPTS[args.prompt][1],
         "state_template": "QUESTION: {query}\\n\\nPASSAGE\\nTitle: {title}\\n{text}",
         "n_requests": n_req,
         "source_files": {os.path.basename(p): sha256_file(p) for p in (qpath, apath, ppath)},
@@ -175,12 +191,20 @@ def call_api(body_text: str, key: str, timeout: int) -> dict:
               "header = " + json.dumps("Authorization: Bearer " + key), "data = " + json.dumps(body_text)]
     curl = shutil.which("curl") or "/usr/bin/curl"
     start = time.monotonic()
-    try:
-        r = subprocess.run([curl, "--config", "-", "--silent", "--show-error", "--connect-timeout", "15",
-                            "--max-time", str(timeout), "--write-out", "\n%{http_code}"],
-                           input="\n".join(config) + "\n", text=True, capture_output=True, timeout=timeout + 15)
-    except subprocess.TimeoutExpired:
-        return {"status": "transport_error", "detail": "timeout", "wall_time_s": time.monotonic() - start}
+    # Through the local proxy the TLS handshake sometimes fails (curl 35 SSL_ERROR_SYSCALL, or 28 "SSL connection
+    # timeout"). curl sends nothing before the handshake completes, so retrying those is not a resend.
+    for attempt in range(CONNECT_TRIES):
+        try:
+            r = subprocess.run([curl, "--config", "-", "--silent", "--show-error", "--connect-timeout", "15",
+                                "--max-time", str(timeout), "--write-out", "\n%{http_code}"],
+                               input="\n".join(config) + "\n", text=True, capture_output=True, timeout=timeout + 15)
+        except subprocess.TimeoutExpired:
+            return {"status": "transport_error", "detail": "timeout", "wall_time_s": time.monotonic() - start}
+        pre_send = r.returncode in (7, 35) or (r.returncode == 28 and ("SSL connection timeout" in r.stderr
+                                                                        or "Connection timed out" in r.stderr))
+        if not pre_send or attempt == CONNECT_TRIES - 1:
+            break
+        time.sleep(1 + 2 * attempt)
     elapsed = round(time.monotonic() - start, 3)
     if r.returncode:
         return {"status": "transport_error", "curl_exit": r.returncode,
@@ -362,6 +386,7 @@ def main() -> None:
     p.add_argument("--n", type=int, default=500)
     p.add_argument("--k", type=int, default=20)
     p.add_argument("--salt", default="jev-doc-selection-pilot-2026-12")
+    p.add_argument("--prompt", choices=sorted(PROMPTS), default=PROMPT_VERSION)
     p.add_argument("--out", required=True)
     r = sub.add_parser("run")
     r.add_argument("--out", required=True)

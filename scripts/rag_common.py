@@ -64,7 +64,9 @@ def load_pilot(data_dir: str, scores_dir: str = DEFAULT_SCORES, with_text: bool 
     for r in read_jsonl(os.path.join(scores_dir, "scores.jsonl")):
         if r["query_id"] in out:
             out[r["query_id"]]["passages"].append({k: r.get(k) for k in ("rank", "docid", "has_answer", "p_useful")})
-    src = os.path.join(data_dir, "source_datasets", "triviaqa")
+    man = os.path.join(scores_dir, "manifest.json")
+    dataset = json.load(open(man, encoding="utf-8")).get("dataset", "triviaqa") if os.path.exists(man) else "triviaqa"
+    src = os.path.join(data_dir, "source_datasets", dataset)
     for r in read_jsonl(os.path.join(src, "gt_answer.jsonl")):
         if r["query_id"] in out:
             out[r["query_id"]]["answers"] = r["gt_answer"]

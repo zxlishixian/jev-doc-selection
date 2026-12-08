@@ -1,0 +1,49 @@
+{
+ "prompt_version": "passage_helps_multihop_v1",
+ "model_requested": "jev-1.13.0",
+ "models_returned": [
+  "jev-1.13.0"
+ ],
+ "n_requests": 10000,
+ "n_attempted": 10000,
+ "status_counts": {
+  "ok": 10000
+ },
+ "valid_by": {
+  "probabilities": 10000
+ },
+ "questions_with_all_k_scores": 500,
+ "cost_usd_reported": 0.0,
+ "responses_with_reported_cost": 0,
+ "input_tokens": 5919212,
+ "cost_usd_estimate_if_unreported": 0.591921,
+ "latency_s": {
+  "0.1": 0.633,
+  "0.25": 0.719,
+  "0.5": 0.96,
+  "0.75": 1.413,
+  "0.9": 2.049
+ },
+ "p_useful": {
+  "0.1": 0.0,
+  "0.25": 0.0,
+  "0.5": 0.04,
+  "0.75": 0.26,
+  "0.9": 0.7
+ },
+ "share_p_useful_ge_0.5": 0.1572,
+ "p_useful_when_passage_has_answer": {
+  "0.1": 0.06,
+  "0.25": 0.22,
+  "0.5": 0.65,
+  "0.75": 0.87,
+  "0.9": 0.97
+ },
+ "p_useful_when_passage_lacks_answer": {
+  "0.1": 0.0,
+  "0.25": 0.0,
+  "0.5": 0.03,
+  "0.75": 0.2,
+  "0.9": 0.57
+ }
+}
