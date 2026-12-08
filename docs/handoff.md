@@ -1,5 +1,15 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-08（续）：Qwen3-Reranker 的答题实验（服务器 GPU；无 Jev / DeepSeek 调用）
+
+- 用户同意后在服务器上跑了不带 `--bge-only` 的 `run_more_rankers.sh`（09:54–10:03），第 1 步跳过已有的打分，第 2 步只补 Qwen3-Reranker 的组合，自动推送成功（提交 6ecd10d）。
+- **结论：Jev 和 Qwen3-Reranker-4B/8B 在答题上也打平。** 4 个小模型 × 给 1/2/3/5 篇共 16 组，Jev 平均只比 4B、8B 高 0.7 和 0.2 个百分点；加上 Qwen3-8B 给 1 篇（Jev 86.0%，4B 85.4%，8B 85.8%），34 组 McNemar 检验没有一组显著（最小 p = 0.075）。Jev 胜过的只是 bge-reranker-v2-m3 和 Qwen3-Reranker-0.6B。
+- 有害率（只给 1 篇）：4B/8B 是 8.1–14.0%，Jev 6.8–14.0%，差不多。Jev 阈值过滤比 4B/8B 的前 k 篇平均高 1.6 / 1.1，但重排模型没做阈值过滤，不能算 Jev 的优势。
+- 服务器第二次运行后 `results/analysis/rankers_pilot500/` 已含 6 种方法，和 Mac 上做的 `rankers_pilot500_all/` 完全相同，后者已删除。`results/analysis/README.md` 已改写。
+- 给学长的在线文档已更新：结论、补充一节（新的 7 种方法准确率表、Jev 对 4B/8B 的逐组差值表、成本一节加“按效果算成本”）、局限、下一步（第 1 条改为全量实验把 Qwen3-Reranker-4B/8B 当主要对照）。各方法随篇数的准确率图加了 Qwen3-Reranker-8B。本地副本和 PNG 已同步。
+- **对研究方向的影响**：在 TriviaQA 上，开源 4B 重排模型就能做到 Jev 的效果，而且本地 3.5 分钟、不花钱。Jev 的价值要在更难的题（NQ、答案没直接写出的文档）上找；这件事和全量实验怎么设计要和学长商量。
+- **下一步（都要先问）**：DeepSeek 排序基线（付费）；改写实验；全量实验的设计和预算。
+
 ## 2026-12-08：学长第 1、2、3、5 点的结果（服务器 GPU + Mac 分析；无 Jev / DeepSeek 调用）
 
 - 服务器上 `run_more_rankers.sh --bge-only` 01:11 跑完，`push_results.sh` 自动推送成功（提交 3f46324，作者 jev-server）。服务器推送凭据已配好，以后结果都能直接推。
