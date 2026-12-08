@@ -6,7 +6,8 @@
 - 服务器连 GitHub 时断时续，`git pull` 失败会导致 `git pull && nohup ...` 整条不执行；改为先 `until git pull; do sleep 10; done` 再单独启动。
 - **结论：多跳题上 Jev 第一次显出对重排模型的优势，但只在只给 1 段时。** 只给 1 段：Jev 比 Qwen3-Reranker-4B/8B 高 3–7 个百分点，16 组全部显著，和 DeepSeek 打平；原因是 Jev 更常把给出最终答案的段落排第 1（38% vs 8B 24%），重排模型爱把第一跳段落排第 1。给 2 段以上：Jev 和 Qwen3-Reranker-4B/8B 打平，DeepSeek 略好。给 Qwen3-Reranker 多跳指令反而变差。详见 `results/analysis/README.md` 的 MuSiQue 一节。
 - 汇总表里标“BGE-M3”的列在 MuSiQue 上是数据集自带顺序，不是检索器；真正的 BGE-M3 是“BGE-M3（稠密）”。
-- **下一步（要先问）**：给学长的文档加多跳一节；是否做 Jev 阈值过滤 / 两阶段（先找第一跳再找第二跳）这类利用判断器长处的方法；是否换 HotpotQA 或更大规模验证。
+- **新的报告文档**（用户要求重新写一个）：在线文档《Jev 文档筛选：多跳题（MuSiQue）小规模测试报告》<https://claude.ai/artifact/VPL9e2LKcNTQb9APQw5ry4>（rev 15，三张图：前 5 段全中比例、Jev 减对方的答题差距随段数变化、排第 1 的段落类型）；本地副本 `组会周报/Jev文档筛选_多跳题MuSiQue小规模测试报告_2026-12-09.md` 和三张 PNG。旧的 TriviaQA 文档没有改。
+- **下一步（要先问）**：是否做 Jev 阈值过滤 / 两阶段（先找第一跳再找第二跳）这类利用判断器长处的方法；是否换 HotpotQA 或更大规模验证。
 
 ## 2026-12-08（晚）：换到多跳数据集 MuSiQue，Jev 和 DeepSeek 逐篇打分（付费，用户同意；无 GPU）
 
