@@ -1,5 +1,13 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-08（续）：DeepSeek-Flash 的答题实验（服务器 GPU，用户同意；无新的付费调用）
+
+- 用户在服务器上运行 `run_more_rankers.sh`（11:19–11:27），只补了 DeepSeek 的给 2/3/5 篇组合，自动推送成功（提交 1aa75e0）。
+- **结论：DeepSeek-Flash 和 Jev 答题也打平。** 4 个小模型 × 给 1/2/3/5 篇共 16 组，Jev 高 5 组、低 11 组，平均 −0.2 个百分点，没有一组显著（最小 p = 0.15）；Qwen3-8B 给 1 篇时 86.0% 对 85.8%（p = 1.0）。加上 Qwen3-Reranker-4B/8B，Jev 对三个强对照共 51 组对比，没有一组显著。
+- Jev 阈值过滤比 DeepSeek 前 k 篇平均高 0.7（16 组里 10 组更高），但 DeepSeek 没做阈值过滤，不能算 Jev 的优势。有害率（给 1 篇）DeepSeek 6.8–14.0%，和 Jev 相同。
+- 给学长的在线文档已更新：结论、补充一节（成本表加 DeepSeek 行、准确率表 8 种方法、Jev 对 4B/8B/DeepSeek 的逐组差值表、排序和答案明显程度表都加了 DeepSeek 行，第 5 小节改为“和 Jev 打平”并写明做法、运行、费用和结果）、局限、下一步（删掉“DeepSeek 排序基线”，第 1 条改为全量实验把 Qwen3-Reranker-4B/8B 和 DeepSeek-Flash 当主要对照）。两张图都加了 DeepSeek。本地副本和 PNG 已同步。
+- **对研究方向的影响**：在 TriviaQA 上，开源 4B 重排模型和便宜的通用大模型（用同一个提示词）都能做到 Jev 的效果，看不出专门的判断模型 Jev 更强。下一步要在更难的题（NQ、答案没直接写出的文档）上找差别，全量实验怎么设计要和学长商量。
+
 ## 2026-12-08（续）：DeepSeek-Flash 逐篇打分，学长第 4 点（付费，用户同意；无 GPU）
 
 - 用户同意用最便宜的 `deepseek-flash` 跑完全部 1 万次，并同意补发失败的请求。新脚本 `scripts/deepseek_score_passages.py`（prepare / balance / run / report）：题目、文档、说明和两个选项都直接取自 Jev 冻结的请求（`passage_helps_v1`），只换模型；关推理；分数取第一个回答 token 的 P(useful)（“useful” 的第一个 token 是 “us”）。
@@ -8,7 +16,7 @@
 - **费用**：余额 19.04 → 14.11 元（约 4.9 元，含试跑；跑完后扣费仍在陆续结算）。按官网美元价和发送时间估算 0.74 美元（全部在高峰时段）。输入 token：未命中缓存 236 万、命中 32 万；输出 2.7 万。
 - **结果（排序，Mac 上分析，不用 GPU）**：has_answer hit@1 0.930，Jev 0.920（8 / 13，p = 0.38）；四套原论文有用标签上 hit@1 都略高于 Jev，Qwen3-14B 标签上显著（0 / 7，p = 0.016）。DeepSeek 更偏爱答案明显的文档（第 1 篇答案在标题里 33%，Jev 25%）。也就是说，便宜的通用 LLM 用同一个提示词逐篇判断，排得和 Jev 一样好。分析在 `results/analysis/rankers_pilot500/`（已含 7 种方法），说明在 `results/analysis/README.md` 第 7 点。
 - 分数已按重排模型格式写到 `results/rerank/deepseek-flash/scores.jsonl`；`run_more_rankers.sh` 发现它就会加 `--ranker deepseek=...`。
-- **下一步**：DeepSeek 的答题实验要在服务器上用 GPU（`git pull && nohup bash scripts/run_more_rankers.sh > logs/more_rankers.log 2>&1 &`，只会补 DeepSeek 的组合，约 10–15 分钟），要先问用户。给学长的在线文档第 5 小节还写着“还没做”，等答题结果出来再一起更新。
+- **下一步**：答题实验已在同日跑完，见上一节。
 
 ## 2026-12-08（续）：Qwen3-Reranker 的答题实验（服务器 GPU；无 Jev / DeepSeek 调用）
 
