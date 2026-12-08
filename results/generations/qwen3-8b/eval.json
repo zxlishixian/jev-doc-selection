@@ -21,6 +21,9 @@
   "q3r-8b@2": 500,
   "q3r-8b@3": 500,
   "q3r-8b@5": 500,
+  "deepseek@2": 500,
+  "deepseek@3": 500,
+  "deepseek@5": 500,
   "jev_thr_cv@2": 1,
   "jev_thr_cv@3": 1,
   "jev_thr_cv@5": 1
@@ -39,6 +42,11 @@
      "ok": 0.756,
      "ok_full": 0.756,
      "em": 0.69
+    },
+    "deepseek@1": {
+     "ok": 0.858,
+     "ok_full": 0.858,
+     "em": 0.788
     },
     "jev@1": {
      "ok": 0.86,
@@ -83,6 +91,7 @@
    },
    "harmful": {
     "bge@1": 0.1115,
+    "deepseek@1": 0.0777,
     "jev@1": 0.0642,
     "jev_thr_cv@1": 0.0541,
     "oracle_20_singles": 0.0034,
@@ -147,6 +156,17 @@
      "mcnemar_p": 1.0,
      "gap_closed": null
     },
+    "jev@1 vs deepseek@1": {
+     "diff": 0.002,
+     "ci95": [
+      -0.018,
+      0.022
+     ],
+     "only_a": 15,
+     "only_b": 14,
+     "mcnemar_p": 1.0,
+     "gap_closed": null
+    },
     "rerank@1 vs bge@1": {
      "diff": 0.054,
      "ci95": [
@@ -191,6 +211,17 @@
      "mcnemar_p": 8.63e-09,
      "gap_closed": 0.5312
     },
+    "deepseek@1 vs bge@1": {
+     "diff": 0.102,
+     "ci95": [
+      0.068,
+      0.136
+     ],
+     "only_a": 67,
+     "only_b": 16,
+     "mcnemar_p": 1.39e-08,
+     "gap_closed": 0.5312
+    },
     "jev_thr_cv@1 vs bge@1": {
      "diff": 0.108,
      "ci95": [
@@ -222,6 +253,11 @@
      "ok": 0.7489,
      "ok_full": 0.7489,
      "em": 0.6781
+    },
+    "deepseek@1": {
+     "ok": 0.8519,
+     "ok_full": 0.8519,
+     "em": 0.7768
     },
     "jev@1": {
      "ok": 0.8584,
@@ -266,6 +302,7 @@
    },
    "harmful": {
     "bge@1": 0.1185,
+    "deepseek@1": 0.0815,
     "jev@1": 0.063,
     "jev_thr_cv@1": 0.0519,
     "oracle_20_singles": 0.0037,
@@ -330,6 +367,17 @@
      "mcnemar_p": 1.0,
      "gap_closed": null
     },
+    "jev@1 vs deepseek@1": {
+     "diff": 0.0064,
+     "ci95": [
+      -0.015,
+      0.0279
+     ],
+     "only_a": 15,
+     "only_b": 12,
+     "mcnemar_p": 0.701,
+     "gap_closed": null
+    },
     "rerank@1 vs bge@1": {
      "diff": 0.0536,
      "ci95": [
@@ -373,6 +421,17 @@
      "only_b": 15,
      "mcnemar_p": 1.41e-08,
      "gap_closed": 0.5495
+    },
+    "deepseek@1 vs bge@1": {
+     "diff": 0.103,
+     "ci95": [
+      0.0665,
+      0.1395
+     ],
+     "only_a": 63,
+     "only_b": 15,
+     "mcnemar_p": 3.75e-08,
+     "gap_closed": 0.5275
     },
     "jev_thr_cv@1 vs bge@1": {
      "diff": 0.1137,
