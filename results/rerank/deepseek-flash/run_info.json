@@ -1,0 +1,10 @@
+{
+ "model": "deepseek-flash",
+ "kind": "deepseek-pointwise",
+ "prompt_version": "passage_helps_v1",
+ "n_pairs": 10000,
+ "cost_usd_estimate": 0.7422,
+ "latency_s_median": 1.355,
+ "source": "results/deepseek_scores/triviaqa_pilot500_flash_v2",
+ "time": "2026-12-08T03:14:12+00:00"
+}

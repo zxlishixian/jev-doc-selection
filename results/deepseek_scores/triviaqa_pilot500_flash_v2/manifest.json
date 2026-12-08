@@ -1,0 +1,34 @@
+{
+ "created": "2026-12-08T02:33:52+00:00",
+ "model": "deepseek-flash",
+ "url": "https://api.deepseek.com/chat/completions",
+ "prompt_version": "passage_helps_v1",
+ "system": "A small language model will answer the QUESTION below in a few words, using the PASSAGE as its only context. Judge whether this passage would help it give the correct answer.\n\nChoose exactly one label:\n- useful: The passage contains the correct answer to the question, stated or clearly implied, so a reader of the passage can answer correctly.\n- not_useful: The passage does not contain the correct answer: it is about something else, or it only mentions the question's topic or entities without giving the answer.\n\nReply with the label only (useful or not_useful), nothing else.",
+ "state_template": "QUESTION: {query}\\n\\nPASSAGE\\nTitle: {title}\\n{text}",
+ "thinking": "disabled",
+ "temperature": 1,
+ "max_tokens": 8,
+ "top_logprobs": 10,
+ "score": "P(useful) from the first answer token's top logprobs: tokens starting with 'use' vs 'not', renormalised",
+ "price_usd_per_1m_offpeak": {
+  "cache_hit": 0.003,
+  "cache_miss": 0.15,
+  "output": 0.6
+ },
+ "peak_hours_utc_mon_fri": [
+  [
+   1,
+   4
+  ],
+  [
+   6,
+   10
+  ]
+ ],
+ "source": {
+  "jev_dir": "results/jev_scores/triviaqa_pilot500_v1",
+  "jev_requests_sha256": "4e878e618462b76570ccbfa392aed12903044fd81a95cb144493bc643b59cba5"
+ },
+ "n_requests": 10000,
+ "requests_sha256": "1635b554a34bc6e240d023fc88996cdbdc361b1fc927cde1b3d604bd13354d06"
+}

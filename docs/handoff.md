@@ -1,5 +1,15 @@
 # Jev × SearchAuditBench：研究实验交接文档（最新记录在前）
 
+## 2026-12-08（续）：DeepSeek-Flash 逐篇打分，学长第 4 点（付费，用户同意；无 GPU）
+
+- 用户同意用最便宜的 `deepseek-flash` 跑完全部 1 万次，并同意补发失败的请求。新脚本 `scripts/deepseek_score_passages.py`（prepare / balance / run / report）：题目、文档、说明和两个选项都直接取自 Jev 冻结的请求（`passage_helps_v1`），只换模型；关推理；分数取第一个回答 token 的 P(useful)（“useful” 的第一个 token 是 “us”）。
+- **试跑发现**：temperature 0 时接口返回的 logprobs 是一热的（选中的 token 0，其余 −9999），拿不到连续分数，所以改用 temperature 1（只用第一个 token 的概率分布，不看实际输出了什么）。v1 目录（temperature 0）只发过 1 条，作记录保留；正式结果在 `results/deepseek_scores/triviaqa_pilot500_flash_v2/`。
+- **运行经过**：本机所有流量走本地代理 127.0.0.1:7897。原先每条请求用 curl 新建 TLS 连接，经代理时时有 `SSL_ERROR_SYSCALL`，连续 10 次失败后脚本两次自动停下。改成每个线程一个 keep-alive 连接（http.client 经代理 CONNECT，CA 用 /etc/ssl/cert.pem）后基本不再失败。中途会话结束时进程被停过一次（8 条请求在等回复）。最后：1 万条全部有效；53 条失败的请求（44 条建连失败、1 条读超时、8 条进程被停时在途）按用户同意各补发一次，全部成功；其中 9 条可能被重复计费，每条不到 0.001 元。
+- **费用**：余额 19.04 → 14.11 元（约 4.9 元，含试跑；跑完后扣费仍在陆续结算）。按官网美元价和发送时间估算 0.74 美元（全部在高峰时段）。输入 token：未命中缓存 236 万、命中 32 万；输出 2.7 万。
+- **结果（排序，Mac 上分析，不用 GPU）**：has_answer hit@1 0.930，Jev 0.920（8 / 13，p = 0.38）；四套原论文有用标签上 hit@1 都略高于 Jev，Qwen3-14B 标签上显著（0 / 7，p = 0.016）。DeepSeek 更偏爱答案明显的文档（第 1 篇答案在标题里 33%，Jev 25%）。也就是说，便宜的通用 LLM 用同一个提示词逐篇判断，排得和 Jev 一样好。分析在 `results/analysis/rankers_pilot500/`（已含 7 种方法），说明在 `results/analysis/README.md` 第 7 点。
+- 分数已按重排模型格式写到 `results/rerank/deepseek-flash/scores.jsonl`；`run_more_rankers.sh` 发现它就会加 `--ranker deepseek=...`。
+- **下一步**：DeepSeek 的答题实验要在服务器上用 GPU（`git pull && nohup bash scripts/run_more_rankers.sh > logs/more_rankers.log 2>&1 &`，只会补 DeepSeek 的组合，约 10–15 分钟），要先问用户。给学长的在线文档第 5 小节还写着“还没做”，等答题结果出来再一起更新。
+
 ## 2026-12-08（续）：Qwen3-Reranker 的答题实验（服务器 GPU；无 Jev / DeepSeek 调用）
 
 - 用户同意后在服务器上跑了不带 `--bge-only` 的 `run_more_rankers.sh`（09:54–10:03），第 1 步跳过已有的打分，第 2 步只补 Qwen3-Reranker 的组合，自动推送成功（提交 6ecd10d）。

@@ -8,21 +8,22 @@ Steps; only `run` costs money (`balance` is free).
 
     # offline: build the requests from Jev's frozen requests (refuses to overwrite)
     python3 -I scripts/deepseek_score_passages.py prepare \
-        --jev results/jev_scores/triviaqa_pilot500_v1 --out results/deepseek_scores/triviaqa_pilot500_flash_v1
+        --jev results/jev_scores/triviaqa_pilot500_v1 --out results/deepseek_scores/triviaqa_pilot500_flash_v2
 
     # free: show the account balance
     python3 -I scripts/deepseek_score_passages.py balance --env ../jev_searchaudit/.env.deepseek
 
     # paid: send at most --max-requests requests that were never attempted
-    python3 -I scripts/deepseek_score_passages.py run --out results/deepseek_scores/triviaqa_pilot500_flash_v1 \
+    python3 -I scripts/deepseek_score_passages.py run --out results/deepseek_scores/triviaqa_pilot500_flash_v2 \
         --env ../jev_searchaudit/.env.deepseek --max-requests 1
 
     # offline: validate, write scores (also as results/rerank/deepseek-flash/scores.jsonl), summary, report
-    python3 -I scripts/deepseek_score_passages.py report --out results/deepseek_scores/triviaqa_pilot500_flash_v1
+    python3 -I scripts/deepseek_score_passages.py report --out results/deepseek_scores/triviaqa_pilot500_flash_v2
 
 Rules kept from the Jev scoring: the key is read from DEEPSEEK_API_KEY or the --env file into memory only,
 passed to curl on stdin, never printed, and removed from any error text. Every request is logged in
-attempts.jsonl before it is sent and is never sent again; failures are not retried. `run` stops after
+attempts.jsonl before it is sent and is never sent again; failures are not retried (only `run --retry-failed`,
+when the user asks, resends each failed request once). `run` stops after
 --stop-after-errors failures in a row, and on HTTP 402 (insufficient balance) at once.
 """
 
@@ -33,11 +34,12 @@ import hashlib
 import json
 import math
 import os
-import shutil
-import subprocess
+import http.client
+import ssl
 import sys
 import threading
 import time
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jev_score_passages import (CRITERIA, INSTRUCTIONS, PROMPT_VERSION, now, quantiles,  # noqa: E402
@@ -52,13 +54,16 @@ SYSTEM = (INSTRUCTIONS + "\n\nChoose exactly one label:\n"
           + "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
           + "\n\nReply with the label only (useful or not_useful), nothing else.")
 MAX_TOKENS = 8
+# temperature 0 makes the returned logprobs one-hot (chosen token 0.0, the rest -9999; seen in the v1 smoke
+# test), so keep the model's own distribution: temperature 1. Only the first token's top logprobs are used.
+TEMPERATURE = 1
 TOP_LOGPROBS = 10
 
 
 def build_body(state: str) -> dict:
     # The fixed system message comes first so DeepSeek's prefix cache can serve it.
     return {"model": MODEL, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": state}],
-            "thinking": {"type": "disabled"}, "temperature": 0, "max_tokens": MAX_TOKENS,
+            "thinking": {"type": "disabled"}, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS,
             "logprobs": True, "top_logprobs": TOP_LOGPROBS, "stream": False}
 
 
@@ -85,7 +90,7 @@ def prepare(args) -> None:
             n += 1
     manifest = {
         "created": now(), "model": MODEL, "url": BASE + "/chat/completions", "prompt_version": PROMPT_VERSION,
-        "system": SYSTEM, "state_template": jm["state_template"], "thinking": "disabled", "temperature": 0,
+        "system": SYSTEM, "state_template": jm["state_template"], "thinking": "disabled", "temperature": TEMPERATURE,
         "max_tokens": MAX_TOKENS, "top_logprobs": TOP_LOGPROBS,
         "score": "P(useful) from the first answer token's top logprobs: tokens starting with 'use' vs 'not', renormalised",
         "price_usd_per_1m_offpeak": PRICE_OFFPEAK, "peak_hours_utc_mon_fri": PEAK_UTC,
@@ -109,31 +114,76 @@ def read_key(env_path: str) -> str:
     return key
 
 
+# One keep-alive HTTPS connection per worker thread (through $https_proxy when set). Opening a new TLS
+# connection for every request through the local proxy failed now and then (SSL_ERROR_SYSCALL, 12-08);
+# reusing the connection avoids most handshakes. Connecting sends nothing, so it is retried with backoff.
+CAFILE = "/etc/ssl/cert.pem"  # python.org builds on macOS ship without a CA bundle
+_tls = threading.local()
+
+
+def _new_conn(timeout: int):
+    host = BASE.split("://", 1)[1]
+    ctx = ssl.create_default_context(cafile=CAFILE if os.path.exists(CAFILE) else None)
+    proxy = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or ""
+    if proxy.startswith("http://"):
+        u = urllib.parse.urlparse(proxy)
+        c = http.client.HTTPSConnection(u.hostname, u.port or 80, timeout=timeout, context=ctx)
+        c.set_tunnel(host, 443)
+    else:
+        c = http.client.HTTPSConnection(host, 443, timeout=timeout, context=ctx)
+    c.connect()
+    return c
+
+
+def get_conn(timeout: int, tries: int = 6):
+    """This thread's open connection, or a new one. Raises ConnectionError if it cannot connect."""
+    c = getattr(_tls, "conn", None)
+    if c is not None:
+        return c
+    err = None
+    for i in range(tries):
+        try:
+            _tls.conn = _new_conn(timeout)
+            return _tls.conn
+        except (OSError, http.client.HTTPException) as e:
+            err = e
+            time.sleep(min(30, 2 ** i))
+    raise ConnectionError(f"could not connect after {tries} tries: {err}")
+
+
+def drop_conn() -> None:
+    c, _tls.conn = getattr(_tls, "conn", None), None
+    if c is not None:
+        try:
+            c.close()
+        except OSError:
+            pass
+
+
 def call_api(path: str, key: str, timeout: int, body_text: str = None) -> dict:
-    config = [f'url = "{BASE}{path}"', 'request = "POST"' if body_text else 'request = "GET"',
-              'header = "Content-Type: application/json"', "header = " + json.dumps("Authorization: Bearer " + key)]
-    if body_text:
-        config.append("data = " + json.dumps(body_text))
-    curl = shutil.which("curl") or "/usr/bin/curl"
+    """Send one request on this thread's connection (get_conn first). A failure after sending is recorded,
+    never retried here."""
     start = time.monotonic()
+    c = get_conn(timeout)
+    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
     try:
-        r = subprocess.run([curl, "--disable", "--http1.1", "--config", "-", "--silent", "--show-error",
-                            "--connect-timeout", "15", "--max-time", str(timeout), "--write-out", "\n%{http_code}"],
-                           input="\n".join(config) + "\n", text=True, capture_output=True, timeout=timeout + 15)
-    except subprocess.TimeoutExpired:
-        return {"status": "transport_error", "detail": "timeout", "wall_time_s": time.monotonic() - start}
-    elapsed = round(time.monotonic() - start, 3)
-    if r.returncode:
-        return {"status": "transport_error", "curl_exit": r.returncode,
-                "detail": r.stderr.replace(key, "[REDACTED]")[:500], "wall_time_s": elapsed}
-    raw, _, code = r.stdout.rpartition("\n")
+        c.request("POST" if body_text is not None else "GET", path,
+                  body=body_text.encode("utf-8") if body_text is not None else None, headers=headers)
+        r = c.getresponse()
+        raw, code = r.read().decode("utf-8", "replace"), r.status
+        if (r.getheader("Connection") or "").lower() == "close":
+            drop_conn()
+    except (OSError, http.client.HTTPException) as e:
+        drop_conn()
+        return {"status": "transport_error", "detail": f"{type(e).__name__}: {e}".replace(key, "[REDACTED]")[:500],
+                "wall_time_s": round(time.monotonic() - start, 3)}
     raw = raw.replace(key, "[REDACTED]")
-    res = {"status": "ok" if code == "200" else "http_error", "http_status": int(code) if code.isdigit() else None,
-           "wall_time_s": elapsed}
+    res = {"status": "ok" if code == 200 else "http_error", "http_status": code,
+           "wall_time_s": round(time.monotonic() - start, 3)}
     try:
         res["raw_response"] = json.loads(raw)
     except json.JSONDecodeError:
-        res.update(status="non_json_response" if code == "200" else res["status"], response_preview=raw[:1000])
+        res.update(status="non_json_response" if code == 200 else res["status"], response_preview=raw[:1000])
     return res
 
 
@@ -156,19 +206,42 @@ def run(args) -> None:
     if sha256_file(os.path.join(out, "requests.jsonl")) != manifest["requests_sha256"]:
         raise SystemExit("requests.jsonl does not match the manifest checksum; not sending anything.")
     attempted = {a["id"] for a in read_jsonl(os.path.join(out, "attempts.jsonl"))}
-    pending = [r for r in read_jsonl(os.path.join(out, "requests.jsonl")) if r["id"] not in attempted]
+    reqs = read_jsonl(os.path.join(out, "requests.jsonl"))
+    if args.retry_failed:
+        latest = {r["id"]: r["status"] for r in read_jsonl(os.path.join(out, "responses.jsonl"))}
+        pending = [r for r in reqs if r["id"] in attempted and latest.get(r["id"]) != "ok"]
+        what = "attempted but not ok (resending each once, as the user asked)"
+    else:
+        pending = [r for r in reqs if r["id"] not in attempted]
+        what = "never attempted"
     todo = pending[:args.max_requests]
-    print(f"{len(attempted)} attempted before, {len(pending)} never attempted; sending {len(todo)} "
-          f"(workers={args.workers}). Failures are not retried.", flush=True)
+    print(f"{len(attempted)} attempted before, {len(pending)} {what}; sending {len(todo)} "
+          f"(workers={args.workers}). Failures in this run are not retried.", flush=True)
     if not todo:
         return
     key = read_key(args.env)
     lock = threading.Lock()
     fa = open(os.path.join(out, "attempts.jsonl"), "a", encoding="utf-8")
     fr = open(os.path.join(out, "responses.jsonl"), "a", encoding="utf-8")
-    state = {"done": 0, "ok": 0, "errors_in_row": 0, "stopped": False}
+    state = {"done": 0, "ok": 0, "errors_in_row": 0, "stopped": False, "not_connected": 0}
+
+    def fail(status: str, detail: str = "") -> None:  # caller holds the lock
+        state["errors_in_row"] += 1
+        if (status == "402" or state["errors_in_row"] >= args.stop_after_errors) and not state["stopped"]:
+            state["stopped"] = True
+            print(f"STOP: {status} {detail[:200]} ({state['errors_in_row']} failures in a row); "
+                  "no new requests will be sent.", flush=True)
 
     def one(req):
+        if state["stopped"]:
+            return
+        try:
+            get_conn(args.timeout)  # nothing is sent while connecting
+        except ConnectionError as e:
+            with lock:
+                state["not_connected"] += 1
+                fail("connect_error", str(e))
+            return
         with lock:
             if state["stopped"]:
                 return
@@ -186,12 +259,8 @@ def run(args) -> None:
                 state["ok"] += 1
                 state["errors_in_row"] = 0
             else:
-                state["errors_in_row"] += 1
-                if (res.get("http_status") == 402 or state["errors_in_row"] >= args.stop_after_errors) \
-                        and not state["stopped"]:
-                    state["stopped"] = True
-                    print(f"STOP: {res['status']} {res.get('http_status')} "
-                          f"({state['errors_in_row']} failures in a row); no new requests will be sent.", flush=True)
+                fail("402" if res.get("http_status") == 402 else res["status"],
+                     f"{res.get('http_status')} {res.get('detail') or res.get('response_preview') or ''}")
             if state["done"] % 500 == 0 or state["done"] == len(todo):
                 print(f"  {now()} sent {state['done']}/{len(todo)}, ok {state['ok']}", flush=True)
 
@@ -199,7 +268,8 @@ def run(args) -> None:
         list(pool.map(one, todo))
     fa.close()
     fr.close()
-    print(f"done: {state['done']} sent, {state['ok']} ok" + ("; stopped early" if state["stopped"] else ""), flush=True)
+    print(f"done: {state['done']} sent, {state['ok']} ok, {state['not_connected']} not sent (could not connect)"
+          + ("; stopped early" if state["stopped"] else ""), flush=True)
 
 
 # ---------------------------------------------------------------- report
@@ -219,12 +289,12 @@ def parse(raw: dict):
             lp = t.get("logprob")
             if lp is None or lp <= -9999:
                 continue
-            if tok.startswith("use"):
+            if tok.startswith("us"):  # "useful" is tokenised as "us" + "eful"
                 pu += math.exp(lp)
             elif tok.startswith("not"):
                 pn += math.exp(lp)
         if pu + pn > 0:
-            return round(pu / (pu + pn), 6), label, "logprobs"
+            return pu / (pu + pn), label, "logprobs"  # unrounded: tiny values still order the passages
     if label:
         return (1.0 if label == "useful" else 0.0), label, "text_only"
     return None, None, "unparsed:" + text[:40]
@@ -323,6 +393,8 @@ def main() -> None:
     r.add_argument("--timeout", type=int, default=60)
     r.add_argument("--stop-after-errors", type=int, default=10)
     r.add_argument("--env", default="", help=".env file with DEEPSEEK_API_KEY= (used if the env var is unset)")
+    r.add_argument("--retry-failed", action="store_true",
+                   help="only when the user asks: resend, once, each attempted request whose latest result is not ok")
     s = sub.add_parser("report")
     s.add_argument("--out", required=True)
     s.add_argument("--jev", default="results/jev_scores/triviaqa_pilot500_v1", help="for has_answer labels")

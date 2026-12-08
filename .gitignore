@@ -25,6 +25,8 @@ __pycache__/
 # Jev 请求体含文档原文，可由 jev_score_passages.py prepare 原样重建（manifest 里有校验码）
 results/jev_scores/*/requests.jsonl
 results/deepseek_scores/*/requests.jsonl
+# DeepSeek 原始回复（含 logprobs）约 30 MB，只提交压缩版 responses.jsonl.gz
+results/deepseek_scores/*/responses.jsonl
 
 # 每次生成的原始回答较大，留在服务器上；汇总结果（eval.json / eval.md）照常提交
 results/generations/*/generations.jsonl

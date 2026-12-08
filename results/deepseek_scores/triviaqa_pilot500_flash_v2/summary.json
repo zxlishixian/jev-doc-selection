@@ -1,0 +1,60 @@
+{
+ "model_requested": "deepseek-flash",
+ "models_returned": [
+  "deepseek-flash"
+ ],
+ "n_requests": 10000,
+ "n_attempted": 10000,
+ "status_counts": {
+  "ok": 10000
+ },
+ "score_from": {
+  "logprobs": 10000
+ },
+ "questions_with_all_20_scores": 500,
+ "tokens_offpeak_peak": {
+  "cache_hit": [
+   0,
+   319360
+  ],
+  "cache_miss": [
+   0,
+   2359275
+  ],
+  "output": [
+   0,
+   27096
+  ]
+ },
+ "cost_usd_estimate": 0.7422,
+ "latency_s": {
+  "0.1": 0.794,
+  "0.25": 1.021,
+  "0.5": 1.355,
+  "0.75": 1.794,
+  "0.9": 2.408
+ },
+ "p_useful": {
+  "0.1": 0.0,
+  "0.25": 0.0,
+  "0.5": 0.0001,
+  "0.75": 0.9021,
+  "0.9": 1.0
+ },
+ "share_p_useful_ge_0.5": 0.2878,
+ "distinct_scores": 9235,
+ "p_useful_when_passage_has_answer": {
+  "0.1": 0.0001,
+  "0.25": 0.0434,
+  "0.5": 0.9887,
+  "0.75": 1.0,
+  "0.9": 1.0
+ },
+ "p_useful_when_passage_lacks_answer": {
+  "0.1": 0.0,
+  "0.25": 0.0,
+  "0.5": 0.0,
+  "0.75": 0.0001,
+  "0.9": 0.016
+ }
+}

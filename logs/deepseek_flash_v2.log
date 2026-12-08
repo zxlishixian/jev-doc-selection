@@ -1,0 +1,36 @@
+3 attempted before, 9997 never attempted; sending 9997 (workers=16). Failures are not retried.
+  2026-12-08T02:36:20+00:00 sent 500/9997, ok 497
+STOP: transport_error None (10 failures in a row); no new requests will be sent.
+done: 659 sent, 642 ok; stopped early
+662 attempted before, 9338 never attempted; sending 9338 (workers=8). Failures are not retried.
+STOP: transport_error None (10 failures in a row); no new requests will be sent.
+done: 109 sent, 82 ok; stopped early
+771 attempted before, 9229 never attempted; sending 40 (workers=8). Failures in this run are not retried.
+  2026-12-08T02:42:52+00:00 sent 40/40, ok 40
+done: 40 sent, 40 ok, 0 not sent (could not connect)
+811 attempted before, 9189 never attempted; sending 9189 (workers=8). Failures in this run are not retried.
+  2026-12-08T02:44:49+00:00 sent 500/9189, ok 500
+  2026-12-08T02:46:23+00:00 sent 1000/9189, ok 1000
+  2026-12-08T02:47:56+00:00 sent 1500/9189, ok 1500
+  2026-12-08T02:49:39+00:00 sent 2000/9189, ok 1999
+  2026-12-08T02:51:09+00:00 sent 2500/9189, ok 2499
+  2026-12-08T02:52:31+00:00 sent 3000/9189, ok 2999
+  2026-12-08T02:53:54+00:00 sent 3500/9189, ok 3499
+  2026-12-08T02:55:13+00:00 sent 4000/9189, ok 3999
+  2026-12-08T02:56:30+00:00 sent 4500/9189, ok 4499
+  2026-12-08T02:57:49+00:00 sent 5000/9189, ok 4999
+  2026-12-08T02:59:08+00:00 sent 5500/9189, ok 5499
+  2026-12-08T03:01:21+00:00 sent 6000/9189, ok 5999
+  2026-12-08T03:03:54+00:00 sent 6500/9189, ok 6499
+  2026-12-08T03:05:59+00:00 sent 7000/9189, ok 6999
+  2026-12-08T03:07:26+00:00 sent 7500/9189, ok 7499
+== 2026-12-08 11:10:22 resume never-attempted
+8718 attempted before, 1282 never attempted; sending 1282 (workers=8). Failures in this run are not retried.
+  2026-12-08T03:11:32+00:00 sent 500/1282, ok 500
+  2026-12-08T03:12:47+00:00 sent 1000/1282, ok 1000
+  2026-12-08T03:13:27+00:00 sent 1282/1282, ok 1282
+done: 1282 sent, 1282 ok, 0 not sent (could not connect)
+== 2026-12-08 11:13:27 retry failed once (user approved 12-08)
+10000 attempted before, 53 attempted but not ok (resending each once, as the user asked); sending 53 (workers=4). Failures in this run are not retried.
+  2026-12-08T03:13:45+00:00 sent 53/53, ok 53
+done: 53 sent, 53 ok, 0 not sent (could not connect)

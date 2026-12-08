@@ -1,18 +1,18 @@
 # 汇总分析（2026-12-08，按学长 12-07 的意见补做）
 
-学长的第 1、2、3、5 点都不花钱，这里是对应的结果。第 4 点（用 DeepSeek 当排序器）要调付费 API，还没做。
+学长的第 1、2、3、5 点都不花钱，这里是对应的结果。第 4 点（用 DeepSeek 当排序器）12-08 用户同意后已跑完排序打分，答题实验待服务器运行。
 
 | 文件 | 内容 | 怎么来的 |
 |---|---|---|
 | `summary_4_small_models.md` / `.json` | 四个小模型在给 1、2、3、5 篇时 7 种方法的准确率；Jev 比各方法多答对的百分点和 McNemar p；有害率 | 服务器上 `scripts/run_more_rankers.sh` 第 3 步（12-08 第二次运行，含 Qwen3-Reranker） |
-| `rankers_pilot500/` | 排序对照：BGE-M3、bge-reranker-v2-m3、Qwen3-Reranker-0.6B/4B/8B、Jev 共 6 种方法 | 同上 |
+| `rankers_pilot500/` | 排序对照：BGE-M3、bge-reranker-v2-m3、Qwen3-Reranker-0.6B/4B/8B、DeepSeek-Flash、Jev 共 7 种方法 | 12-08 在 Mac 上重跑（加了 DeepSeek，命令见下） |
 
 Qwen3-8B 只有逐篇生成，只能比给 1 篇，见 `results/generations/qwen3-8b/eval.md`。
 
 排序分析不用 GPU，也可以在 Mac 上重跑（SpecUBench 数据放在仓库外）：
 
 ```bash
-bash -c 'RR="--reranker-scores results/rerank/bge-reranker-v2-m3/scores.jsonl"; for s in 0.6b 4b 8b; do RR="$RR --ranker q3r-$s=results/rerank/qwen3-reranker-$s/scores.jsonl"; done; python3 -I scripts/analyze_rankers.py --data ../jev_doc_selection/data/specubench $RR --out results/analysis/rankers_pilot500'
+bash -c 'RR="--reranker-scores results/rerank/bge-reranker-v2-m3/scores.jsonl"; for s in 0.6b 4b 8b; do RR="$RR --ranker q3r-$s=results/rerank/qwen3-reranker-$s/scores.jsonl"; done; RR="$RR --ranker deepseek=results/rerank/deepseek-flash/scores.jsonl"; python3 -I scripts/analyze_rankers.py --data ../jev_doc_selection/data/specubench $RR --out results/analysis/rankers_pilot500'
 ```
 
 ## 主要发现
@@ -31,5 +31,9 @@ bash -c 'RR="--reranker-scores results/rerank/bge-reranker-v2-m3/scores.jsonl"; 
    - Jev 排第 1 的文档有 87% 含答案原词，答案平均出现 1.8 次，25% 在标题里。Qwen3-Reranker-4B/8B 几乎相同，BGE-M3 是 69%、1.3 次、18%。
    - 有用但不含答案原词的文档（四套标签合计 838 篇），Jev 平均排第 12.9 名，和没用的文档一样靠后。所有重排模型都这样（12.1–12.8），只有 BGE-M3 不压它们（11.4 vs 11.4）。
    - 所以偏爱答案写得明显的文档，是“判断文档里有没有答案”这类方法的共性，不是 Jev 独有的。
+7. **DeepSeek-Flash（学长第 4 点）排得和 Jev 一样好，甚至略好。** 用和 Jev 完全相同的提示词逐篇打分（`deepseek-flash`，关推理，分数取第一个 token 的 P(useful)，见 `results/deepseek_scores/triviaqa_pilot500_flash_v2/`）：
+   - has_answer 的 hit@1 是 0.930，Jev 0.920（排第 1 只 Jev 对 / 只 DeepSeek 对 = 8 / 13，p = 0.38）。四套原论文有用标签上 DeepSeek 的 hit@1 都略高于 Jev，在 Qwen3-14B 标签上显著（0 / 7，p = 0.016）。
+   - 它更偏爱答案写得明显的文档：排第 1 的文档答案在标题里的占 33%（Jev 25%），答案平均出现 1.9 次（Jev 1.8）；有用但不含答案原词的文档也一样排到后面（12.6）。
+   - 成本：1 万次全部成功，账户余额从 19.04 元降到 14.11 元（约 4.9 元，含试跑；跑完后扣费还在陆续结算，以账单为准），按官网美元价估算约 0.74 美元（高峰时段），和 Jev 的约 0.55 美元相当；单次中位耗时 1.4 秒（Jev 0.8 秒）。
 
 重排模型的用时和显存见 `results/rerank/*/run_info.json`。注意 bge-reranker 的用时由旧版脚本记录，不含加载模型的时间。
